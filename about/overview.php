@@ -303,13 +303,6 @@ if (isset($pdo) && $pdo) {
             <!-- Campus Infrastructure Quick Links Strip -->
             <section class="about-facilities-strip" aria-label="Campus Facilities Overview">
                 <div class="about-facility-item">
-                    <div class="about-facility-icon"><i class="fas fa-flask"></i></div>
-                    <div>
-                        <h4 class="about-facility-title">Siemens CoE &amp; Labs</h4>
-                        <p class="about-facility-desc">Industry-grade specialized design and manufacturing center.</p>
-                    </div>
-                </div>
-                <div class="about-facility-item">
                     <div class="about-facility-icon"><i class="fas fa-book-reader"></i></div>
                     <div>
                         <h4 class="about-facility-title">Central Digital Library</h4>

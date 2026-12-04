@@ -64,7 +64,7 @@
     min-width: 0;
 }
 
-/* Top: Designation & Name */
+/* Top: Name & Designation */
 .faculty-card-top {
     margin-bottom: 14px;
 }
@@ -76,7 +76,7 @@
     color: var(--dept-accent, #2563eb);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    margin: 0 0 4px;
+    margin: 4px 0 0;
     display: inline-block;
 }
 

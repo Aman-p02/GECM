@@ -98,7 +98,6 @@ require_once __DIR__ . '/../includes/header.php';
                             role="tab" 
                             aria-selected="<?= ($selectedTab === 'about') ? 'true' : 'false' ?>" 
                             id="tabAboutClub">
-                        <i class="fas fa-circle-info"></i>
                         <span>About Club</span>
                     </button>
                 </li>
@@ -109,7 +108,6 @@ require_once __DIR__ . '/../includes/header.php';
                             role="tab" 
                             aria-selected="<?= ($selectedTab === 'activities') ? 'true' : 'false' ?>" 
                             id="tabActivities">
-                        <i class="fas fa-calendar-check"></i>
                         <span>Activities</span>
                     </button>
                 </li>
@@ -140,11 +138,9 @@ require_once __DIR__ . '/../includes/header.php';
     <section id="panelAboutClub" class="club-tab-panel <?= ($selectedTab === 'about') ? 'is-active' : '' ?>">
         <div class="act-container" style="margin-top: 24px;">
             
-            <!-- Tagline Pill & Intro -->
+            <!-- Official Motto Card -->
             <div class="club-tagline-box">
-                <div class="club-tagline-badge">
-                    <i class="fas fa-sparkles"></i> OFFICIAL MOTTO
-                </div>
+                <span class="club-section-kicker">OFFICIAL MOTTO</span>
                 <div class="club-tagline-text">Innovate &bull; Inspire &bull; Lead</div>
                 <div class="club-tagline-sub">Government Engineering College, Modasa</div>
             </div>
@@ -154,14 +150,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="club-section-title-wrap">
                     <span class="club-section-kicker">OVERVIEW &amp; PHILOSOPHY</span>
                     <h2 class="club-section-heading">About the Club</h2>
-                    <div class="club-title-line"></div>
                 </div>
 
                 <div class="club-narrative-body">
                     <p>The <strong>Technopreneur Club</strong> at Government Engineering College, Modasa, is a premier student-led initiative that unites talented individuals from all academic departments under one collaborative platform.</p>
                     <p>The term <strong>&ldquo;Technopreneur&rdquo;</strong> is a fusion of <strong>&ldquo;Technology&rdquo;</strong> and <strong>&ldquo;Entrepreneur&rdquo;</strong>, reflecting the club&rsquo;s core philosophy of nurturing technically skilled individuals with an entrepreneurial mindset.</p>
                     <p>Evolving from its origins in the Computer Engineering and Information Technology departments, the club has grown into a multidisciplinary ecosystem where innovation, leadership, and learning thrive together.</p>
-                    <p>What sets the Technopreneur Club apart is its strong sense of community&mdash;functioning not just as a team, but as a family&mdash;where students and faculty work hand in hand to support, inspire, and elevate one another.</p>
+                    <p>What sets the Technopreneur Club apart is its strong sense of community, functioning not just as a team, but as a family, where students and faculty work hand in hand to support, inspire, and elevate one another.</p>
                     <p>With a focus on holistic development, the club actively cultivates technical expertise, creative thinking, and essential soft skills. Guided by dedicated mentors and driven by student passion, the club transforms ideas into action and challenges into opportunities.</p>
                 </div>
             </div>
@@ -171,24 +166,21 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="club-section-title-wrap">
                     <span class="club-section-kicker">GOVERNANCE &amp; COMMITTEE</span>
                     <h2 class="club-section-heading">Team Details</h2>
-                    <div class="club-title-line"></div>
                 </div>
 
                 <!-- 1. Convener Featured Card -->
                 <div class="convener-featured-card">
-                    <div class="convener-badge-top">
-                        <i class="fas fa-award"></i> Club Convener
-                    </div>
                     <div class="convener-card-inner">
                         <div class="convener-avatar">
                             <i class="fas fa-user-tie"></i>
                         </div>
                         <div class="convener-info">
+                            <span class="convener-kicker">Club Convener</span>
                             <h3 class="convener-name"><?= htmlspecialchars($convener['name'] ?? 'Dr. H. R. Patel') ?></h3>
                             <p class="convener-role">
                                 <span class="role-highlight"><?= htmlspecialchars($convener['designation_or_role'] ?? 'Assistant Professor') ?></span>
                                 <?php if (!empty($convener['department'])): ?>
-                                    &ndash; <span class="dept-text"><?= htmlspecialchars($convener['department']) ?></span>
+                                    &bull; <span class="dept-text"><?= htmlspecialchars($convener['department']) ?></span>
                                 <?php endif; ?>
                             </p>
                             <p class="convener-meta">Government Engineering College, Modasa</p>
@@ -242,11 +234,13 @@ require_once __DIR__ . '/../includes/header.php';
                             $badgeClass = $isPresident ? 'badge-president' : ($isVP ? 'badge-vp' : 'badge-secretary');
                         ?>
                             <div class="student-leader-card">
-                                <div class="leader-role-badge <?= $badgeClass ?>">
-                                    <?= htmlspecialchars($role) ?>
-                                </div>
-                                <div class="leader-avatar">
-                                    <i class="fas fa-user-graduate"></i>
+                                <div class="leader-card-top">
+                                    <div class="leader-avatar">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <span class="leader-role-badge <?= $badgeClass ?>">
+                                        <?= htmlspecialchars($role) ?>
+                                    </span>
                                 </div>
                                 <h4 class="leader-name"><?= htmlspecialchars($leader['name']) ?></h4>
                                 <p class="leader-dept"><?= htmlspecialchars($leader['department'] ?? 'GEC Modasa') ?></p>
@@ -473,33 +467,31 @@ require_once __DIR__ . '/../includes/header.php';
                                 <?php endif; ?>
                             <?php endif; ?>
 
-                            <div class="act-modal-content">
-                                <div class="act-modal-header">
-                                    <div class="act-modal-date">
-                                        <i class="far fa-calendar-alt"></i>
-                                        <span><?= $eventDate ?></span>
-                                    </div>
-                                    <button type="button" class="act-modal-close" onclick="closeActModal('<?= $modalId ?>')" aria-label="Close modal">
-                                        <i class="fas fa-times"></i>
-                                    </button>
+                            <div class="act-modal-header">
+                                <button type="button" class="act-modal-close" onclick="closeActModal('<?= $modalId ?>')" aria-label="Close modal">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="act-card-date" style="display:block; margin:4px 0 6px;">
+                                    <i class="far fa-calendar-alt"></i> <?= $eventDate ?>
                                 </div>
-
                                 <h2 class="act-modal-title" id="<?= $modalId ?>_title">
                                     <?= htmlspecialchars($act['title']) ?>
                                 </h2>
+                            </div>
 
-                                <div class="act-modal-body">
-                                    <p><?= nl2br(htmlspecialchars($act['description'] ?? '')) ?></p>
-                                </div>
+                            <div class="act-modal-body">
+                                <p><?= nl2br(htmlspecialchars($act['description'] ?? 'No detailed description available.')) ?></p>
+                            </div>
 
+                            <div class="act-modal-footer">
                                 <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
-                                    <div class="act-modal-footer">
-                                        <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="act-btn-ext">
-                                            <span>Visit Official Link</span>
-                                            <i class="fas fa-external-link-alt"></i>
-                                        </a>
-                                    </div>
+                                    <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 22px; font-size:0.90rem; background:#ff8800; border-color:#ff8800; color:#fff;">
+                                        <i class="fas fa-external-link-alt"></i> Visit Official Link
+                                    </a>
                                 <?php endif; ?>
+                                <button type="button" class="btn btn-secondary" onclick="closeActModal('<?= $modalId ?>')" style="padding:10px 22px; font-size:0.90rem;">
+                                    Close
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -526,7 +518,7 @@ require_once __DIR__ . '/../includes/header.php';
 .club-tab-panel {
     display: none;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease;
 }
 
 .club-tab-panel.is-active {
@@ -534,96 +526,28 @@ require_once __DIR__ . '/../includes/header.php';
     opacity: 1;
 }
 
-/* Technopreneur Club Dedicated Custom Styles */
-#panelAboutClub,
-#panelAboutClub .club-tagline-box,
-#panelAboutClub .club-narrative-card,
-#panelAboutClub .club-team-section,
-#panelAboutClub .convener-featured-card,
-#panelAboutClub .team-subgroup-wrap,
-#panelAboutClub .faculty-dept-card,
-#panelAboutClub .student-leader-card,
-#panelAboutClub .advisory-member-card,
-#panelAboutClub .club-contact-card {
-    opacity: 1 !important;
-    visibility: visible !important;
-    display: block !important;
-    transform: none !important;
-}
-
-#panelAboutClub .faculty-dept-grid {
-    display: grid !important;
-}
-
-#panelAboutClub .student-leadership-grid {
-    display: grid !important;
-}
-
-#panelAboutClub .advisory-board-grid {
-    display: grid !important;
-}
-
-#panelAboutClub .contact-channels-grid {
-    display: grid !important;
-}
-
-#panelAboutClub .convener-card-inner {
-    display: flex !important;
-}
-
+/* Official Motto Card (Minimal Institutional Style) */
 .club-tagline-box {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border-radius: 14px;
-    padding: 26px 28px;
-    color: #ffffff;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 28px;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.club-tagline-box::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 260px;
-    height: 100%;
-    background: radial-gradient(circle, rgba(255, 136, 0, 0.18) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-.club-tagline-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255, 136, 0, 0.2);
-    border: 1px solid rgba(255, 136, 0, 0.4);
-    color: #ff9d2e;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px 34px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .club-tagline-text {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
     font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #ffffff;
-    margin-bottom: 6px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin: 4px 0 6px;
 }
 
 .club-tagline-sub {
-    font-size: 0.92rem;
-    color: #94a3b8;
+    font-size: 0.9rem;
+    color: #64748b;
     font-weight: 500;
 }
 
@@ -631,14 +555,14 @@ require_once __DIR__ . '/../includes/header.php';
 .club-narrative-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 32px 36px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     margin-bottom: 36px;
 }
 
 .club-section-title-wrap {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .club-section-kicker {
@@ -646,7 +570,7 @@ require_once __DIR__ . '/../includes/header.php';
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
     font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #ff8800;
     margin-bottom: 6px;
@@ -654,25 +578,19 @@ require_once __DIR__ . '/../includes/header.php';
 
 .club-section-heading {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
     font-weight: 800;
     color: #0f172a;
     line-height: 1.25;
-    margin: 0 0 10px;
-}
-
-.club-title-line {
-    width: 50px;
-    height: 3px;
-    background: linear-gradient(90deg, #ff8800, #ffb366);
-    border-radius: 2px;
+    letter-spacing: -0.02em;
+    margin: 0;
 }
 
 .club-narrative-body p {
     font-size: 0.98rem;
-    line-height: 1.75;
+    line-height: 1.78;
     color: #334155;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
 }
 
 .club-narrative-body p:last-child {
@@ -681,11 +599,11 @@ require_once __DIR__ . '/../includes/header.php';
 
 /* Team Details & Subgroups */
 .club-team-section {
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .team-subgroup-wrap {
-    margin-bottom: 34px;
+    margin-bottom: 36px;
 }
 
 .team-subgroup-header {
@@ -693,7 +611,7 @@ require_once __DIR__ . '/../includes/header.php';
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
-    border-bottom: 2px solid #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
     padding-bottom: 10px;
     flex-wrap: wrap;
     gap: 10px;
@@ -701,7 +619,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 .team-subgroup-title {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: 1.22rem;
+    font-size: 1.18rem;
     font-weight: 700;
     color: #0f172a;
     margin: 0;
@@ -712,91 +630,93 @@ require_once __DIR__ . '/../includes/header.php';
 
 .team-subgroup-title i {
     color: #ff8800;
+    font-size: 1rem;
 }
 
 .team-count-pill {
-    background: #f1f5f9;
+    background: #fafbfc;
     color: #475569;
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-size: 0.76rem;
+    font-weight: 600;
     padding: 4px 10px;
-    border-radius: 9999px;
+    border-radius: 6px;
     border: 1px solid #e2e8f0;
 }
 
-/* Convener Featured Card */
+/* Convener Card */
 .convener-featured-card {
-    background: linear-gradient(135deg, #ffffff 0%, #fff8f1 100%);
-    border: 1.5px solid #ffedd5;
-    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     padding: 24px 28px;
-    position: relative;
-    box-shadow: 0 6px 20px rgba(255, 136, 0, 0.08);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     margin-bottom: 32px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.convener-badge-top {
-    position: absolute;
-    top: 14px;
-    right: 20px;
-    background: #ff8800;
-    color: #ffffff;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 4px 10px;
-    border-radius: 6px;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+.convener-featured-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.07);
 }
 
 .convener-card-inner {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
 .convener-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ff8800 0%, #ea580c 100%);
-    color: #ffffff;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    color: #ff8800;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.7rem;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    font-size: 1.45rem;
     flex-shrink: 0;
 }
 
 .convener-info {
     flex: 1;
+    min-width: 0;
+}
+
+.convener-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ff8800;
+    margin-bottom: 3px;
 }
 
 .convener-name {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 800;
     color: #0f172a;
     margin: 0 0 4px;
+    line-height: 1.25;
 }
 
 .convener-role {
-    font-size: 0.94rem;
-    color: #334155;
-    margin: 0 0 4px;
+    font-size: 0.92rem;
+    color: #475569;
+    margin: 0 0 3px;
 }
 
 .role-highlight {
-    font-weight: 700;
-    color: #ea580c;
+    font-weight: 600;
+    color: #0f172a;
 }
 
 .dept-text {
-    font-weight: 600;
+    font-weight: 500;
     color: #475569;
 }
 
@@ -809,7 +729,7 @@ require_once __DIR__ . '/../includes/header.php';
 /* Faculty Coordinators Dept Grid */
 .faculty-dept-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 18px;
 }
 
@@ -818,35 +738,37 @@ require_once __DIR__ . '/../includes/header.php';
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .faculty-dept-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.07);
     border-color: #cbd5e1;
 }
 
 .dept-card-header {
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 12px 16px;
+    background: #fafbfc;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
 .dept-card-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background: #e2e8f0;
-    color: #0369a1;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #ff8800;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
+    flex-shrink: 0;
 }
 
 .dept-card-title {
@@ -861,17 +783,17 @@ require_once __DIR__ . '/../includes/header.php';
 .dept-faculty-list {
     list-style: none;
     margin: 0;
-    padding: 12px 16px;
+    padding: 10px 16px 12px;
 }
 
 .dept-faculty-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 0;
+    gap: 9px;
+    padding: 7px 0;
     font-size: 0.90rem;
     color: #334155;
-    border-bottom: 1px dashed #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
 }
 
 .dept-faculty-item:last-child {
@@ -880,102 +802,91 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .dept-faculty-item i {
-    color: #10b981;
-    font-size: 0.82rem;
+    color: #64748b;
+    font-size: 0.80rem;
+    flex-shrink: 0;
 }
 
 .faculty-item-name {
     font-weight: 600;
+    color: #0f172a;
 }
 
 /* Student Leadership Grid */
 .student-leadership-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-@media (max-width: 992px) {
-    .student-leadership-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 560px) {
-    .student-leadership-grid {
-        grid-template-columns: 1fr;
-    }
+    gap: 16px;
 }
 
 .student-leader-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
-    padding: 22px 18px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-leader-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.07);
 }
 
-.leader-role-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 10px;
-    border-radius: 9999px;
+.leader-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 12px;
 }
 
-.badge-president {
-    background: #fef3c7;
-    color: #b45309;
-    border: 1px solid #fde68a;
-}
-
-.badge-vp {
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
-}
-
-.badge-secretary {
-    background: #ede9fe;
-    color: #6d28d9;
-    border: 1px solid #ddd6fe;
-}
-
 .leader-avatar {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
     background: #f8fafc;
-    border: 2px solid #e2e8f0;
+    border: 1px solid #e2e8f0;
     color: #475569;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
-    margin-bottom: 12px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.leader-role-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+}
+
+.badge-president {
+    color: #ff8800;
+}
+
+.badge-vp {
+    color: #009dff;
+}
+
+.badge-secretary {
+    color: #475569;
 }
 
 .leader-name {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #0f172a;
     margin: 0 0 4px;
+    line-height: 1.3;
 }
 
 .leader-dept {
-    font-size: 0.80rem;
+    font-size: 0.82rem;
     color: #64748b;
     margin: 0;
     font-weight: 500;
@@ -985,49 +896,39 @@ require_once __DIR__ . '/../includes/header.php';
 .advisory-board-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
-
-@media (max-width: 900px) {
-    .advisory-board-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 560px) {
-    .advisory-board-grid {
-        grid-template-columns: 1fr;
-    }
+    gap: 14px;
 }
 
 .advisory-member-card {
     background: #ffffff;
-    border: 1px solid #eef2f6;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 14px 16px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    min-width: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .advisory-member-card:hover {
     transform: translateY(-2px);
     border-color: #cbd5e1;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.06);
 }
 
 .advisory-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #f1f5f9;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #fafbfc;
+    border: 1px solid #e2e8f0;
     color: #64748b;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
+    font-size: 0.92rem;
     flex-shrink: 0;
 }
 
@@ -1048,7 +949,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .advisory-dept {
-    font-size: 0.77rem;
+    font-size: 0.78rem;
     color: #64748b;
     margin: 0;
     white-space: nowrap;
@@ -1060,37 +961,38 @@ require_once __DIR__ . '/../includes/header.php';
 .club-contact-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 28px 32px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border-radius: 12px;
+    padding: 28px 30px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .contact-card-header {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
 }
 
 .contact-header-icon {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
-    background: #ffedd5;
-    color: #ea580c;
+    background: #fafbfc;
+    border: 1px solid #e2e8f0;
+    color: #ff8800;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     flex-shrink: 0;
 }
 
 .contact-card-title {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
-    font-size: 1.22rem;
+    font-size: 1.18rem;
     font-weight: 800;
     color: #0f172a;
-    margin: 0 0 4px;
+    margin: 0 0 3px;
 }
 
 .contact-card-sub {
@@ -1102,57 +1004,48 @@ require_once __DIR__ . '/../includes/header.php';
 .contact-channels-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-}
-
-@media (max-width: 900px) {
-    .contact-channels-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 560px) {
-    .contact-channels-grid {
-        grid-template-columns: 1fr;
-    }
+    gap: 12px;
 }
 
 .contact-channel-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
-    background: #f8fafc;
+    padding: 12px 14px;
+    background: #fafbfc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     text-decoration: none;
-    transition: all 0.2s ease;
+    min-width: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .contact-channel-item:hover {
     background: #ffffff;
     border-color: #cbd5e1;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.06);
 }
 
 .contact-channel-item .channel-icon {
     width: 36px;
     height: 36px;
     border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     flex-shrink: 0;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.channel-email .channel-icon { background: #fee2e2; color: #dc2626; }
-.channel-instagram .channel-icon { background: #fce7f3; color: #db2777; }
-.channel-youtube .channel-icon { background: #fee2e2; color: #ef4444; }
-.channel-linkedin .channel-icon { background: #e0f2fe; color: #0284c7; }
-.channel-facebook .channel-icon { background: #e0e7ff; color: #4f46e5; }
-.channel-x .channel-icon { background: #f1f5f9; color: #0f172a; }
+.contact-channel-item:hover .channel-icon {
+    color: #ff8800;
+    border-color: #fed7aa;
+}
 
 .channel-text {
     flex: 1;
@@ -1161,11 +1054,11 @@ require_once __DIR__ . '/../includes/header.php';
 
 .channel-label {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.70rem;
     font-weight: 700;
     color: #64748b;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
 }
 
 .channel-value {
@@ -1176,6 +1069,85 @@ require_once __DIR__ . '/../includes/header.php';
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+@media (max-width: 992px) {
+    .student-leadership-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .advisory-board-grid,
+    .contact-channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .club-tagline-box {
+        padding: 22px 18px;
+        margin-bottom: 20px;
+    }
+
+    .club-narrative-card {
+        padding: 22px 18px;
+        margin-bottom: 28px;
+    }
+
+    .convener-featured-card {
+        padding: 18px;
+        margin-bottom: 24px;
+    }
+
+    .club-contact-card {
+        padding: 20px 16px;
+    }
+
+    .contact-card-header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .student-leadership-grid,
+    .advisory-board-grid,
+    .contact-channels-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .convener-card-inner {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .convener-avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+
+    .convener-name {
+        font-size: 1.12rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .convener-featured-card,
+    .faculty-dept-card,
+    .student-leader-card,
+    .advisory-member-card,
+    .contact-channel-item {
+        transition: none;
+    }
+
+    .convener-featured-card:hover,
+    .faculty-dept-card:hover,
+    .student-leader-card:hover,
+    .advisory-member-card:hover,
+    .contact-channel-item:hover {
+        transform: none;
+    }
 }
 </style>
 

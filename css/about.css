@@ -79,6 +79,13 @@
     flex-direction: column;
     gap: 4px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-metric-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 20px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.03);
 }
 
 .about-metric-num {
@@ -100,6 +107,18 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-metric-card,
+    .about-facility-item {
+        transition: none;
+    }
+
+    .about-metric-card:hover,
+    .about-facility-item:hover {
+        transform: none;
+    }
 }
 
 /* ==========================================================================
@@ -510,27 +529,41 @@
    Campus Facilities Strip
    ========================================================================== */
 .about-facilities-strip {
-    background: #fafbfc;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 30px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
 .about-facility-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
     display: flex;
     align-items: flex-start;
     gap: 14px;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-facility-item:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 20px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.03);
+}
+
+.about-facility-item > div:not(.about-facility-icon) {
+    min-width: 0;
 }
 
 .about-facility-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
     color: #ff8800;
     display: inline-flex;
     align-items: center;
@@ -541,16 +574,17 @@
 
 .about-facility-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: #0f172a;
     margin: 0 0 4px;
+    line-height: 1.3;
 }
 
 .about-facility-desc {
     font-size: 0.84rem;
     color: #64748b;
-    line-height: 1.5;
+    line-height: 1.55;
     margin: 0;
 }
 
@@ -611,9 +645,13 @@
     }
 
     .about-facilities-strip {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 24px;
-        gap: 20px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .about-facility-item {
+        padding: 18px;
+        gap: 12px;
     }
 }
 
@@ -837,20 +875,20 @@
     /* Facilities Strip */
     .about-facilities-strip {
         grid-template-columns: 1fr;
-        padding: 20px 16px;
-        gap: 16px;
-        border-radius: 12px;
-    }
-
-    .about-facility-item {
         gap: 12px;
     }
 
+    .about-facility-item {
+        padding: 16px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
     .about-facility-icon {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
         font-size: 1rem;
-        border-radius: 8px;
+        border-radius: 9px;
     }
 
     .about-facility-title {
@@ -859,7 +897,7 @@
 
     .about-facility-desc {
         font-size: 0.82rem;
-        line-height: 1.45;
+        line-height: 1.48;
     }
 }
 
@@ -956,6 +994,29 @@
         min-width: 150px;
         max-width: 170px;
         font-size: 0.84rem;
+    }
+
+    .about-facilities-strip {
+        gap: 10px;
+    }
+
+    .about-facility-item {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .about-facility-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+
+    .about-facility-title {
+        font-size: 0.9rem;
+    }
+
+    .about-facility-desc {
+        font-size: 0.8rem;
     }
 }
 

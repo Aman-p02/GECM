@@ -30,7 +30,7 @@ include_once __DIR__ . '/../includes/header.php';
 
         <div class="dev-grid">
 
-            <article class="dev-card">
+overview wale page me se ise hata do            <article class="dev-card">
                 <div>
                     <div class="dev-header-flex">
                         <div class="dev-img-wrapper" onclick="openDevImageModal('developers_pic/Vanit.png')" title="Click to view full photo">

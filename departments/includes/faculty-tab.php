@@ -80,12 +80,12 @@ if (isset($pdo) && $pdo) {
                     </div>
                     <div class="faculty-card-body">
                         <div class="faculty-card-top">
-                            <div class="faculty-rank"><?= htmlspecialchars($fac['designation'] ?: 'Faculty Member') ?></div>
                             <h3 class="faculty-name">
                                 <a href="<?= $root_path ?>departments/faculty-profile?id=<?= $fac['id'] ?>">
                                     <?= htmlspecialchars($fac['name']) ?>
                                 </a>
                             </h3>
+                            <div class="faculty-rank"><?= htmlspecialchars($fac['designation'] ?: 'Faculty Member') ?></div>
                         </div>
 
                         <div class="faculty-details-row">

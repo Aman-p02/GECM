@@ -117,8 +117,8 @@ include_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="faculty-card-body">
                 <div class="faculty-card-top">
-                    <div class="faculty-rank"><?= htmlspecialchars($faculty['designation'] ?: 'Faculty Member') ?></div>
                     <h1 class="faculty-name" style="font-size: 1.65rem;"><?= htmlspecialchars($faculty['name']) ?></h1>
+                    <div class="faculty-rank"><?= htmlspecialchars($faculty['designation'] ?: 'Faculty Member') ?></div>
                 </div>
 
                 <div class="faculty-details-row">

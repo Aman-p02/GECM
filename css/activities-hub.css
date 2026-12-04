@@ -94,9 +94,14 @@
    -------------------------------------------------------------------------- */
 .custom-select-wrap {
     position: relative;
+    z-index: 20;
     user-select: none;
     display: inline-block;
     vertical-align: middle;
+}
+
+.custom-select-wrap.is-open {
+    z-index: 850;
 }
 
 .custom-select-trigger {
@@ -223,6 +228,8 @@
 
 /* Secondary Action & Search Toolbar */
 .act-toolbar-strip {
+    position: relative;
+    z-index: 800;
     max-width: 1320px;
     margin: 24px auto 0;
     padding: 0 24px;
@@ -371,6 +378,8 @@
 
 /* Activities Cards Grid */
 .act-container {
+    position: relative;
+    z-index: 1;
     max-width: 1320px;
     margin: 36px auto 0;
     padding: 0 24px;
@@ -837,7 +846,7 @@ body.act-modal-open {
     opacity: 0;
     transition: opacity 0.25s ease;
     overscroll-behavior: contain;
-    touch-action: none;
+    touch-action: pan-y;
 }
 
 .act-modal-backdrop.is-active,
@@ -851,14 +860,37 @@ body.act-modal-open {
     border-radius: 16px;
     width: 100%;
     max-width: 860px;
-    max-height: 92vh;
+    max-height: 90vh;
+    max-height: 90dvh;
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
     box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.35);
     display: flex;
     flex-direction: column;
     animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     overscroll-behavior: contain;
-    touch-action: auto;
+    touch-action: pan-y;
+    box-sizing: border-box;
+}
+
+.act-modal-dialog::-webkit-scrollbar {
+    width: 6px;
+}
+
+.act-modal-dialog::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.act-modal-dialog::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.act-modal-dialog::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 
 @keyframes modalPop {
@@ -875,7 +907,9 @@ body.act-modal-open {
 
 .act-modal-media {
     width: 100%;
-    max-height: 460px;
+    max-height: 400px;
+    max-height: min(400px, 46dvh);
+    flex-shrink: 0;
     background: #0f172a;
     overflow: hidden;
     position: relative;
@@ -884,7 +918,8 @@ body.act-modal-open {
 .act-modal-media img {
     width: 100%;
     height: 100%;
-    max-height: 460px;
+    max-height: 400px;
+    max-height: min(400px, 46dvh);
     object-fit: cover;
     display: block;
 }
@@ -895,8 +930,10 @@ body.act-modal-open {
 .act-modal-slider-wrap {
     position: relative;
     width: 100%;
-    height: 460px;
-    max-height: 55vh;
+    height: 400px;
+    max-height: 46vh;
+    max-height: 46dvh;
+    flex-shrink: 0;
     background: #0b1120;
     overflow: hidden;
     user-select: none;
@@ -1067,22 +1104,23 @@ body.act-modal-open {
     z-index: 3;
 }
 
-@media (max-width: 640px) {
-    .act-modal-slider-wrap {
-        height: 280px;
-    }
-
-    .act-slider-arrow {
-        width: 34px;
-        height: 34px;
-        font-size: 0.85rem;
-    }
-}
-
 .act-modal-header {
-    padding: 24px 28px 16px;
+    padding: 22px 68px 16px 28px;
     position: relative;
     border-bottom: 1px solid #f1f5f9;
+    flex-shrink: 0;
+}
+
+.act-modal-title,
+.act-modal-header h2 {
+    font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .act-modal-close {
@@ -1109,20 +1147,110 @@ body.act-modal-open {
 }
 
 .act-modal-body {
-    padding: 24px 28px;
-    font-size: 0.96rem;
-    line-height: 1.7;
+    padding: 20px 28px 24px;
+    font-size: 0.98rem;
+    line-height: 1.74;
     color: #334155;
-    flex-grow: 1;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.act-modal-body p {
+    margin: 0 0 12px;
+}
+
+.act-modal-body p:last-child {
+    margin-bottom: 0;
 }
 
 .act-modal-footer {
-    padding: 16px 28px 24px;
+    padding: 16px 28px 22px;
     border-top: 1px solid #f1f5f9;
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 12px;
+    flex-shrink: 0;
+}
+
+.act-modal-footer .btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.act-modal-footer .btn-secondary:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #94a3b8;
+    transform: none;
+}
+
+@media (max-width: 640px) {
+    .act-modal-backdrop {
+        padding: 12px;
+    }
+
+    .act-modal-dialog {
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 14px;
+    }
+
+    .act-modal-media,
+    .act-modal-media img {
+        max-height: 240px;
+        max-height: clamp(190px, 32dvh, 250px);
+    }
+
+    .act-modal-slider-wrap {
+        height: 240px;
+        height: clamp(190px, 32dvh, 250px);
+        max-height: 250px;
+    }
+
+    .act-slider-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+    }
+
+    .act-modal-header {
+        padding: 18px 56px 14px 18px;
+    }
+
+    .act-modal-title,
+    .act-modal-header h2 {
+        font-size: 1.18rem !important;
+        line-height: 1.32 !important;
+    }
+
+    .act-modal-close {
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        font-size: 0.92rem;
+    }
+
+    .act-modal-body {
+        padding: 16px 18px 20px;
+        font-size: 0.92rem !important;
+        line-height: 1.68 !important;
+    }
+
+    .act-modal-footer {
+        padding: 14px 18px 18px;
+        gap: 10px;
+    }
+
+    .act-modal-footer .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 /* Responsive */
@@ -1168,7 +1296,7 @@ body.act-modal-open {
         padding: 0 16px;
         margin-top: 12px;
         position: relative;
-        z-index: 100;
+        z-index: 800;
     }
 
     .act-toolbar-inner {
