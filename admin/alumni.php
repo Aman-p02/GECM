@@ -67,9 +67,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($name) && !empty($company) && !empty($photo_url) && $id > 0) {
             $stmt = $pdo->prepare("UPDATE alumni SET name = ?, branch = ?, graduation_year = ?, company = ?, photo_url = ?, display_order = ?, is_active = ? WHERE id = ?");
             $stmt->execute([$name, $branch, $graduation_year, $company, $photo_url, $display_order, $is_active, $id]);
+            if ($photo_url !== $existingPhoto && strpos($existingPhoto, 'uploads/') === 0) {
+                deleteUploadedFile($existingPhoto);
+            }
             gecmCacheInvalidate('homepage_bundle');
             setFlashMessage('success', 'Alumni record updated successfully!');
             header('Location: alumni.php');
+            exit;
+        } else {
+            setFlashMessage('danger', 'Name, company, and photo are required.');
+            header('Location: alumni.php?edit=' . $id);
             exit;
         }
     }
@@ -83,8 +90,15 @@ if (isset($_GET['delete'])) {
     }
     $id = (int)$_GET['delete'];
     if ($id > 0) {
+        $photoStmt = $pdo->prepare("SELECT photo_url FROM alumni WHERE id = ?");
+        $photoStmt->execute([$id]);
+        $oldPhoto = (string)($photoStmt->fetchColumn() ?: '');
+
         $stmt = $pdo->prepare("DELETE FROM alumni WHERE id = ?");
         $stmt->execute([$id]);
+        if ($oldPhoto !== '' && strpos($oldPhoto, 'uploads/') === 0) {
+            deleteUploadedFile($oldPhoto);
+        }
         gecmCacheInvalidate('homepage_bundle');
         setFlashMessage('success', 'Alumni record deleted!');
         header('Location: alumni.php');
@@ -124,19 +138,34 @@ if ($pdo) {
     $alumniList = $stmt->fetchAll();
 }
 
+$activeAlumniCount = 0;
+foreach ($alumniList as $aItem) {
+    if (!empty($aItem['is_active'])) {
+        $activeAlumniCount++;
+    }
+}
+
 $current_page = 'alumni';
 $page_title = 'Manage Alumni';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="admin-card">
-    <div class="card-top">
+    <div class="card-top" style="flex-wrap: wrap; gap: 12px;">
         <div class="card-title-group">
             <h2 class="card-title">Manage Notable Alumni</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">
+                Connected directly to the Homepage <strong>Our Proud Alumni</strong> section (<strong><?= $activeAlumniCount ?></strong> active of <strong><?= count($alumniList) ?></strong> total).
+            </p>
         </div>
-        <button type="button" class="btn-add-new" onclick="openModal('addAlumniModal')">
-            + Add Notable Alumni
-        </button>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="../#alumni" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                <i class="fas fa-external-link-alt"></i> View on Homepage
+            </a>
+            <button type="button" class="btn-add-new" onclick="openModal('addAlumniModal')">
+                + Add Notable Alumni
+            </button>
+        </div>
     </div>
 
     <!-- Actions & Filter Row -->
@@ -169,7 +198,7 @@ require_once __DIR__ . '/includes/header.php';
                 <tr data-status="<?= $row['is_active'] ? 'active' : 'inactive' ?>">
                     <td style="font-weight: 700; color: var(--admin-primary); text-align: center;">#<?= $row['display_order'] ?></td>
                     <td>
-                        <img src="<?= htmlspecialchars(getAdminImageSrc($row['photo_url'])) ?>" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd;" onerror="this.src='https://via.placeholder.com/40?text=A';">
+                        <img src="<?= htmlspecialchars(getAdminImageSrc($row['photo_url'])) ?>" alt="<?= htmlspecialchars($row['name']) ?>" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0; background: #f8fafc;" onerror="this.onerror=null;this.src='../images/avatar_placeholder.svg';">
                     </td>
                     <td style="font-weight: 600; color: #1a263d;">
                         <?= htmlspecialchars($row['name']) ?>
@@ -244,10 +273,10 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="photo_file">Profile Photo from PC <span class="required">*</span></label>
-                    <input type="file" name="photo_file" id="photo_file" class="form-control" accept="image/*" required>
+                    <label class="form-label" for="photo_file">Profile Photo (Upload or URL) <span class="required">*</span></label>
+                    <input type="file" name="photo_file" id="photo_file" class="form-control" accept="image/*">
                     <div style="font-size: 11.5px; color: #6c757d; margin-top: 5px;">
-                        Select photo (JPG, PNG, WEBP) directly from your computer, or paste URL below if hosted online:
+                        Upload JPG, PNG, or WEBP from your computer, or paste an image URL below:
                     </div>
                     <input type="text" name="photo_url" id="photo_url" class="form-control" placeholder="Optional external image URL (https://...)" style="margin-top: 6px;">
                 </div>
@@ -312,7 +341,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-group">
                     <label class="form-label">Current Photo</label>
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
-                        <img src="<?= htmlspecialchars(getAdminImageSrc($editItem['photo_url'])) ?>" alt="Current" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd;">
+                        <img src="<?= htmlspecialchars(getAdminImageSrc($editItem['photo_url'])) ?>" alt="Current" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0; background: #f8fafc;" onerror="this.onerror=null;this.src='../images/avatar_placeholder.svg';">
                         <span style="font-size: 12px; color: #64748b;"><?= htmlspecialchars($editItem['photo_url']) ?></span>
                     </div>
                     <label class="form-label" for="edit_photo_file">Upload New Photo from PC (optional)</label>
@@ -342,5 +371,24 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 <?php endif; ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var addForm = document.querySelector('#addAlumniModal form');
+    if (addForm) {
+        addForm.addEventListener('submit', function (e) {
+            var fileInput = document.getElementById('photo_file');
+            var urlInput = document.getElementById('photo_url');
+            var hasFile = fileInput && fileInput.files && fileInput.files.length > 0;
+            var hasUrl = urlInput && urlInput.value.trim() !== '';
+            if (!hasFile && !hasUrl) {
+                e.preventDefault();
+                alert('Please select a photo from your computer or paste an image URL.');
+                if (fileInput) fileInput.focus();
+            }
+        });
+    }
+});
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

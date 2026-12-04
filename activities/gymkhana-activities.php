@@ -184,16 +184,13 @@ require_once __DIR__ . '/../includes/header.php';
                             <?= nl2br(htmlspecialchars($act['description'] ?? 'No detailed description available.')) ?>
                         </div>
 
-                        <div class="act-modal-footer">
-                            <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
+                        <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
+                            <div class="act-modal-footer">
                                 <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 22px; font-size:0.90rem; background:#ff8800; border-color:#ff8800; color:#fff;">
                                     <i class="fas fa-external-link-alt"></i> View Circular / Fixtures
                                 </a>
-                            <?php endif; ?>
-                            <button type="button" class="btn btn-secondary" onclick="closeActModal('<?= $modalId ?>')" style="padding:10px 22px; font-size:0.90rem;">
-                                Close
-                            </button>
-                        </div>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>

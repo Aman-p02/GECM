@@ -10,6 +10,7 @@ $totalNotices = 0;
 $totalEvents = 0;
 $totalShots = 0;
 $totalAlumni = 0;
+$activeAlumni = 0;
 $totalDepts = 0;
 $totalSlides = 0;
 $departments = [];
@@ -21,6 +22,7 @@ if ($pdo) {
         $totalEvents = (int)$pdo->query("SELECT COUNT(*) FROM events")->fetchColumn();
         $totalShots = (int)$pdo->query("SELECT COUNT(*) FROM latest_shots")->fetchColumn();
         $totalAlumni = (int)$pdo->query("SELECT COUNT(*) FROM alumni")->fetchColumn();
+        $activeAlumni = (int)$pdo->query("SELECT COUNT(*) FROM alumni WHERE is_active = 1")->fetchColumn();
         $totalDepts = (int)$pdo->query("SELECT COUNT(*) FROM departments")->fetchColumn();
         $totalSlides = (int)$pdo->query("SELECT COUNT(*) FROM hero_slides")->fetchColumn();
 
@@ -54,8 +56,43 @@ if ($pdo) {
     </div>
 </div>
 
-<!-- Quick-Access Cards for Cells & Achievements -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; margin-bottom: 24px;">
+<!-- Quick-Access Cards for Homepage, Cells & Achievements -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 24px;">
+
+    <!-- Homepage & Alumni Management Box -->
+    <div class="admin-card" style="margin-bottom: 0; padding: 22px; border-top: 4px solid #009dff;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 38px; height: 38px; border-radius: 8px; background: #eff6ff; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0;">Homepage &amp; Alumni</h3>
+                    <span style="font-size: 12px; color: #64748b;"><?= $activeAlumni ?> active of <?= $totalAlumni ?> alumni shown on Home</span>
+                </div>
+            </div>
+            <a href="alumni.php" class="btn btn-sm btn-primary" style="background: #009dff; border-color: #009dff; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 6px; text-decoration: none;">
+                + Manage Alumni
+            </a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+            <a href="alumni.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
+                <i class="fas fa-users" style="color: #009dff; margin-right: 4px;"></i> Notable Alumni (<?= $totalAlumni ?>)
+            </a>
+            <a href="hero.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
+                <i class="fas fa-images" style="color: #ff8800; margin-right: 4px;"></i> Hero Slides (<?= $totalSlides ?>)
+            </a>
+            <a href="notices.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
+                <i class="fas fa-bullhorn" style="color: #16a34a; margin-right: 4px;"></i> Notices (<?= $totalNotices ?>)
+            </a>
+            <a href="events.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
+                <i class="fas fa-calendar-alt" style="color: #7c3aed; margin-right: 4px;"></i> Events (<?= $totalEvents ?>)
+            </a>
+            <a href="departments.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
+                <i class="fas fa-building" style="color: #ca8a04; margin-right: 4px;"></i> Departments (<?= $totalDepts ?>)
+            </a>
+        </div>
+    </div>
 
     <!-- Achievements & Clubs Management Box -->
     <div class="admin-card" style="margin-bottom: 0; padding: 22px; border-top: 4px solid #ff8800;">

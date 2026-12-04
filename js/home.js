@@ -6,35 +6,48 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Alumni Carousel Auto-Scroll
     // ==============================================================
     const alumniCarousel = document.getElementById("alumniCarousel");
+    const alumniWrapper = document.getElementById("alumniWrapper") || (alumniCarousel ? alumniCarousel.parentElement : null);
     const alumniLeftBtn = document.getElementById("alumniLeftBtn") || document.querySelector(".alumni-wrapper .left-btn");
     const alumniRightBtn = document.getElementById("alumniRightBtn") || document.querySelector(".alumni-wrapper .right-btn");
 
     if (alumniCarousel) {
         const cards = Array.from(alumniCarousel.children);
+        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function getAlumniScrollStep() {
+            const firstCard = alumniCarousel.querySelector(".alumni-card");
+            if (!firstCard) return 312;
+            const styles = window.getComputedStyle(alumniCarousel);
+            const gap = parseFloat(styles.columnGap || styles.gap || "24") || 24;
+            return Math.round(firstCard.getBoundingClientRect().width + gap);
+        }
 
         function checkAlumniOverflow() {
             const hasOverflow = alumniCarousel.scrollWidth > alumniCarousel.clientWidth + 5;
             if (!hasOverflow) {
                 alumniCarousel.classList.add("no-overflow");
+                if (alumniWrapper) alumniWrapper.classList.remove("has-overflow");
                 if (alumniLeftBtn) alumniLeftBtn.style.display = "none";
                 if (alumniRightBtn) alumniRightBtn.style.display = "none";
             } else {
                 alumniCarousel.classList.remove("no-overflow");
-                if (alumniLeftBtn) alumniLeftBtn.style.display = "flex";
-                if (alumniRightBtn) alumniRightBtn.style.display = "flex";
+                if (alumniWrapper) alumniWrapper.classList.add("has-overflow");
+                if (alumniLeftBtn) alumniLeftBtn.style.display = "";
+                if (alumniRightBtn) alumniRightBtn.style.display = "";
             }
             return hasOverflow;
         }
 
         checkAlumniOverflow();
         window.addEventListener("resize", checkAlumniOverflow);
+        window.addEventListener("load", checkAlumniOverflow);
 
         let isAlumniPaused = false;
         let scrollDirection = 1; // 1: right, -1: left
-        let alumniSpeed = 0.75;
+        let alumniSpeed = 0.7;
 
         function autoScrollAlumni() {
-            if (!isAlumniPaused && checkAlumniOverflow()) {
+            if (!isAlumniPaused && !prefersReducedMotion && checkAlumniOverflow()) {
                 alumniCarousel.scrollLeft += alumniSpeed * scrollDirection;
                 const maxScroll = alumniCarousel.scrollWidth - alumniCarousel.clientWidth;
                 if (alumniCarousel.scrollLeft >= maxScroll - 2) {
@@ -43,20 +56,30 @@ document.addEventListener("DOMContentLoaded", () => {
                     scrollDirection = 1;
                 }
             }
+            if (!prefersReducedMotion) {
+                requestAnimationFrame(autoScrollAlumni);
+            }
+        }
+
+        // Auto-scroll when overflow exists and reduced motion is not preferred
+        if (cards.length > 3 && !prefersReducedMotion) {
             requestAnimationFrame(autoScrollAlumni);
         }
 
-        // Auto-scroll when overflow exists
-        if (cards.length > 3) {
-            requestAnimationFrame(autoScrollAlumni);
-        }
-
-        // Pause on hover and touch
+        // Pause on hover, keyboard focus, and touch
         alumniCarousel.addEventListener("mouseenter", () => {
             isAlumniPaused = true;
         });
 
         alumniCarousel.addEventListener("mouseleave", () => {
+            isAlumniPaused = false;
+        });
+
+        alumniCarousel.addEventListener("focusin", () => {
+            isAlumniPaused = true;
+        });
+
+        alumniCarousel.addEventListener("focusout", () => {
             isAlumniPaused = false;
         });
 
@@ -67,22 +90,22 @@ document.addEventListener("DOMContentLoaded", () => {
         alumniCarousel.addEventListener("touchend", () => {
             setTimeout(() => {
                 isAlumniPaused = false;
-            }, 2000);
+            }, 2200);
         }, { passive: true });
 
         // Carousel controls
         if (alumniLeftBtn && alumniRightBtn) {
             alumniLeftBtn.addEventListener("click", () => {
                 isAlumniPaused = true;
-                const scrollAmount = 304; // Card width + gap
-                alumniCarousel.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+                const scrollAmount = getAlumniScrollStep();
+                alumniCarousel.scrollBy({ left: -scrollAmount, behavior: prefersReducedMotion ? "auto" : "smooth" });
                 setTimeout(() => { isAlumniPaused = false; }, 2500);
             });
 
             alumniRightBtn.addEventListener("click", () => {
                 isAlumniPaused = true;
-                const scrollAmount = 304;
-                alumniCarousel.scrollBy({ left: scrollAmount, behavior: "smooth" });
+                const scrollAmount = getAlumniScrollStep();
+                alumniCarousel.scrollBy({ left: scrollAmount, behavior: prefersReducedMotion ? "auto" : "smooth" });
                 setTimeout(() => { isAlumniPaused = false; }, 2500);
             });
         }
@@ -316,26 +339,75 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. Department Carousel Controls
     // ==============================================================
     const deptGrid = document.getElementById("deptGrid");
+    const deptWrapper = document.getElementById("deptWrapper") || (deptGrid ? deptGrid.parentElement : null);
     const deptLeftBtn = document.getElementById("deptLeftBtn");
     const deptRightBtn = document.getElementById("deptRightBtn");
 
     if (deptGrid) {
+        const deptReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function getDeptScrollStep() {
+            const card = deptGrid.querySelector(".dept-card");
+            if (!card) return 312;
+            const styles = window.getComputedStyle(deptGrid);
+            const gap = parseFloat(styles.columnGap || styles.gap || "24") || 24;
+            return Math.round(card.getBoundingClientRect().width + gap);
+        }
+
+        function checkDeptOverflow() {
+            const hasOverflow = deptGrid.scrollWidth > deptGrid.clientWidth + 5;
+            if (!hasOverflow) {
+                deptGrid.classList.add("no-overflow");
+                if (deptWrapper) deptWrapper.classList.remove("has-overflow");
+                if (deptLeftBtn) deptLeftBtn.style.display = "none";
+                if (deptRightBtn) deptRightBtn.style.display = "none";
+            } else {
+                deptGrid.classList.remove("no-overflow");
+                if (deptWrapper) deptWrapper.classList.add("has-overflow");
+                if (deptLeftBtn) deptLeftBtn.style.display = "";
+                if (deptRightBtn) deptRightBtn.style.display = "";
+            }
+            return hasOverflow;
+        }
+
+        checkDeptOverflow();
+        window.addEventListener("resize", checkDeptOverflow);
+        window.addEventListener("load", checkDeptOverflow);
+
         if (deptLeftBtn && deptRightBtn) {
             deptLeftBtn.addEventListener("click", () => {
-                const card = deptGrid.querySelector(".dept-card");
-                const scrollDistance = card ? card.offsetWidth + 26 : 280;
-                deptGrid.scrollBy({ left: -scrollDistance, behavior: "smooth" });
+                const scrollDistance = getDeptScrollStep();
+                deptGrid.scrollBy({ left: -scrollDistance, behavior: deptReducedMotion ? "auto" : "smooth" });
             });
 
             deptRightBtn.addEventListener("click", () => {
-                const card = deptGrid.querySelector(".dept-card");
-                const scrollDistance = card ? card.offsetWidth + 26 : 280;
-                deptGrid.scrollBy({ left: scrollDistance, behavior: "smooth" });
+                const scrollDistance = getDeptScrollStep();
+                deptGrid.scrollBy({ left: scrollDistance, behavior: deptReducedMotion ? "auto" : "smooth" });
             });
         }
 
+        // Keep one visible department card in subtle featured hover state on desktop/tablet
+        const updateFeaturedDeptCard = () => {
+            const cards = Array.from(deptGrid.querySelectorAll(".dept-card"));
+            if (!cards.length) return;
+            if (window.innerWidth <= 768) {
+                cards.forEach(c => c.classList.remove("is-featured"));
+                return;
+            }
+            const gridRect = deptGrid.getBoundingClientRect();
+            const visibleCards = cards.filter(card => {
+                const rect = card.getBoundingClientRect();
+                return rect.right > gridRect.left + 20 && rect.left < gridRect.right - 20;
+            });
+            const targetCard = visibleCards[1] || visibleCards[0] || cards[0];
+            cards.forEach(card => {
+                card.classList.toggle("is-featured", card === targetCard);
+            });
+        };
+
         // Mobile active card peek & scale transition
         const updateActiveDeptCard = () => {
+            updateFeaturedDeptCard();
             if (window.innerWidth > 768) {
                 deptGrid.querySelectorAll(".dept-card").forEach(c => c.classList.remove("is-active"));
                 return;

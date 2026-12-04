@@ -30,7 +30,7 @@ include_once __DIR__ . '/../includes/header.php';
 
         <div class="dev-grid">
 
-overview wale page me se ise hata do            <article class="dev-card">
+            <article class="dev-card">
                 <div>
                     <div class="dev-header-flex">
                         <div class="dev-img-wrapper" onclick="openDevImageModal('developers_pic/Vanit.png')" title="Click to view full photo">
@@ -68,7 +68,7 @@ overview wale page me se ise hata do            <article class="dev-card">
                         <i class="fa-solid fa-bullseye" style="color: #e05638;"></i> Key Contributions:
                     </div>
                     <div class="dev-contributions-desc">
-                        Engineered the Global UI/UX System, Main Navigation, and responsive architecture across all 9 Engineering Departments, Academics, Administration, About &amp; Mandatory Disclosure,Library module, Hostel &amp mess and Activities. Built dynamic PHP/MySQL Admin CMS workflows and implemented a Cache-Aside layer with event-driven invalidation and stale fallback for high-traffic resilience.
+                        Engineered the Global UI/UX System, Main Navigation, and responsive architecture across all 9 Engineering Departments, Academics, Administration, About &amp; Mandatory Disclosure, Library module, Hostel &amp; Mess and Activities. Built dynamic PHP/MySQL Admin CMS workflows and implemented a Cache-Aside layer with event-driven invalidation and stale fallback for high-traffic resilience.
                     </div>
 
                     <div class="dev-tech-heading">

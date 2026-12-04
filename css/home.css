@@ -603,8 +603,46 @@
 }
 
 /* Academic departments section */
-#departments .section-title h3 {
-    color: #000000;
+.dept-section {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 72px 0 80px;
+}
+
+.dept-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 38px;
+}
+
+.dept-kicker {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff8800;
+    margin-bottom: 10px;
+}
+
+.dept-heading {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 0 12px;
+}
+
+.dept-lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 620px;
 }
 
 .dept-wrapper {
@@ -612,6 +650,7 @@
     display: flex;
     align-items: center;
     width: 100%;
+    padding: 0 46px;
 }
 
 .dept-grid {
@@ -621,7 +660,7 @@
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     gap: 24px;
-    padding: 16px 8px 28px;
+    padding: 16px 8px 26px;
     scrollbar-width: none;
     -ms-overflow-style: none;
     width: 100%;
@@ -639,23 +678,28 @@ a.dept-card {
 
 .dept-card {
     flex: 0 0 calc((100% - (24px * 3)) / 4);
-    min-width: 250px;
+    min-width: 220px;
     scroll-snap-align: start;
-    padding: 38px 24px 34px;
-    border-radius: 20px;
+    padding: 34px 22px 30px;
+    border-radius: 16px;
     text-align: center;
     border: 1px solid transparent;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     position: relative;
     overflow: hidden;
     cursor: pointer;
     user-select: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dept-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
+}
+
+.dept-card:focus-visible {
+    outline: 2px solid #009dff;
+    outline-offset: 3px;
 }
 
 /* Department category accent colors */
@@ -740,121 +784,276 @@ a.dept-card {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+@media (min-width: 769px) {
+    .dept-card.is-featured {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    .dept-card.is-featured .dept-icon {
+        transform: scale(1.08);
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .dept-grid:hover .dept-card.is-featured:not(:hover) {
+        transform: none;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .dept-grid:hover .dept-card.is-featured:not(:hover) .dept-icon {
+        transform: none;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+}
+
 .dept-card h3 {
-    font-size: 1.15rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.1rem;
     font-weight: 700;
+    letter-spacing: -0.015em;
     margin: 0;
-    color: #111827;
+    color: #0f172a;
     line-height: 1.35;
-    min-height: 48px;
+    min-height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Alumni marquee section */
+/* Alumni showcase section */
 .alumni-section {
-    background: #eef3f8;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
     position: relative;
-    padding: 60px 0 70px;
+    padding: 72px 0 80px;
+}
+
+.alumni-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 38px;
+}
+
+.alumni-kicker {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff8800;
+    margin-bottom: 10px;
+}
+
+.alumni-heading {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 0 12px;
+}
+
+.alumni-lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 620px;
 }
 
 .alumni-wrapper {
     position: relative;
     display: flex;
     align-items: center;
-    padding: 0 45px;
+    padding: 0 46px;
+}
+
+.alumni-wrapper.has-overflow::before,
+.alumni-wrapper.has-overflow::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    bottom: 20px;
+    width: 54px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.alumni-wrapper.has-overflow::before {
+    left: 44px;
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.alumni-wrapper.has-overflow::after {
+    right: 44px;
+    background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .alumni-carousel {
     display: flex;
+    align-items: stretch;
     gap: 24px;
     overflow-x: auto;
     scroll-behavior: auto;
-    /* Marquee continuous scroll keyframe */
-    padding: 25px 10px 35px;
+    padding: 16px 12px 26px;
     width: 100%;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
 }
 
+.alumni-carousel:focus-visible {
+    outline: 2px solid #009dff;
+    outline-offset: 4px;
+    border-radius: 16px;
+}
+
 .alumni-carousel.no-overflow {
     justify-content: center;
 }
-
 
 .alumni-carousel::-webkit-scrollbar {
     display: none;
 }
 
 .alumni-card {
-    min-width: 280px;
-    width: 280px;
+    min-width: 288px;
+    width: 288px;
     background: #ffffff;
-    border-radius: 18px;
-    padding: 30px 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 22px 22px;
     text-align: center;
-    box-shadow: 0 10px 25px -4px rgba(12, 59, 109, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     flex-shrink: 0;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    border: 1px solid rgba(12, 59, 109, 0.07);
-    position: relative;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
 .alumni-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 18px 40px -6px rgba(12, 59, 109, 0.16), 0 6px 14px rgba(0, 0, 0, 0.06);
-    border-color: rgba(243, 156, 18, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    border-color: #cbd5e1;
+}
+
+.alumni-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    padding: 3px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    margin: 0 auto 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: border-color 0.25s ease;
+}
+
+.alumni-card:hover .alumni-avatar {
+    border-color: #009dff;
 }
 
 .alumni-card img {
-    width: 96px;
-    height: 96px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    margin: 0 auto 16px;
-    border: 3.5px solid var(--secondary-color);
-    padding: 3px;
-    background: #fff;
     display: block;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    transition: transform 0.35s ease;
+    background: #f1f5f9;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .alumni-card:hover img {
-    transform: scale(1.08);
+    transform: scale(1.05);
 }
 
-.alumni-card h4 {
-    font-size: 1.18rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: var(--primary-color);
+.alumni-name {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
 }
 
-.alumni-card .batch {
-    font-size: 0.86rem;
-    color: var(--text-light);
-    margin-bottom: 12px;
+.alumni-batch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 7px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.8125rem;
+    color: #64748b;
     font-weight: 500;
+    line-height: 1.45;
+    margin: 0 0 18px;
 }
 
-.alumni-card .company {
-    font-size: 0.95rem;
+.alumni-meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.alumni-year {
+    font-size: 0.75rem;
     font-weight: 600;
-    color: var(--primary-color);
-    margin-top: 4px;
-    display: block;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 1px 8px;
 }
 
-/* Alumni carousel navigation buttons */
+.alumni-company-box {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.alumni-company-icon {
+    font-size: 0.78rem;
+    color: #ff8800;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.alumni-card:hover .alumni-company-icon {
+    color: #009dff;
+}
+
+.alumni-company {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.35;
+}
+
+/* Carousel navigation buttons */
 .scroll-btn {
     background: #ffffff;
-    color: #111827;
+    color: #0f172a;
     border: 1px solid #e2e8f0;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     cursor: pointer;
     position: absolute;
@@ -864,17 +1063,22 @@ a.dept-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
-    font-size: 0.90rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    font-size: 0.88rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .scroll-btn:hover {
-    background: #000000;
+    background: #009dff;
     color: #ffffff;
-    border-color: #000000;
-    transform: translateY(-50%) scale(1.08);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+    border-color: #009dff;
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 8px 20px rgba(0, 157, 255, 0.26);
+}
+
+.scroll-btn:focus-visible {
+    outline: 2px solid #009dff;
+    outline-offset: 2px;
 }
 
 .scroll-btn:active {
@@ -882,11 +1086,11 @@ a.dept-card {
 }
 
 .left-btn {
-    left: -12px;
+    left: 0;
 }
 
 .right-btn {
-    right: -12px;
+    right: 0;
 }
 
 /* Responsive media queries */
@@ -981,6 +1185,15 @@ a.dept-card {
     }
 
     /* Department cards mobile layout */
+    .dept-section {
+        padding: 52px 0 60px;
+    }
+
+    .dept-header {
+        margin-bottom: 28px;
+        padding: 0 16px;
+    }
+
     .dept-wrapper {
         padding: 0;
         overflow: hidden;
@@ -1025,8 +1238,22 @@ a.dept-card {
     }
 
     /* Alumni cards mobile layout */
+    .alumni-section {
+        padding: 52px 0 60px;
+    }
+
+    .alumni-header {
+        margin-bottom: 28px;
+        padding: 0 16px;
+    }
+
     .alumni-wrapper {
         padding: 0;
+    }
+
+    .alumni-wrapper.has-overflow::before,
+    .alumni-wrapper.has-overflow::after {
+        display: none;
     }
 
     .alumni-wrapper .scroll-btn {
@@ -1034,14 +1261,25 @@ a.dept-card {
     }
 
     .alumni-carousel {
-        padding: 20px 7.5vw 30px;
+        padding: 14px 7.5vw 24px;
         gap: 16px;
+        scroll-snap-type: x proximity;
     }
 
     .alumni-card {
-        min-width: 260px;
-        width: 260px;
-        padding: 25px 18px;
+        min-width: 264px;
+        width: 264px;
+        padding: 24px 18px 20px;
+        scroll-snap-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alumni-card,
+    .alumni-avatar,
+    .alumni-card img,
+    .scroll-btn {
+        transition: none !important;
     }
 }
 

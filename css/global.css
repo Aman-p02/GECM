@@ -1389,7 +1389,7 @@ h4 {
 }
 
 .back-to-top-btn:hover {
-    background: #e67a00 !important;
+    background: #009dff !important;
     box-shadow: none !important;
     transform: translateY(-2px) scale(1.04);
 }

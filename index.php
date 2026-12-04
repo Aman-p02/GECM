@@ -360,15 +360,17 @@ include_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Departments Section -->
-<section id="departments" class="section bg-light">
+<section id="departments" class="section dept-section">
     <div class="full-width-container">
-        <div class="section-title text-center">
-            <h3>Our Departments</h3>
-            <div class="title-underline"></div>
+        <div class="dept-header">
+            <span class="dept-kicker">Academic Excellence</span>
+            <h2 class="dept-heading">Our Departments</h2>
+            <p class="dept-lead">Explore undergraduate and postgraduate engineering programs shaping skilled professionals across nine core disciplines.</p>
         </div>
-        <div class="dept-wrapper">
-            <button class="scroll-btn dept-btn left-btn" id="deptLeftBtn" aria-label="Previous Department"><i
-                    class="fas fa-chevron-left"></i></button>
+        <div class="dept-wrapper" id="deptWrapper">
+            <button type="button" class="scroll-btn dept-btn left-btn" id="deptLeftBtn" aria-label="Previous Department">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
             <div class="dept-grid" id="deptGrid">
                 <?php
                 $deptUrlMap = [
@@ -394,15 +396,16 @@ include_once __DIR__ . '/includes/header.php';
                     'SH'    => 'dept-sh'
                 ];
 
-                foreach ($departmentsList as $dept):
+                foreach ($departmentsList as $deptIndex => $dept):
                     $deptCode = strtoupper(trim($dept['code'] ?? ''));
                     $deptName = trim($dept['name'] ?? '');
                     $colorClass = $deptColorMap[$deptCode] ?? 'dept-default';
+                    $featuredClass = ($deptIndex === 1) ? ' is-featured' : '';
                     $resolvedUrl = (!empty($dept['learn_more_url']) && $dept['learn_more_url'] !== '#')
                         ? $dept['learn_more_url']
                         : ($deptUrlMap[$deptCode] ?? '#');
                 ?>
-                <a href="<?= htmlspecialchars($resolvedUrl) ?>" class="dept-card <?= $colorClass ?>" <?= ($resolvedUrl === '#') ? 'tabindex="-1" aria-disabled="true" onclick="return false;"' : '' ?> style="cursor: <?= ($resolvedUrl !== '#') ? 'pointer' : 'default' ?>;">
+                <a href="<?= htmlspecialchars($resolvedUrl) ?>" class="dept-card <?= $colorClass . $featuredClass ?>" <?= ($resolvedUrl === '#') ? 'tabindex="-1" aria-disabled="true" onclick="return false;"' : '' ?> style="cursor: <?= ($resolvedUrl !== '#') ? 'pointer' : 'default' ?>;">
                     <div class="dept-icon">
                         <?php if (!empty($deptLogos[$dept['name']]) && file_exists(__DIR__ . '/' . $deptLogos[$dept['name']])): ?>
                             <img src="<?= htmlspecialchars($deptLogos[$dept['name']]) ?>" alt="<?= htmlspecialchars($dept['name']) ?> Icon" class="dept-img-icon">
@@ -414,8 +417,9 @@ include_once __DIR__ . '/includes/header.php';
                 </a>
                 <?php endforeach; ?>
             </div>
-            <button class="scroll-btn dept-btn right-btn" id="deptRightBtn" aria-label="Next Department"><i
-                    class="fas fa-chevron-right"></i></button>
+            <button type="button" class="scroll-btn dept-btn right-btn" id="deptRightBtn" aria-label="Next Department">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
 </section>
@@ -424,27 +428,65 @@ include_once __DIR__ . '/includes/header.php';
 <!-- Alumni Section -->
 <section id="alumni" class="section alumni-section">
     <div class="full-width-container">
-        <div class="section-title text-center">
-            <h2>Our Proud Alumni</h2>
-            <p>Leading the industry worldwide</p>
-            <div class="title-underline"></div>
+        <div class="alumni-header">
+            <span class="alumni-kicker">Alumni Network</span>
+            <h2 class="alumni-heading">Our Proud Alumni</h2>
+            <p class="alumni-lead">Graduates of Government Engineering College, Modasa leading innovation across global technology, research, and industry.</p>
         </div>
 
-        <div class="alumni-wrapper">
-            <button class="scroll-btn left-btn" id="alumniLeftBtn" aria-label="Previous Alumni"><i
-                    class="fas fa-chevron-left"></i></button>
-            <div class="alumni-carousel" id="alumniCarousel">
-                <?php foreach ($alumniList as $alumnus): ?>
-                <div class="alumni-card">
-                    <img src="<?= htmlspecialchars($alumnus['photo_url']) ?>" alt="<?= htmlspecialchars($alumnus['name']) ?>">
-                    <h4><?= htmlspecialchars($alumnus['name']) ?></h4>
-                    <p class="batch"><?= htmlspecialchars($alumnus['branch']) ?> &bull; <?= htmlspecialchars($alumnus['graduation_year']) ?></p>
-                    <p class="company"><?= htmlspecialchars($alumnus['company']) ?></p>
-                </div>
+        <div class="alumni-wrapper" id="alumniWrapper">
+            <button type="button" class="scroll-btn alumni-nav-btn left-btn" id="alumniLeftBtn" aria-label="Previous Alumni">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="alumni-carousel" id="alumniCarousel" tabindex="0" aria-label="Notable alumni showcase">
+                <?php foreach ($alumniList as $alumnus):
+                    $rawPhoto = trim((string)($alumnus['photo_url'] ?? ''));
+                    if ($rawPhoto === '') {
+                        $photoSrc = 'images/avatar_placeholder.svg';
+                    } elseif (strpos($rawPhoto, 'http://') === 0 || strpos($rawPhoto, 'https://') === 0 || strpos($rawPhoto, '//') === 0) {
+                        $photoSrc = $rawPhoto;
+                    } else {
+                        $photoSrc = ltrim(str_replace(['../', '..\\'], '', $rawPhoto), '/');
+                    }
+                    $branch = trim((string)($alumnus['branch'] ?? ''));
+                    $gradYear = trim((string)($alumnus['graduation_year'] ?? ''));
+                    $company = trim((string)($alumnus['company'] ?? ''));
+                ?>
+                <article class="alumni-card">
+                    <div class="alumni-avatar">
+                        <img src="<?= htmlspecialchars($photoSrc) ?>"
+                             alt="<?= htmlspecialchars($alumnus['name'] ?? 'GECM Alumnus') ?>"
+                             loading="lazy"
+                             width="88"
+                             height="88"
+                             onerror="this.onerror=null;this.src='images/avatar_placeholder.svg';">
+                    </div>
+                    <h3 class="alumni-name"><?= htmlspecialchars($alumnus['name'] ?? '') ?></h3>
+                    <?php if ($branch !== '' || ($gradYear !== '' && (int)$gradYear > 0)): ?>
+                    <p class="alumni-batch">
+                        <?php if ($branch !== ''): ?>
+                        <span class="alumni-branch"><?= htmlspecialchars($branch) ?></span>
+                        <?php endif; ?>
+                        <?php if ($branch !== '' && $gradYear !== '' && (int)$gradYear > 0): ?>
+                        <span class="alumni-meta-dot" aria-hidden="true"></span>
+                        <?php endif; ?>
+                        <?php if ($gradYear !== '' && (int)$gradYear > 0): ?>
+                        <span class="alumni-year">Batch <?= htmlspecialchars($gradYear) ?></span>
+                        <?php endif; ?>
+                    </p>
+                    <?php endif; ?>
+                    <?php if ($company !== ''): ?>
+                    <div class="alumni-company-box">
+                        <i class="fas fa-briefcase alumni-company-icon" aria-hidden="true"></i>
+                        <span class="alumni-company"><?= htmlspecialchars($company) ?></span>
+                    </div>
+                    <?php endif; ?>
+                </article>
                 <?php endforeach; ?>
             </div>
-            <button class="scroll-btn right-btn" id="alumniRightBtn" aria-label="Next Alumni"><i
-                    class="fas fa-chevron-right"></i></button>
+            <button type="button" class="scroll-btn alumni-nav-btn right-btn" id="alumniRightBtn" aria-label="Next Alumni">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
 </section>

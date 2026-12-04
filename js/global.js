@@ -439,4 +439,56 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    // Hover-open support for filter dropdowns on desktop mouse devices
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".custom-select-wrap").forEach(wrap => {
+            const trigger = wrap.querySelector(".custom-select-trigger");
+            const menu = wrap.querySelector(".custom-select-menu");
+            if (!trigger || !menu) return;
+
+            let closeTimer = null;
+
+            const openOnHover = () => {
+                clearTimeout(closeTimer);
+                document.querySelectorAll(".custom-select-wrap.is-open").forEach(other => {
+                    if (other !== wrap) {
+                        other.classList.remove("is-open");
+                        const otherTrigger = other.querySelector(".custom-select-trigger");
+                        if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+                    }
+                });
+                if (!wrap.classList.contains("is-open")) {
+                    wrap.classList.add("is-open");
+                    wrap.dataset.hoverOpenedAt = String(Date.now());
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+            };
+
+            const scheduleClose = () => {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(() => {
+                    delete wrap.dataset.hoverOpenedAt;
+                    wrap.classList.remove("is-open");
+                    trigger.setAttribute("aria-expanded", "false");
+                }, 130);
+            };
+
+            wrap.addEventListener("mouseenter", openOnHover);
+            wrap.addEventListener("mouseleave", scheduleClose);
+
+            trigger.addEventListener("click", (e) => {
+                const openedAt = parseInt(wrap.dataset.hoverOpenedAt || "0", 10);
+                if (openedAt && (Date.now() - openedAt) < 400 && wrap.classList.contains("is-open")) {
+                    delete wrap.dataset.hoverOpenedAt;
+                    e.stopImmediatePropagation();
+                }
+            }, true);
+
+            menu.addEventListener("click", () => {
+                clearTimeout(closeTimer);
+                delete wrap.dataset.hoverOpenedAt;
+            });
+        });
+    }
 });

@@ -75,6 +75,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="act-hero-inner act-reveal">
             <span class="act-kicker">INSTITUTIONAL SHOWCASE</span>
             <h1 class="act-heading" style="margin-bottom: 0;">Departmental Activities &amp; Events</h1>
+            <p class="act-lead" style="margin-top: 12px;">
+                Technical workshops, expert lectures, industrial visits, and hands-on engineering events organized across academic departments.
+            </p>
         </div>
     </header>
 
@@ -200,18 +203,13 @@ require_once __DIR__ . '/../includes/header.php';
                             <?= nl2br(htmlspecialchars($fullDesc)) ?>
                         </div>
 
-                        <div class="act-modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-                            <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
+                        <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
+                            <div class="act-modal-footer">
                                 <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="act-modal-link-mini dept-link-<?= strtolower($code) ?>" title="View Document">
                                     <i class="fas fa-external-link-alt"></i> <span>View</span>
                                 </a>
-                            <?php else: ?>
-                                <span></span>
-                            <?php endif; ?>
-                            <button type="button" class="btn btn-secondary" onclick="closeActModal('<?= $modalId ?>')" style="padding: 7px 18px; font-size: 0.86rem; border-radius: 6px;">
-                                Close
-                            </button>
-                        </div>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>

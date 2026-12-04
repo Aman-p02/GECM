@@ -99,6 +99,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="act-hero-inner act-reveal">
             <span class="act-kicker">CAMPUS LIFE &amp; FLAGSHIP INITIATIVES</span>
             <h1 class="act-heading" style="margin-bottom: 0;">College Activities &amp; Events</h1>
+            <p class="act-lead" style="margin-top: 12px;">
+                Highlights of annual cultural fests, technical symposiums, national observances, and flagship campus celebrations across GEC Modasa.
+            </p>
         </div>
     </header>
 
@@ -200,16 +203,13 @@ require_once __DIR__ . '/../includes/header.php';
                             <?= nl2br(htmlspecialchars($event['description'] ?? 'No detailed description available.')) ?>
                         </div>
 
-                        <div class="act-modal-footer">
-                            <?php if (!empty($event['view_url']) && $event['view_url'] !== '#'): ?>
+                        <?php if (!empty($event['view_url']) && $event['view_url'] !== '#'): ?>
+                            <div class="act-modal-footer">
                                 <a href="<?= htmlspecialchars($event['view_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 18px; font-size:0.88rem;">
                                     <i class="fas fa-external-link-alt"></i> View Full Notice / Registration
                                 </a>
-                            <?php endif; ?>
-                            <button type="button" class="btn btn-secondary" onclick="closeActModal('<?= $modalId ?>')" style="padding:8px 18px; font-size:0.88rem;">
-                                Close
-                            </button>
-                        </div>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>
