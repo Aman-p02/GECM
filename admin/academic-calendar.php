@@ -55,8 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
                 header('Location: academic-calendar.php');
                 exit;
             }
@@ -149,8 +149,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
                 header('Location: academic-calendar.php');
                 exit;
             }
@@ -381,7 +381,7 @@ require_once __DIR__ . '/includes/header.php';
                         </a>
                     </small>
                 <?php else: ?>
-                    <small style="color: #64748b; font-size: 12px; margin-top: 4px; display: block;">Max file size: 25 MB. Only PDF format supported.</small>
+                    <small style="color: #64748b; font-size: 12px; margin-top: 4px; display: block;">Max file size: 100 MB. Only PDF format supported.</small>
                 <?php endif; ?>
             </div>
         </div>

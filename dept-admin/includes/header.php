@@ -120,6 +120,16 @@ $flash = getDeptFlash();
                         <span>Publications</span>
                     </a>
                 </li>
+                <li class="menu-item <?= ($activeTab === 'instruction-materials') ? 'active' : '' ?>">
+                    <a href="instruction-materials.php" class="menu-link">
+                        <span>Instruction Material</span>
+                    </a>
+                </li>
+                <li class="menu-item <?= ($activeTab === 'academic-calendar') ? 'active' : '' ?>">
+                    <a href="academic-calendar.php" class="menu-link">
+                        <span>Academic Calendar</span>
+                    </a>
+                </li>
                 <li class="menu-item <?= ($activeTab === 'board') ? 'active' : '' ?>">
                     <a href="board.php" class="menu-link">
                         <span>Advisory Board</span>

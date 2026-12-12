@@ -2,6 +2,20 @@
 DirectoryIndex index.php index.html
 Options -Indexes
 
+# Allow up to 100MB file uploads on Apache mod_php
+<IfModule mod_php.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 110M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 110M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+
 # Prevent direct access to sensitive dotfiles and backup files
 <FilesMatch "^\.">
     Order allow,deny

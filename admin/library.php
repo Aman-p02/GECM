@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 20 * 1024 * 1024) {
-                setFlashMessage('danger', 'File size exceeds maximum limit of 20MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'File size exceeds maximum limit of 100MB.');
                 header('Location: library.php');
                 exit;
             }
@@ -354,7 +354,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div style="margin-bottom: 20px;">
                     <label style="display: block; font-weight: 600; font-size: 13px; color: #374151; margin-bottom: 6px;">Select Excel Spreadsheet (.xlsx, .xls)</label>
                     <input type="file" name="xlsx_file" accept=".xlsx,.xls,.csv" required class="form-control" style="font-size: 13px;">
-                    <small style="color: #64748b; font-size: 12px; display: block; margin-top: 4px;">File will be linked directly to the "View" button for this department.</small>
+                    <small style="color: #64748b; font-size: 12px; display: block; margin-top: 4px;">Maximum file size: 100MB. File will be linked directly to the "View" button for this department.</small>
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; gap: 8px;">

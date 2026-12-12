@@ -87,6 +87,7 @@ if ($pdo) {
                     <li>Keep faculty roster up-to-date with correct designations and emails.</li>
                     <li>Post recent workshops, industrial visits, and expert talks under Activities.</li>
                     <li>Record faculty research publications with journal and conference citations.</li>
+                    <li>Upload subject-wise instruction materials (PDF), learning resource links, feedback links, and department academic calendars.</li>
                     <li>Publish department biannual newsletters for students and accreditation audits.</li>
                 </ul>
             </div>
@@ -107,6 +108,12 @@ if ($pdo) {
             </a>
             <a href="publications.php" class="btn" style="background:#ffffff; color:#2c3e50; border:1px solid #ced4da; padding:9px; border-radius:4px; font-weight:600; text-align:center; text-decoration:none;">
                 Add Research Paper
+            </a>
+            <a href="instruction-materials.php" class="btn" style="background:#ffffff; color:#2c3e50; border:1px solid #ced4da; padding:9px; border-radius:4px; font-weight:600; text-align:center; text-decoration:none;">
+                Instruction Materials &amp; Links
+            </a>
+            <a href="academic-calendar.php" class="btn" style="background:#ffffff; color:#2c3e50; border:1px solid #ced4da; padding:9px; border-radius:4px; font-weight:600; text-align:center; text-decoration:none;">
+                Academic Calendar (PDF)
             </a>
             <a href="newsletters.php" class="btn" style="background:#ffffff; color:#2c3e50; border:1px solid #ced4da; padding:9px; border-radius:4px; font-weight:600; text-align:center; text-decoration:none;">
                 Upload Newsletter (PDF)

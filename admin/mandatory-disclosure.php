@@ -40,8 +40,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] === UPLOAD_ERR_NO_FILE) {
             setFlashMessage('danger', 'Please select a valid PDF file to upload.');
+            header('Location: mandatory-disclosure.php');
+            exit;
+        }
+        if ($_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+            setFlashMessage('danger', ($_FILES['pdf_file']['error'] === UPLOAD_ERR_INI_SIZE || $_FILES['pdf_file']['error'] === UPLOAD_ERR_FORM_SIZE)
+                ? 'PDF file exceeds the server upload limit (Max 100MB / server upload_max_filesize=' . ini_get('upload_max_filesize') . ').'
+                : 'File upload failed with error code ' . (int)$_FILES['pdf_file']['error'] . '.');
             header('Location: mandatory-disclosure.php');
             exit;
         }
@@ -55,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        if ($file['size'] > 25 * 1024 * 1024) {
-            setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+        if ($file['size'] > 100 * 1024 * 1024) {
+            setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
             header('Location: mandatory-disclosure.php');
             exit;
         }
@@ -145,8 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
                 header('Location: mandatory-disclosure.php?edit_doc=' . $id);
                 exit;
             }
@@ -320,7 +327,7 @@ require_once __DIR__ . '/includes/header.php';
                     <label class="form-label" style="font-weight: 600;">PDF Document File <?= $editDoc ? '' : '<span style="color: #ef4444;">*</span>' ?></label>
                     <input type="file" name="pdf_file" class="form-control" accept=".pdf" <?= $editDoc ? '' : 'required' ?> style="padding: 5px 8px; font-size: 13px;">
                     <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
-                        PDF filename automatically becomes the title. Max size: 25MB.
+                        PDF filename automatically becomes the title. Max size: 100MB.
                     </div>
                     <?php if ($editDoc && !empty($editDoc['file_path'])): ?>
                         <div style="margin-top: 4px; font-size: 12px;">

@@ -29,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
                 header('Location: idp.php');
                 exit;
             }
@@ -171,7 +171,7 @@ require_once __DIR__ . '/includes/header.php';
                 </label>
                 <input type="file" name="pdf_file" class="form-control" accept=".pdf" required style="padding: 9px 12px; font-size: 13.5px; background: #ffffff;">
                 <div style="font-size: 12px; color: #64748b; margin-top: 6px;">
-                    <i class="fas fa-info-circle"></i> Only PDF files are allowed. Maximum file size: 25 MB.
+                    <i class="fas fa-info-circle"></i> Only PDF files are allowed. Maximum file size: 100 MB.
                     <?php if ($activeIdp): ?>
                         <span style="color: #ea580c; font-weight: 600; margin-left: 6px;">Uploading a new PDF will automatically replace the existing one and keep its original filename.</span>
                     <?php endif; ?>

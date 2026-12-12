@@ -51,14 +51,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $academic_year = date('Y');
         }
 
-        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] === UPLOAD_ERR_NO_FILE) {
             setFlashMessage('danger', 'Please select a valid PDF file to upload.');
             header('Location: rankings.php');
             exit;
         }
 
         // Auto-extract title from PDF filename if left empty
-        if (empty($title)) {
+        if (empty($title) && $_FILES['pdf_file']['error'] === UPLOAD_ERR_OK) {
             $rawBase = pathinfo($_FILES['pdf_file']['name'], PATHINFO_FILENAME);
             $title = trim(preg_replace('/[_\-]+/', ' ', $rawBase));
             if (empty($title)) {
@@ -235,7 +235,7 @@ require_once __DIR__ . '/includes/header.php';
                     <label class="form-label" style="font-weight: 600;">Ranking Report PDF <?= ($editItem && !empty($editItem['file_path']) && $editItem['file_path'] !== '#') ? '' : '<span style="color: #ef4444;">*</span>' ?></label>
                     <input type="file" name="pdf_file" id="pdf_file" class="form-control" accept=".pdf" <?= ($editItem && !empty($editItem['file_path']) && $editItem['file_path'] !== '#') ? '' : 'required' ?> style="padding: 5px 8px; font-size: 13px;">
                     <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
-                        PDF format only. Maximum size: 25MB. Title auto-populates from PDF name if blank.
+                        PDF format only. Maximum size: 100MB. Title auto-populates from PDF name if blank.
                     </div>
                     <?php if ($editItem && !empty($editItem['file_path'])): ?>
                         <div style="margin-top: 5px; font-size: 12px;">

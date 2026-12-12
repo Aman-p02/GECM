@@ -150,7 +150,7 @@ require_once __DIR__ . '/includes/header.php';
                 <label class="form-label" style="font-weight: 600;">Signed MoU PDF <?= ($editItem && !empty($editItem['file_path']) && $editItem['file_path'] !== '#') ? '' : '<span style="color: #ef4444;">*</span>' ?></label>
                 <input type="file" name="pdf_file" id="pdf_file" class="form-control" accept=".pdf" <?= ($editItem && !empty($editItem['file_path']) && $editItem['file_path'] !== '#') ? '' : 'required' ?> style="padding: 5px 8px; font-size: 13px;">
                 <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
-                    PDF format only. Maximum size: 25MB.
+                    PDF format only. Maximum size: 100MB.
                 </div>
                 <?php if ($editItem && !empty($editItem['file_path'])): ?>
                     <div style="margin-top: 5px; font-size: 12px;">

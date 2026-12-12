@@ -334,7 +334,7 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
                 <div>
                     <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">
-                        Select PDF Document (Max 25MB)
+                        Select PDF Document (Max 100MB)
                     </label>
                     <input type="file" name="dept_team_pdf" accept="application/pdf" class="form-control" style="font-size: 13px; padding: 6px 10px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;">
                 </div>

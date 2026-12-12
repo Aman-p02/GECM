@@ -205,3 +205,41 @@ document.addEventListener('click', function (e) {
         e.target.classList.remove('show');
     }
 });
+
+// Global 100 MB client-side file upload size guard
+(function () {
+    const MAX_UPLOAD_MB = 100;
+    const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
+
+    function checkFileInputLimit(input) {
+        if (!input || !input.files || !input.files.length) return true;
+        for (let i = 0; i < input.files.length; i++) {
+            if (input.files[i].size > MAX_UPLOAD_BYTES) {
+                const sizeMb = (input.files[i].size / (1024 * 1024)).toFixed(1);
+                alert('Selected file "' + input.files[i].name + '" (' + sizeMb + ' MB) exceeds the maximum allowed limit of ' + MAX_UPLOAD_MB + ' MB.');
+                input.value = '';
+                return false;
+            }
+        }
+        return true;
+    }
+
+    document.addEventListener('change', function (e) {
+        if (e.target && e.target.matches('input[type="file"]')) {
+            checkFileInputLimit(e.target);
+        }
+    });
+
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (!form || !form.querySelectorAll) return;
+        const fileInputs = form.querySelectorAll('input[type="file"]');
+        for (let i = 0; i < fileInputs.length; i++) {
+            if (!checkFileInputLimit(fileInputs[i])) {
+                e.preventDefault();
+                fileInputs[i].focus();
+                return;
+            }
+        }
+    });
+})();

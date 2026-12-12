@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] === UPLOAD_ERR_NO_FILE) {
             setFlashMessage('danger', 'Please upload a PDF file.');
             header('Location: dept-newsletters.php?dept=' . $deptCode);
             exit;
@@ -415,7 +415,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-group">
                     <label class="form-label" for="add_pdf">Select PDF Document <span class="required">*</span></label>
                     <input type="file" name="pdf_file" id="add_pdf" class="form-control" accept="application/pdf,.pdf" required>
-                    <small style="color: #64748b; font-size: 11px;">Max allowed size: 25MB. Must be a valid .pdf file.</small>
+                    <small style="color: #64748b; font-size: 11px;">Max allowed size: 100MB. Must be a valid .pdf file.</small>
                 </div>
 
                 <div class="form-group">

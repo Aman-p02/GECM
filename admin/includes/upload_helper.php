@@ -1,8 +1,33 @@
 <?php
 /**
  * GEC MODASA - Image & PDF Upload Handler
- * Supports direct file uploads from PC with validation and preview.
+ * Supports direct file uploads from PC with validation and preview (Max 100MB).
  */
+
+if (!defined('GECM_MAX_UPLOAD_MB')) {
+    define('GECM_MAX_UPLOAD_MB', 100);
+}
+if (!defined('GECM_MAX_UPLOAD_BYTES')) {
+    define('GECM_MAX_UPLOAD_BYTES', GECM_MAX_UPLOAD_MB * 1024 * 1024);
+}
+
+function gecmGetUploadErrorMessage($errorCode) {
+    switch ($errorCode) {
+        case UPLOAD_ERR_INI_SIZE:
+        case UPLOAD_ERR_FORM_SIZE:
+            return 'Uploaded file exceeds the server upload limit (Max ' . GECM_MAX_UPLOAD_MB . 'MB / server upload_max_filesize=' . ini_get('upload_max_filesize') . ').';
+        case UPLOAD_ERR_PARTIAL:
+            return 'File was only partially uploaded. Please try again.';
+        case UPLOAD_ERR_NO_TMP_DIR:
+            return 'Server missing a temporary folder for uploads.';
+        case UPLOAD_ERR_CANT_WRITE:
+            return 'Server failed to write uploaded file to disk.';
+        case UPLOAD_ERR_EXTENSION:
+            return 'A PHP extension stopped the file upload.';
+        default:
+            return 'Upload failed with error code ' . (int)$errorCode . '.';
+    }
+}
 
 function handleImageUpload($fileOrKey, $subfolder = 'general', $existingPath = null, $urlFallback = null) {
     $file = null;
@@ -10,6 +35,13 @@ function handleImageUpload($fileOrKey, $subfolder = 'general', $existingPath = n
         $file = $fileOrKey;
     } elseif (is_string($fileOrKey) && isset($_FILES[$fileOrKey])) {
         $file = $_FILES[$fileOrKey];
+    }
+
+    if ($file && isset($file['error']) && $file['error'] !== UPLOAD_ERR_OK && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+        return [
+            'success' => false,
+            'error'   => gecmGetUploadErrorMessage($file['error'])
+        ];
     }
 
     if ($file && $file['error'] === UPLOAD_ERR_OK) {
@@ -23,10 +55,10 @@ function handleImageUpload($fileOrKey, $subfolder = 'general', $existingPath = n
             ];
         }
 
-        if ($file['size'] > 10 * 1024 * 1024) {
+        if ($file['size'] > GECM_MAX_UPLOAD_BYTES) {
             return [
                 'success' => false,
-                'error'   => 'File size exceeds maximum limit of 10MB.'
+                'error'   => 'File size exceeds maximum limit of ' . GECM_MAX_UPLOAD_MB . 'MB.'
             ];
         }
 
@@ -110,7 +142,7 @@ function handleMultipleImageUpload($filesKey, $subfolder = 'cell_activities') {
             if (!in_array($ext, $allowedExtensions)) {
                 continue;
             }
-            if ($_FILES[$filesKey]['size'][$i] > 10 * 1024 * 1024) {
+            if ($_FILES[$filesKey]['size'][$i] > GECM_MAX_UPLOAD_BYTES) {
                 continue;
             }
 
@@ -137,7 +169,7 @@ function getAdminImageSrc($path) {
 }
 
 /**
- * Handle PDF Document Uploads with validation (max 25MB)
+ * Handle PDF Document Uploads with validation (max 100MB)
  */
 function handlePdfUpload($fileOrKey, $subfolder = 'documents', $existingPath = null) {
     $file = null;
@@ -145,6 +177,13 @@ function handlePdfUpload($fileOrKey, $subfolder = 'documents', $existingPath = n
         $file = $fileOrKey;
     } elseif (is_string($fileOrKey) && isset($_FILES[$fileOrKey])) {
         $file = $_FILES[$fileOrKey];
+    }
+
+    if ($file && isset($file['error']) && $file['error'] !== UPLOAD_ERR_OK && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+        return [
+            'success' => false,
+            'error'   => gecmGetUploadErrorMessage($file['error'])
+        ];
     }
 
     if ($file && $file['error'] === UPLOAD_ERR_OK) {
@@ -157,10 +196,10 @@ function handlePdfUpload($fileOrKey, $subfolder = 'documents', $existingPath = n
             ];
         }
 
-        if ($file['size'] > 25 * 1024 * 1024) {
+        if ($file['size'] > GECM_MAX_UPLOAD_BYTES) {
             return [
                 'success' => false,
-                'error'   => 'PDF file size exceeds maximum limit of 25MB.'
+                'error'   => 'PDF file size exceeds maximum limit of ' . GECM_MAX_UPLOAD_MB . 'MB.'
             ];
         }
 

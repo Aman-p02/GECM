@@ -270,7 +270,7 @@ require_once __DIR__ . '/includes/header.php';
                     <label class="form-label" for="add_image_file">Upload Chapter Image from PC <span class="required">*</span></label>
                     <input type="file" name="image_file" id="add_image_file" class="form-control" accept="image/*" required>
                     <div style="font-size: 11.5px; color: #6c757d; margin-top: 5px;">
-                        Supported formats: JPG, PNG, WEBP, GIF (Max size: 10MB).
+                        Supported formats: JPG, PNG, WEBP, GIF (Max size: 100MB).
                     </div>
                     <input type="text" name="image_url" id="add_image_url" class="form-control" placeholder="Or enter existing image path / URL (optional fallback)" style="margin-top: 6px;">
                 </div>

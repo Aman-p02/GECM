@@ -86,8 +86,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'File size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'File size exceeds maximum limit of 100MB.');
                 header('Location: hostel-mess?tab=rules');
                 exit;
             }
@@ -605,7 +605,7 @@ include __DIR__ . '/includes/header.php';
         <div class="form-group" style="margin-bottom: 1.25rem;">
             <label class="form-label" style="font-weight: 600;">Select New Hostel Rules &amp; Regulations PDF <span class="text-danger">*</span></label>
             <input type="file" name="rules_pdf" class="form-control" accept=".pdf" required>
-            <small class="text-muted">PDF format only. Maximum file size: 25MB.</small>
+            <small class="text-muted">PDF format only. Maximum file size: 100MB.</small>
         </div>
         <button type="submit" class="btn btn-primary" style="font-weight: 600;">
             <i class="fas fa-upload"></i> Upload &amp; Update Rules PDF

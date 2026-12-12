@@ -38,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (!in_array($mimeType, $allowedTypes)) {
                 $error = 'Invalid image format. Only JPG, PNG, and WebP are allowed.';
-            } elseif ($file['size'] > 3 * 1024 * 1024) {
-                $error = 'Photo file size exceeds 3MB limit.';
+            } elseif ($file['size'] > 100 * 1024 * 1024) {
+                $error = 'Photo file size exceeds 100MB limit.';
             } else {
                 $deptFolder = strtolower($faculty['dept_code']);
                 $uploadDir = __DIR__ . '/../uploads/faculty/' . $deptFolder . '/';
@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div style="flex:1; min-width:240px;">
                         <input type="file" name="photo" id="photo" class="form-control" accept="image/png, image/jpeg, image/webp">
                         <small style="color:var(--text-muted); font-size:11px; display:block; margin-top:4px;">
-                            Supported formats: JPG, PNG, WEBP (Max 3MB). Leave blank to keep current photo.
+                            Supported formats: JPG, PNG, WEBP (Max 100MB). Leave blank to keep current photo.
                         </small>
                     </div>
                 </div>

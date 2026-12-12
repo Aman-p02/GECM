@@ -25,8 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $academic_year = trim($_POST['academic_year'] ?? '');
         $is_active = isset($_POST['is_active']) ? 1 : 0;
 
-        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+        if (!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] === UPLOAD_ERR_NO_FILE) {
             setFlashMessage('danger', 'Please select a valid PDF file to upload.');
+            header('Location: brochure.php');
+            exit;
+        }
+        if ($_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+            setFlashMessage('danger', ($_FILES['pdf_file']['error'] === UPLOAD_ERR_INI_SIZE || $_FILES['pdf_file']['error'] === UPLOAD_ERR_FORM_SIZE)
+                ? 'PDF file exceeds the server upload limit (Max 100MB / server upload_max_filesize=' . ini_get('upload_max_filesize') . ').'
+                : 'File upload failed with error code ' . (int)$_FILES['pdf_file']['error'] . '.');
             header('Location: brochure.php');
             exit;
         }
@@ -40,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        if ($file['size'] > 25 * 1024 * 1024) {
-            setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+        if ($file['size'] > 100 * 1024 * 1024) {
+            setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
             header('Location: brochure.php');
             exit;
         }
@@ -145,8 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            if ($file['size'] > 25 * 1024 * 1024) {
-                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 25MB.');
+            if ($file['size'] > 100 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file size exceeds maximum limit of 100MB.');
                 header('Location: brochure.php?edit=' . $id);
                 exit;
             }
@@ -327,7 +334,7 @@ require_once __DIR__ . '/includes/header.php';
                            <?= $editItem ? '' : 'required' ?> 
                            style="padding: 7px 10px; font-size: 13.5px;">
                     <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
-                        PDF files only. Maximum file size: 25MB. Original file name is preserved.
+                        PDF files only. Maximum file size: 100MB. Original file name is preserved.
                     </div>
                     <?php if ($editItem && !empty($editItem['file_path'])): ?>
                         <div style="margin-top: 6px; font-size: 12.5px;">

@@ -1525,6 +1525,9 @@
     display: flex;
     gap: 18px;
     align-items: flex-start;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
     transition: var(--dept-transition);
 }
 
@@ -1532,6 +1535,11 @@
     border-color: #cbd5e1;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.dept-resource-card:hover .dept-resource-link {
+    gap: 9px;
+    text-decoration: underline;
 }
 
 .dept-resource-icon {
@@ -1645,6 +1653,27 @@
     font-family: var(--dept-font-display);
 }
 
+.dept-feedback-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 6px;
+    background: #ff8800;
+    color: #ffffff;
+    font-family: var(--dept-font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dept-feedback-cta:hover {
+    background: #009dff;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 /* Document & Session Tables */
 .dept-doc-table td {
     vertical-align: middle;
@@ -1692,6 +1721,10 @@
     background: var(--dept-accent);
     color: #ffffff;
     border-color: var(--dept-accent);
+}
+
+a.dept-btn-download {
+    text-decoration: none;
 }
 
 /* Newsletter Cards Grid */

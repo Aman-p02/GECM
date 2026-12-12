@@ -15,6 +15,23 @@ function checkAdminAuth() {
         header('Location: login?msg=Please+login+to+continue');
         exit;
     }
+
+    // Catch requests truncated when uploaded payload exceeds PHP post_max_size
+    if (
+        $_SERVER['REQUEST_METHOD'] === 'POST' &&
+        empty($_POST) &&
+        empty($_FILES) &&
+        !empty($_SERVER['CONTENT_LENGTH']) &&
+        (int)$_SERVER['CONTENT_LENGTH'] > 0 &&
+        stripos($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data') !== false
+    ) {
+        setFlashMessage(
+            'danger',
+            'Upload rejected by server configuration: total POST size exceeds server post_max_size (' . ini_get('post_max_size') . '). Ensure server allows up to 100MB uploads.'
+        );
+        header('Location: ' . ($_SERVER['REQUEST_URI'] ?? 'dashboard.php'));
+        exit;
+    }
 }
 
 function getLoggedInAdmin() {
