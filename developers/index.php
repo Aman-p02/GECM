@@ -95,7 +95,6 @@ include_once __DIR__ . '/../includes/header.php';
                     <div class="dev-stack-category">Tools &amp; Performance:</div>
                     <div class="dev-pills-wrap">
                         <span class="dev-badge dev-badge-red">Git &amp; GitHub</span>
-                        <span class="dev-badge dev-badge-red">CI/CD Pipeline</span>
                         <span class="dev-badge dev-badge-red">Stale-Fallback Caching</span>
                         <span class="dev-badge dev-badge-red">JSON File Storage</span>
                         <span class="dev-badge dev-badge-red">Performance Optimization</span>

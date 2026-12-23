@@ -18,20 +18,20 @@ if (!isset($pdo) || !$pdo) {
     }
 }
 
+if (!function_exists('gecmFetchDeptTabCached')) {
+    require_once __DIR__ . '/../../includes/cache_helper.php';
+}
+
 $deptCode = $deptCode ?? 'CE';
 $deptName = $deptName ?? 'Department';
 $root_path = $root_path ?? '../../';
 
-$deptFaculties = [];
-if (isset($pdo) && $pdo) {
-    try {
-        $stmt = $pdo->prepare("SELECT * FROM faculties WHERE dept_code = ? AND is_active = 1 ORDER BY display_order ASC, id ASC");
-        $stmt->execute([$deptCode]);
-        $deptFaculties = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        error_log("Dept Faculty Query Error ($deptCode): " . $e->getMessage());
-    }
-}
+$facultiesOffline = false;
+$deptFaculties = gecmFetchDeptTabCached('dept_faculties', $deptCode, $pdo ?? null, function (PDO $conn, string $code) {
+    $stmt = $conn->prepare("SELECT * FROM faculties WHERE dept_code = ? AND is_active = 1 ORDER BY display_order ASC, id ASC");
+    $stmt->execute([$code]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}, $facultiesOffline);
 ?>
 
 <!-- Tab: Faculty Directory -->
@@ -46,8 +46,8 @@ if (isset($pdo) && $pdo) {
         <?php if (empty($deptFaculties)): ?>
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 40px; text-align: center; color: #64748b;">
                 <i class="fas fa-user-graduate" style="font-size: 36px; color: #94a3b8; margin-bottom: 12px; display: block;"></i>
-                <p style="font-size: 16px; margin: 0 0 6px 0; font-weight: 600; color: #334155;">Faculty Directory Updating</p>
-                <p style="font-size: 14px; margin: 0; color: #64748b;">No active faculty members have been published for this department yet.</p>
+                <p style="font-size: 16px; margin: 0 0 6px 0; font-weight: 600; color: #334155;"><?= $facultiesOffline ? 'Database Connection Unavailable' : 'Faculty Directory Updating' ?></p>
+                <p style="font-size: 14px; margin: 0; color: #64748b;"><?= $facultiesOffline ? 'MySQL service is currently offline. Saved faculty profiles will reappear automatically once the database is running.' : 'No active faculty members have been published for this department yet.' ?></p>
             </div>
         <?php else: ?>
             <?php foreach ($deptFaculties as $fac): ?>

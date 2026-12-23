@@ -100,12 +100,15 @@ function ensureDeptAcademicSchema($pdo) {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
 
+        // Normalize legacy Upcoming rows to Archived (only Active & Archived statuses are used)
+        $pdo->exec("UPDATE department_academic_calendars SET status_label = 'Archived' WHERE status_label = 'Upcoming'");
+
         // Seed initial Mechanical Engineering rows once on table creation
         if (!$calExisted) {
             $calSeed = [
-                ['ME', '2025-26', 'EVEN Term', 'EVEN 2025-26', 'Upcoming', 1],
-                ['ME', '2025-26', 'ODD Term', 'ODD 2025-26', 'Upcoming', 2],
-                ['ME', '2024-25', 'EVEN Term', 'EVEN 2024-25', 'Active', 3],
+                ['ME', '2025-26', 'EVEN Term', 'EVEN 2025-26', 'Active', 1],
+                ['ME', '2025-26', 'ODD Term', 'ODD 2025-26', 'Archived', 2],
+                ['ME', '2024-25', 'EVEN Term', 'EVEN 2024-25', 'Archived', 3],
                 ['ME', '2024-25', 'ODD Term', 'ODD 2024-25 (Revised)', 'Archived', 4],
                 ['ME', '2024-25', 'ODD Term', 'ODD 2024-25', 'Archived', 5],
                 ['ME', '2023-24', 'EVEN Term', 'EVEN 2023-24 (Revised)', 'Archived', 6],
@@ -236,4 +239,37 @@ function gecmDeleteDeptAsset($relativePath) {
     if (file_exists($fullPath) && is_file($fullPath)) {
         @unlink($fullPath);
     }
+}
+
+/**
+ * Mark other academic calendars in a department as Archived so only the latest stays Active.
+ */
+function gecmArchiveOtherDeptCalendars($pdo, $deptCode, $excludeId = 0) {
+    if (!$pdo) {
+        return;
+    }
+    if ($excludeId > 0) {
+        $stmt = $pdo->prepare("UPDATE department_academic_calendars SET status_label = 'Archived' WHERE dept_code = ? AND id != ?");
+        $stmt->execute([$deptCode, (int)$excludeId]);
+    } else {
+        $stmt = $pdo->prepare("UPDATE department_academic_calendars SET status_label = 'Archived' WHERE dept_code = ?");
+        $stmt->execute([$deptCode]);
+    }
+}
+
+/**
+ * Fetch department academic calendars with the Active entry always first on top.
+ */
+function gecmFetchDeptCalendars($pdo, $deptCode, $activeOnly = false) {
+    if (!$pdo) {
+        return [];
+    }
+    $where = $activeOnly ? "dept_code = ? AND is_active = 1" : "dept_code = ?";
+    $stmt = $pdo->prepare("
+        SELECT * FROM department_academic_calendars
+        WHERE {$where}
+        ORDER BY (status_label = 'Active') DESC, academic_year DESC, display_order ASC, id DESC
+    ");
+    $stmt->execute([$deptCode]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }

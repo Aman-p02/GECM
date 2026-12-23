@@ -133,14 +133,18 @@ h4 {
 }
 
 .btn-primary {
-    background-color: var(--secondary-color);
+    background-color: #ff8800;
+    border-color: #ff8800;
     color: #fff;
 }
 
-.btn-primary:hover {
-    background-color: var(--secondary-hover);
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: #009dff;
+    border-color: #009dff;
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+    box-shadow: none;
 }
 
 .btn-secondary {

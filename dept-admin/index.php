@@ -87,7 +87,7 @@ if ($pdo) {
                     <li>Keep faculty roster up-to-date with correct designations and emails.</li>
                     <li>Post recent workshops, industrial visits, and expert talks under Activities.</li>
                     <li>Record faculty research publications with journal and conference citations.</li>
-                    <li>Upload subject-wise instruction materials (PDF), learning resource links, feedback links, and department academic calendars.</li>
+                    <li>Add Google Drive instruction material links, learning resource links, feedback links, and department academic calendars.</li>
                     <li>Publish department biannual newsletters for students and accreditation audits.</li>
                 </ul>
             </div>

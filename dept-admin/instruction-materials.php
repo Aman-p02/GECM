@@ -90,64 +90,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         $material_type = trim($_POST['material_type'] ?? 'Lecture Notes');
         $title = trim($_POST['title'] ?? '');
         $description = trim($_POST['description'] ?? '');
+        $safeDriveUrl = gecmSanitizeDirectLink($_POST['drive_url'] ?? '');
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
-        $currentPdf = trim($_POST['current_pdf'] ?? '');
-        $currentSize = trim($_POST['current_size'] ?? '');
 
-        if ($subject_name === '' || $title === '') {
-            $error = 'Subject Name and Material Title are required.';
+        if ($subject_name === '' || $title === '' || $safeDriveUrl === '') {
+            $error = 'Material Title, Subject Name, and a valid Google Drive HTTP/HTTPS URL are required.';
         } else {
-            $pdfPath = $currentPdf;
-            $fileSize = $currentSize;
-            $hasNewUpload = isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] !== UPLOAD_ERR_NO_FILE;
-
-            if ($submitId === 0 && !$hasNewUpload) {
-                $error = 'Please upload a PDF file (Max 100MB).';
-            } elseif ($hasNewUpload) {
-                $deptSubdir = 'dept_materials/' . strtolower($deptCode);
-                $upload = handlePdfUpload('pdf_file', $deptSubdir, $currentPdf ?: null);
-                if (!$upload['success']) {
-                    $error = $upload['error'];
-                } else {
-                    $pdfPath = $upload['path'];
-                    $fileSize = $upload['file_size'] ?? $currentSize;
-                    if ($currentPdf !== '' && $pdfPath !== $currentPdf) {
-                        gecmDeleteDeptAsset($currentPdf);
-                    }
-                }
+            if ($submitId > 0) {
+                $stmt = $pdo->prepare("
+                    UPDATE department_instruction_materials
+                    SET semester = ?, subject_code = ?, subject_name = ?, material_type = ?, title = ?,
+                        description = ?, file_path = ?, file_size = NULL, display_order = ?, is_active = ?, updated_at = NOW()
+                    WHERE id = ? AND dept_code = ?
+                ");
+                $stmt->execute([
+                    $semester, ($subject_code !== '' ? $subject_code : null), $subject_name, $material_type, $title,
+                    ($description !== '' ? $description : null), $safeDriveUrl,
+                    $display_order, $is_active, $submitId, $deptCode
+                ]);
+                setDeptFlash('success', 'Instruction material Google Drive link updated.');
+            } else {
+                $stmt = $pdo->prepare("
+                    INSERT INTO department_instruction_materials
+                    (dept_code, semester, subject_code, subject_name, material_type, title, description, file_path, file_size, display_order, is_active)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
+                ");
+                $stmt->execute([
+                    $deptCode, $semester, ($subject_code !== '' ? $subject_code : null), $subject_name, $material_type, $title,
+                    ($description !== '' ? $description : null), $safeDriveUrl,
+                    $display_order, $is_active
+                ]);
+                setDeptFlash('success', 'Instruction material Google Drive link added.');
             }
-
-            if ($error === '') {
-                if ($submitId > 0) {
-                    $stmt = $pdo->prepare("
-                        UPDATE department_instruction_materials
-                        SET semester = ?, subject_code = ?, subject_name = ?, material_type = ?, title = ?,
-                            description = ?, file_path = ?, file_size = ?, display_order = ?, is_active = ?, updated_at = NOW()
-                        WHERE id = ? AND dept_code = ?
-                    ");
-                    $stmt->execute([
-                        $semester, ($subject_code !== '' ? $subject_code : null), $subject_name, $material_type, $title,
-                        ($description !== '' ? $description : null), $pdfPath, ($fileSize !== '' ? $fileSize : null),
-                        $display_order, $is_active, $submitId, $deptCode
-                    ]);
-                    setDeptFlash('success', 'Instruction material updated successfully.');
-                } else {
-                    $stmt = $pdo->prepare("
-                        INSERT INTO department_instruction_materials
-                        (dept_code, semester, subject_code, subject_name, material_type, title, description, file_path, file_size, display_order, is_active)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    ");
-                    $stmt->execute([
-                        $deptCode, $semester, ($subject_code !== '' ? $subject_code : null), $subject_name, $material_type, $title,
-                        ($description !== '' ? $description : null), $pdfPath, ($fileSize !== '' ? $fileSize : null),
-                        $display_order, $is_active
-                    ]);
-                    setDeptFlash('success', 'Instruction material uploaded successfully.');
-                }
-                header('Location: instruction-materials.php?tab=materials');
-                exit;
-            }
+            header('Location: instruction-materials.php?tab=materials');
+            exit;
         }
     } elseif ($formType === 'resource') {
         $sectionTab = 'resources';
@@ -298,7 +275,7 @@ if ($pdo) {
 <!-- Sub-Navigation Tabs -->
 <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
     <a href="instruction-materials.php?tab=materials" class="btn-sm" style="padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 13.5px; text-decoration: none; <?= ($sectionTab === 'materials') ? 'background: #1a263d; color: #ffffff;' : 'background: #ffffff; color: #334155; border: 1px solid #cbd5e1;' ?>">
-        Instruction Material PDFs (<?= count($materials) ?>)
+        Instruction Material Links (<?= count($materials) ?>)
     </a>
     <a href="instruction-materials.php?tab=resources" class="btn-sm" style="padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 13.5px; text-decoration: none; <?= ($sectionTab === 'resources') ? 'background: #1a263d; color: #ffffff;' : 'background: #ffffff; color: #334155; border: 1px solid #cbd5e1;' ?>">
         Learning Resources Links (<?= count($resources) ?>)
@@ -309,19 +286,19 @@ if ($pdo) {
 </div>
 
 <?php if ($sectionTab === 'materials'): ?>
-<!-- ==================== TAB 1: INSTRUCTION MATERIAL PDFs ==================== -->
+<!-- ==================== TAB 1: INSTRUCTION MATERIAL (GDRIVE LINKS) ==================== -->
 <div class="admin-card">
     <div class="card-top">
         <div>
-            <h2 class="card-title">Instruction Material (Lecture Notes, Lab Manuals &amp; Assignments)</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: var(--admin-text-muted);">Upload subject-wise PDF materials for students (Max 100MB per PDF).</p>
+            <h2 class="card-title">Instruction Material (Google Drive Links)</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: var(--admin-text-muted);">Add Google Drive folder or file links for course notes, lab manuals, and assignments.</p>
         </div>
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <a href="<?= htmlspecialchars($livePageUrl) ?>#instruction-material" target="_blank" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                 <i class="fas fa-external-link-alt"></i> View on Site
             </a>
             <button type="button" class="btn-add-new" onclick="openMatModal()">
-                + Upload Material PDF
+                + Add Material Link
             </button>
         </div>
     </div>
@@ -329,7 +306,7 @@ if ($pdo) {
     <div class="table-responsive">
         <?php if (empty($materials)): ?>
             <div style="text-align: center; padding: 48px 20px; color: var(--admin-text-muted);">
-                <p>No instruction material PDFs uploaded yet for <?= htmlspecialchars($deptName) ?>.</p>
+                <p>No instruction material Google Drive links added yet for <?= htmlspecialchars($deptName) ?>.</p>
             </div>
         <?php else: ?>
             <table class="admin-table">
@@ -339,13 +316,16 @@ if ($pdo) {
                         <th>Title &amp; Subject</th>
                         <th style="width: 110px;">Semester</th>
                         <th style="width: 130px;">Category</th>
-                        <th style="width: 150px;">PDF</th>
+                        <th>Google Drive Link</th>
                         <th style="width: 100px;">Status</th>
                         <th style="width: 120px; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($materials as $mat): ?>
+                    <?php foreach ($materials as $mat):
+                        $rawMatUrl = trim((string)($mat['file_path'] ?? ''));
+                        $matHref = preg_match('#^https?://#i', $rawMatUrl) ? $rawMatUrl : ('../' . ltrim($rawMatUrl, '/'));
+                    ?>
                         <tr>
                             <td style="font-weight: 700; color: var(--admin-primary); text-align: center;">#<?= (int)$mat['display_order'] ?></td>
                             <td>
@@ -358,8 +338,8 @@ if ($pdo) {
                             <td><span class="badge badge-secondary"><?= htmlspecialchars($mat['semester']) ?></span></td>
                             <td><?= htmlspecialchars($mat['material_type']) ?></td>
                             <td>
-                                <a href="../<?= htmlspecialchars(ltrim($mat['file_path'], '/')) ?>" target="_blank" style="color: var(--admin-primary); font-weight: 600;">
-                                    <i class="fas fa-file-pdf" style="color: #dc2626;"></i> View PDF <?= !empty($mat['file_size']) ? '(' . htmlspecialchars($mat['file_size']) . ')' : '' ?>
+                                <a href="<?= htmlspecialchars($matHref) ?>" target="_blank" rel="noopener noreferrer" style="color: #009dff; font-weight: 500; word-break: break-all;">
+                                    <?= htmlspecialchars($rawMatUrl) ?> <i class="fas fa-external-link-alt" style="font-size: 11px;"></i>
                                 </a>
                             </td>
                             <td>
@@ -372,7 +352,7 @@ if ($pdo) {
                                     <a href="javascript:void(0);" onclick='editMatModal(<?= htmlspecialchars(json_encode($mat), ENT_QUOTES, "UTF-8") ?>)' class="btn-table-action btn-edit" title="Edit">
                                         <i class="fas fa-pencil-alt"></i>
                                     </a>
-                                    <a href="instruction-materials.php?tab=materials&action=delete_material&id=<?= (int)$mat['id'] ?>" class="btn-table-action btn-delete" title="Delete" onclick="return confirm('Delete this material PDF?');">
+                                    <a href="instruction-materials.php?tab=materials&action=delete_material&id=<?= (int)$mat['id'] ?>" class="btn-table-action btn-delete" title="Delete" onclick="return confirm('Delete this material link?');">
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
                                 </div>
@@ -385,18 +365,16 @@ if ($pdo) {
     </div>
 </div>
 
-<!-- MODAL: ADD / EDIT MATERIAL -->
+<!-- MODAL: ADD / EDIT MATERIAL LINK -->
 <div class="modal-overlay" id="matModal">
     <div class="modal-dialog" style="max-width: 620px;">
         <div class="modal-header">
-            <h3 class="modal-title" id="matModalTitle">Upload Instruction Material</h3>
+            <h3 class="modal-title" id="matModalTitle">Add Instruction Material (Google Drive Link)</h3>
             <button type="button" class="btn-close-modal" onclick="closeMatModal()">&times;</button>
         </div>
-        <form action="instruction-materials.php?tab=materials" method="POST" enctype="multipart/form-data">
+        <form action="instruction-materials.php?tab=materials" method="POST">
             <input type="hidden" name="form_type" value="material">
             <input type="hidden" name="record_id" id="mat_record_id" value="0">
-            <input type="hidden" name="current_pdf" id="mat_current_pdf" value="">
-            <input type="hidden" name="current_size" id="mat_current_size" value="">
 
             <div class="modal-body">
                 <div class="form-group">
@@ -448,10 +426,9 @@ if ($pdo) {
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="mat_pdf">PDF Document <span class="required" id="mat_pdf_req">*</span></label>
-                    <input type="file" name="pdf_file" id="mat_pdf" class="form-control" accept="application/pdf,.pdf">
-                    <div id="mat_current_pdf_preview" style="font-size: 12px; color: #0284c7; margin-top: 6px; display: none;"></div>
-                    <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">PDF only. Maximum file size: 100MB.</small>
+                    <label class="form-label" for="mat_url">Google Drive Link (URL) <span class="required">*</span></label>
+                    <input type="url" name="drive_url" id="mat_url" class="form-control" placeholder="https://drive.google.com/..." required>
+                    <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Users clicking this material on the website redirect directly to this Google Drive link.</small>
                 </div>
 
                 <div class="form-row">
@@ -471,7 +448,7 @@ if ($pdo) {
 
             <div class="modal-footer">
                 <button type="button" class="btn-secondary" onclick="closeMatModal()">Cancel</button>
-                <button type="submit" class="btn-add-new" id="matSubmitBtn">Upload &amp; Save</button>
+                <button type="submit" class="btn-add-new" id="matSubmitBtn">Save Material Link</button>
             </div>
         </form>
     </div>
@@ -696,22 +673,17 @@ if ($pdo) {
 
 <script>
 function openMatModal() {
-    document.getElementById('matModalTitle').textContent = 'Upload Instruction Material';
-    document.getElementById('matSubmitBtn').textContent = 'Upload & Save';
+    document.getElementById('matModalTitle').textContent = 'Add Instruction Material (Google Drive Link)';
+    document.getElementById('matSubmitBtn').textContent = 'Save Material Link';
     document.getElementById('mat_record_id').value = '0';
-    document.getElementById('mat_current_pdf').value = '';
-    document.getElementById('mat_current_size').value = '';
     document.getElementById('mat_title').value = '';
     document.getElementById('mat_subject').value = '';
     document.getElementById('mat_code').value = '';
     document.getElementById('mat_sem').value = 'All Semesters';
     document.getElementById('mat_type').value = 'Lecture Notes';
     document.getElementById('mat_desc').value = '';
+    document.getElementById('mat_url').value = '';
     document.getElementById('mat_order').value = '1';
-    document.getElementById('mat_pdf').value = '';
-    document.getElementById('mat_pdf').required = true;
-    document.getElementById('mat_pdf_req').style.display = 'inline';
-    document.getElementById('mat_current_pdf_preview').style.display = 'none';
     document.getElementById('mat_active').checked = true;
     document.getElementById('matModal').classList.add('active');
 }
@@ -720,26 +692,14 @@ function editMatModal(data) {
     document.getElementById('matModalTitle').textContent = 'Edit Instruction Material';
     document.getElementById('matSubmitBtn').textContent = 'Save Changes';
     document.getElementById('mat_record_id').value = data.id || '0';
-    document.getElementById('mat_current_pdf').value = data.file_path || '';
-    document.getElementById('mat_current_size').value = data.file_size || '';
     document.getElementById('mat_title').value = data.title || '';
     document.getElementById('mat_subject').value = data.subject_name || '';
     document.getElementById('mat_code').value = data.subject_code || '';
     document.getElementById('mat_sem').value = data.semester || 'All Semesters';
     document.getElementById('mat_type').value = data.material_type || 'Lecture Notes';
     document.getElementById('mat_desc').value = data.description || '';
+    document.getElementById('mat_url').value = data.file_path || '';
     document.getElementById('mat_order').value = (data.display_order !== undefined) ? data.display_order : 0;
-    document.getElementById('mat_pdf').value = '';
-    document.getElementById('mat_pdf').required = !data.file_path;
-    document.getElementById('mat_pdf_req').style.display = data.file_path ? 'none' : 'inline';
-
-    var prev = document.getElementById('mat_current_pdf_preview');
-    if (data.file_path) {
-        prev.textContent = 'Current PDF: ' + data.file_path + (data.file_size ? ' (' + data.file_size + ')' : '') + '. Leave empty to keep it.';
-        prev.style.display = 'block';
-    } else {
-        prev.style.display = 'none';
-    }
     document.getElementById('mat_active').checked = (data.is_active == 1);
     document.getElementById('matModal').classList.add('active');
 }

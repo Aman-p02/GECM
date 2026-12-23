@@ -20,6 +20,7 @@ if ($action === 'delete' && !empty($_GET['id'])) {
     try {
         $delStmt = $pdo->prepare("DELETE FROM faculties WHERE id = ? AND dept_code = ?");
         $delStmt->execute([$delId, $deptCode]);
+        gecmCacheInvalidate('dept_faculties_');
         setDeptFlash('success', 'Faculty profile deleted successfully.');
         header('Location: faculty.php');
         exit;
@@ -66,11 +67,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
                 $stmt->execute([$name, $designation, $qualification, $experience, $date_of_joining, $area_of_interest, $email, $website, $photo_url, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCacheInvalidate('dept_faculties_');
                 setDeptFlash('success', 'Faculty details updated successfully.');
             } else {
                 $cleanUser = strtolower($deptCode . '_' . substr(preg_replace('/[^a-zA-Z]/', '', $name), 0, 5) . '_' . time());
                 $stmt = $pdo->prepare("INSERT INTO faculties (dept_code, username, name, designation, qualification, experience, date_of_joining, area_of_interest, email, website, photo_url, display_order, is_active, is_registered) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)");
                 $stmt->execute([$deptCode, $cleanUser, $name, $designation, $qualification, $experience, $date_of_joining, $area_of_interest, $email, $website, $photo_url, $display_order, $is_active]);
+                gecmCacheInvalidate('dept_faculties_');
                 setDeptFlash('success', "New faculty member '{$name}' added successfully.");
             }
             header('Location: faculty.php');

@@ -25,9 +25,8 @@ if (!isset($active_page)) {
     $active_page = "home";
 }
 
-// Track unique visitor and per-page analytics silently before HTML output
+// Load visitor tracker helpers without blocking initial HTML output
 require_once __DIR__ . '/visitor_tracker.php';
-trackUniqueVisitorVisit($page_title);
 ?>
 <!DOCTYPE html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
@@ -108,12 +107,12 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
     <link rel="stylesheet" href="<?= $root_path . htmlspecialchars($extra_css); ?>?v=<?= file_exists(__DIR__ . '/../' . $extra_css) ? filemtime(__DIR__ . '/../' . $extra_css) : time() ?>">
     <?php endif; ?>
 <?php endif; ?>
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local Typography & Icons -->
+    <link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fontawesome/css/all.min.css">
+<?php if (!empty($preload_hero_image)): ?>
+    <link rel="preload" as="image" href="<?= $root_path . htmlspecialchars($preload_hero_image); ?>">
+<?php endif; ?>
 </head>
 
 <body>

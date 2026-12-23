@@ -36,6 +36,7 @@ if ($action === 'delete' && !empty($_GET['id'])) {
             }
         }
 
+        gecmCacheInvalidate('dept_activities_');
         setDeptFlash('success', 'Activity deleted successfully.');
         header('Location: activities.php');
         exit;
@@ -76,10 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
                 $stmt->execute([$title, $activity_date, $image_url, $short_description, $description, $external_url, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCacheInvalidate('dept_activities_');
                 setDeptFlash('success', 'Activity updated successfully.');
             } else {
                 $stmt = $pdo->prepare("INSERT INTO department_activities (dept_code, title, activity_date, image_url, short_description, description, external_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([$deptCode, $title, $activity_date, $image_url, $short_description, $description, $external_url, $display_order, $is_active]);
+                gecmCacheInvalidate('dept_activities_');
                 setDeptFlash('success', 'New activity published successfully.');
             }
             header('Location: activities.php');

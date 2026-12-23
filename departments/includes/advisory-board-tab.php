@@ -18,36 +18,34 @@ if (!isset($pdo) || !$pdo) {
     }
 }
 
+if (!function_exists('gecmFetchDeptTabCached')) {
+    require_once __DIR__ . '/../../includes/cache_helper.php';
+}
+
 $deptCode = $deptCode ?? 'CE';
 $deptName = $deptName ?? 'Department';
 $root_path = $root_path ?? '../../';
 
-$boardDocs = [];
 $yearCounts = [];
-$totalDocs = 0;
+$boardOffline = false;
+$boardDocs = gecmFetchDeptTabCached('dept_board', $deptCode, $pdo ?? null, function (PDO $conn, string $code) {
+    $stmt = $conn->prepare("
+        SELECT * FROM department_advisory_board 
+        WHERE dept_code = ? AND is_active = 1 
+        ORDER BY display_order ASC, id DESC
+    ");
+    $stmt->execute([$code]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}, $boardOffline);
 
-if (isset($pdo) && $pdo) {
-    try {
-        $stmt = $pdo->prepare("
-            SELECT * FROM department_advisory_board 
-            WHERE dept_code = ? AND is_active = 1 
-            ORDER BY display_order ASC, id DESC
-        ");
-        $stmt->execute([$deptCode]);
-        $boardDocs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $totalDocs = count($boardDocs);
-
-        foreach ($boardDocs as $doc) {
-            $yr = trim($doc['academic_year'] ?: '');
-            if (!empty($yr)) {
-                $yearCounts[$yr] = ($yearCounts[$yr] ?? 0) + 1;
-            }
-        }
-        krsort($yearCounts);
-    } catch (Exception $e) {
-        error_log("Dept Advisory Board Query Error ($deptCode): " . $e->getMessage());
+$totalDocs = count($boardDocs);
+foreach ($boardDocs as $doc) {
+    $yr = trim($doc['academic_year'] ?: '');
+    if (!empty($yr)) {
+        $yearCounts[$yr] = ($yearCounts[$yr] ?? 0) + 1;
     }
 }
+krsort($yearCounts);
 $boardPaneId = $boardPaneId ?? 'tab-advisory-board';
 ?>
 
@@ -63,8 +61,8 @@ $boardPaneId = $boardPaneId ?? 'tab-advisory-board';
         <?php if (empty($boardDocs)): ?>
             <div style="background: var(--dept-bg-subtle, #f8fafc); border: 1px solid var(--dept-border, #e2e8f0); border-radius: 6px; padding: 48px 24px; text-align: center; color: var(--dept-muted, #64748b); margin-top: 24px;">
                 <i class="fas fa-file-pdf" style="font-size: 36px; color: var(--dept-muted, #94a3b8); margin-bottom: 12px; display: block;"></i>
-                <p style="font-size: 15px; margin: 0 0 6px 0; font-weight: 600; color: #1e293b;">Advisory Board Documents Updating</p>
-                <p style="font-size: 13.5px; margin: 0; color: var(--dept-muted, #64748b);">No advisory board documents have been published for this department yet.</p>
+                <p style="font-size: 15px; margin: 0 0 6px 0; font-weight: 600; color: #1e293b;"><?= $boardOffline ? 'Database Connection Unavailable' : 'Advisory Board Documents Updating' ?></p>
+                <p style="font-size: 13.5px; margin: 0; color: var(--dept-muted, #64748b);"><?= $boardOffline ? 'MySQL service is currently offline. Saved advisory documents will reappear automatically once the database is running.' : 'No advisory board documents have been published for this department yet.' ?></p>
             </div>
         <?php else: ?>
             <!-- Advisory Board Filter Toolbar -->

@@ -56,12 +56,10 @@ function initCellActivitiesTable($pdo) {
             }
         }
 
-        // Auto-seed or update patents if none exist or if existing patents have no faculty_name
+        // Auto-seed patents only when zero patent records exist (never delete user-added rows)
         try {
-            $patentCount = (int)$pdo->query("SELECT COUNT(*) FROM `cell_activities` WHERE `category` = 'patents' AND `faculty_name` IS NOT NULL AND `faculty_name` != ''")->fetchColumn();
+            $patentCount = (int)$pdo->query("SELECT COUNT(*) FROM `cell_activities` WHERE `category` = 'patents'")->fetchColumn();
             if ($patentCount === 0) {
-                // Remove outdated placeholder rows for category 'patents' if any
-                $pdo->exec("DELETE FROM `cell_activities` WHERE `category` = 'patents'");
                 $fallbacks = getCellActivitiesFallbackData();
                 $patentItems = $fallbacks['patents'] ?? [];
                 $stmtP = $pdo->prepare("

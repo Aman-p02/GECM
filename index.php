@@ -190,10 +190,60 @@ $deptLogos = [
     'Electronics & Comm.'    => 'logos/ec-department.png',
 ];
 
+$preload_hero_image = '';
+if (!empty($heroSlides[0]['image_url'])) {
+    $firstHeroImg = $heroSlides[0]['image_url'];
+    if (!file_exists(__DIR__ . '/' . $firstHeroImg)) {
+        if (str_ends_with($firstHeroImg, '.webp') && file_exists(__DIR__ . '/' . preg_replace('/\.webp$/i', '.jpg', $firstHeroImg))) {
+            $firstHeroImg = preg_replace('/\.webp$/i', '.jpg', $firstHeroImg);
+        } elseif (str_ends_with($firstHeroImg, '.jpg') && file_exists(__DIR__ . '/' . preg_replace('/\.jpg$/i', '.webp', $firstHeroImg))) {
+            $firstHeroImg = preg_replace('/\.jpg$/i', '.webp', $firstHeroImg);
+        }
+    }
+    $preload_hero_image = $firstHeroImg;
+}
+
 include_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Hero Section -->
+<?php
+$splitHeroTitle = static function ($rawTitle) {
+    $parts = preg_split('/<br\s*\/?>/i', (string)$rawTitle);
+    $cleanParts = [];
+    if (is_array($parts)) {
+        foreach ($parts as $part) {
+            $trimmed = trim(html_entity_decode(strip_tags($part), ENT_QUOTES, 'UTF-8'));
+            if ($trimmed !== '') {
+                $cleanParts[] = $trimmed;
+            }
+        }
+    }
+    if (count($cleanParts) >= 2 && strlen($cleanParts[0]) <= 32) {
+        return [
+            'welcome'  => $cleanParts[0],
+            'headline' => implode(' ', array_slice($cleanParts, 1))
+        ];
+    }
+    $plain = trim(html_entity_decode(strip_tags((string)$rawTitle), ENT_QUOTES, 'UTF-8'));
+    if (preg_match('/^(welcome(?:\s+to)?)\s+(.+)$/i', $plain, $matches)) {
+        return [
+            'welcome'  => trim($matches[1]),
+            'headline' => trim($matches[2])
+        ];
+    }
+    return [
+        'welcome'  => '',
+        'headline' => $plain
+    ];
+};
+
+$defaultHeroTitle    = $heroSlides[0]['title'] ?? 'Welcome to <br> Government Engineering College, Modasa';
+$defaultHeroSubtitle = $heroSlides[0]['subtitle'] ?? 'Affiliated to Gujarat Technological University (GTU) • Approved by AICTE, New Delhi';
+$defaultHeroTourUrl  = $heroSlides[0]['virtual_tour_url'] ?? '#';
+$initialHeroText     = $splitHeroTitle($defaultHeroTitle);
+?>
+<script>document.documentElement.classList.add('hero-anim-js');</script>
 <section id="about" class="hero govt-hero" aria-label="Campus Showcase">
     <!-- Hero Slides -->
     <div class="hero-slider" id="heroSlider">
@@ -206,21 +256,32 @@ include_once __DIR__ . '/includes/header.php';
                     $imgUrl = preg_replace('/\.jpg$/i', '.webp', $imgUrl);
                 }
             }
+            $slideRawTitle = !empty(trim((string)($slide['title'] ?? ''))) ? $slide['title'] : $defaultHeroTitle;
+            $slideParts    = $splitHeroTitle($slideRawTitle);
+            $slideSub      = !empty(trim((string)($slide['subtitle'] ?? ''))) ? $slide['subtitle'] : $defaultHeroSubtitle;
+            $slideTour     = !empty(trim((string)($slide['virtual_tour_url'] ?? ''))) ? $slide['virtual_tour_url'] : $defaultHeroTourUrl;
         ?>
             <div class="hero-slide <?= ($i === 0) ? 'active' : '' ?>" style="background-image: url('<?= htmlspecialchars($imgUrl) ?>');"
-                data-label="<?= htmlspecialchars($slide['label'] ?? '') ?>"></div>
+                data-label="<?= htmlspecialchars($slide['label'] ?? '') ?>"
+                data-welcome="<?= htmlspecialchars($slideParts['welcome']) ?>"
+                data-title="<?= htmlspecialchars($slideParts['headline']) ?>"
+                data-subtitle="<?= htmlspecialchars($slideSub) ?>"
+                data-tour-url="<?= htmlspecialchars($slideTour) ?>"></div>
         <?php endforeach; ?>
     </div>
 
     <div class="hero-overlay"></div>
 
-    <div class="hero-content">
-        <h1 class="hero-title fade-in-up delay-1"><?= $heroSlides[0]['title'] ?? 'Welcome to <br> Government Engineering College, Modasa' ?></h1>
-        <p class="hero-subtitle fade-in-up delay-2"><?= htmlspecialchars($heroSlides[0]['subtitle'] ?? 'Affiliated to Gujarat Technological University (GTU) • Approved by AICTE, New Delhi') ?></p>
+    <div class="hero-content" id="heroContent">
+        <p class="hero-welcome-text" id="heroWelcomeText"<?= ($initialHeroText['welcome'] === '') ? ' style="display: none;"' : '' ?>><?= htmlspecialchars($initialHeroText['welcome']) ?></p>
+        <h1 class="hero-title" id="heroTitle"><?= htmlspecialchars($initialHeroText['headline']) ?></h1>
+        <p class="hero-subtitle" id="heroSubtitle"><?= htmlspecialchars($defaultHeroSubtitle) ?></p>
 
-        <div class="hero-buttons fade-in-up delay-3">
-            <a href="<?= htmlspecialchars($heroSlides[0]['virtual_tour_url'] ?? '#') ?>" class="btn btn-primary"><i class="fas fa-street-view"></i> Virtual Tour</a>
+        <!-- Virtual Tour button commented out for later use
+        <div class="hero-buttons" id="heroButtons">
+            <a href="<?= htmlspecialchars($defaultHeroTourUrl) ?>" id="heroTourBtn" class="btn btn-primary"><i class="fas fa-street-view"></i> Virtual Tour</a>
         </div>
+        -->
     </div>
 
     <!-- Slider Controls -->
@@ -256,7 +317,14 @@ include_once __DIR__ . '/includes/header.php';
 </div>
 
 <!-- Notices & Events Grid -->
-<section id="events" class="section container two-col-layout">
+<section id="events" class="section events-hub-section">
+    <div class="container">
+        <div class="events-hub-header">
+            <span class="events-hub-kicker">Campus Highlights</span>
+            <h2 class="events-hub-heading">Notices &amp; Events</h2>
+            <p class="events-hub-lead">Stay updated with official circulars, upcoming campus activities, and glimpses of life at GEC Modasa.</p>
+        </div>
+        <div class="two-col-layout">
     <div class="notice-board">
         <div class="section-header">
             <h4>Notice Board</h4>
@@ -306,17 +374,17 @@ include_once __DIR__ . '/includes/header.php';
     <div class="recent-events-card">
         <div class="section-header">
             <h4>Recent Events</h4>
-            <a href="college-activities" class="view-all">All Events</a>
+            <a href="activities/college-activities" class="view-all">All Events</a>
         </div>
         <div class="events-slider-container">
             <?php if (!empty($recentEvents)): ?>
             <div class="events-slider" id="eventsSlider">
                 <?php foreach ($recentEvents as $ev): 
                     $evId = !empty($ev['id']) ? $ev['id'] : '';
-                    $evLink = $evId ? 'college-activities.php?event=' . urlencode($evId) : 'college-activities.php';
+                    $evLink = $evId ? 'activities/college-activities.php?event=' . urlencode($evId) : 'activities/college-activities.php';
                 ?>
                 <div class="event-slide">
-                    <img src="<?= htmlspecialchars($ev['image_url']) ?>" alt="<?= htmlspecialchars($ev['title']) ?>" onerror="this.src='images/hero_campus_1.jpg'">
+                    <img src="<?= htmlspecialchars($ev['image_url']) ?>" alt="<?= htmlspecialchars($ev['title']) ?>" loading="lazy" decoding="async" onerror="this.src='images/hero_campus_1.jpg'">
                     <div class="slide-content">
                         <h4><?= htmlspecialchars($ev['title']) ?></h4>
                         <p><?= htmlspecialchars($ev['description']) ?></p>
@@ -343,7 +411,7 @@ include_once __DIR__ . '/includes/header.php';
                 <?php foreach ($latestShots as $shot): ?>
                 <div class="shot-slide">
                     <div class="shot-img-wrapper">
-                        <img src="<?= htmlspecialchars($shot['image_url']) ?>" alt="<?= htmlspecialchars($shot['title']) ?>">
+                        <img src="<?= htmlspecialchars($shot['image_url']) ?>" alt="<?= htmlspecialchars($shot['title']) ?>" loading="lazy" decoding="async">
                     </div>
                     <div class="shot-content">
                         <h4><?= htmlspecialchars($shot['title']) ?></h4>
@@ -355,6 +423,8 @@ include_once __DIR__ . '/includes/header.php';
             <div class="slider-dots" id="shotsSliderDots">
                 <!-- Dynamic Indicators -->
             </div>
+        </div>
+    </div>
         </div>
     </div>
 </section>
@@ -396,16 +466,52 @@ include_once __DIR__ . '/includes/header.php';
                     'SH'    => 'dept-sh'
                 ];
 
+                if (is_array($departmentsList) && count($departmentsList) > 1) {
+                    $deptDisplayOrder = [
+                        'CE'    => 1,
+                        'ME'    => 2,
+                        'AE'    => 3,
+                        'IT'    => 4,
+                        'EE'    => 5,
+                        'SH'    => 6,
+                        'CIVIL' => 7,
+                        'EC'    => 8,
+                        'AM'    => 9
+                    ];
+                    usort($departmentsList, static function ($a, $b) use ($deptDisplayOrder) {
+                        $codeA = strtoupper(trim((string)($a['code'] ?? '')));
+                        $codeB = strtoupper(trim((string)($b['code'] ?? '')));
+                        $posA = $deptDisplayOrder[$codeA] ?? 99;
+                        $posB = $deptDisplayOrder[$codeB] ?? 99;
+                        if ($posA !== $posB) {
+                            return $posA <=> $posB;
+                        }
+                        return strcasecmp(trim((string)($a['name'] ?? '')), trim((string)($b['name'] ?? '')));
+                    });
+                }
+
                 foreach ($departmentsList as $deptIndex => $dept):
                     $deptCode = strtoupper(trim($dept['code'] ?? ''));
                     $deptName = trim($dept['name'] ?? '');
                     $colorClass = $deptColorMap[$deptCode] ?? 'dept-default';
-                    $featuredClass = ($deptIndex === 1) ? ' is-featured' : '';
+                    $waveAltClass = ($deptIndex % 2 === 1) ? ' wave-alt' : '';
                     $resolvedUrl = (!empty($dept['learn_more_url']) && $dept['learn_more_url'] !== '#')
                         ? $dept['learn_more_url']
                         : ($deptUrlMap[$deptCode] ?? '#');
                 ?>
-                <a href="<?= htmlspecialchars($resolvedUrl) ?>" class="dept-card <?= $colorClass . $featuredClass ?>" <?= ($resolvedUrl === '#') ? 'tabindex="-1" aria-disabled="true" onclick="return false;"' : '' ?> style="cursor: <?= ($resolvedUrl !== '#') ? 'pointer' : 'default' ?>;">
+                <a href="<?= htmlspecialchars($resolvedUrl) ?>" class="dept-card <?= $colorClass . $waveAltClass ?>" <?= ($resolvedUrl === '#') ? 'tabindex="-1" aria-disabled="true" onclick="return false;"' : '' ?> style="cursor: <?= ($resolvedUrl !== '#') ? 'pointer' : 'default' ?>;">
+                    <svg class="dept-card-waves" viewBox="0 0 320 240" preserveAspectRatio="none" aria-hidden="true">
+                        <g class="wave-group-tl">
+                            <path class="wave-mid" d="M 0 0 L 205 0 C 178 26 134 32 96 52 C 58 72 26 98 0 124 Z" />
+                            <path class="wave-deep" d="M 0 0 L 168 0 C 146 42 108 56 72 74 C 42 89 18 110 0 142 Z" />
+                            <path class="wave-light" d="M 0 0 L 126 0 C 118 32 88 46 56 64 C 30 78 12 96 0 116 Z" />
+                        </g>
+                        <g class="wave-group-br">
+                            <path class="wave-mid" d="M 320 240 L 112 240 C 142 214 186 208 224 188 C 262 168 294 142 320 114 Z" />
+                            <path class="wave-deep" d="M 320 240 L 148 240 C 172 198 212 184 248 166 C 278 151 302 128 320 96 Z" />
+                            <path class="wave-light" d="M 320 240 L 194 240 C 206 210 236 196 268 178 C 292 164 308 144 320 124 Z" />
+                        </g>
+                    </svg>
                     <div class="dept-icon">
                         <?php if (!empty($deptLogos[$dept['name']]) && file_exists(__DIR__ . '/' . $deptLogos[$dept['name']])): ?>
                             <img src="<?= htmlspecialchars($deptLogos[$dept['name']]) ?>" alt="<?= htmlspecialchars($dept['name']) ?> Icon" class="dept-img-icon">
@@ -414,6 +520,7 @@ include_once __DIR__ . '/includes/header.php';
                         <?php endif; ?>
                     </div>
                     <h3><?= htmlspecialchars($dept['name']) ?></h3>
+                    <span class="dept-explore-hint" aria-hidden="true">Explore <i class="fas fa-arrow-right"></i></span>
                 </a>
                 <?php endforeach; ?>
             </div>

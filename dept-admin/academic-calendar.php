@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     if (!in_array($term_type, ['EVEN Term', 'ODD Term', 'Full Year'], true)) {
         $term_type = 'EVEN Term';
     }
-    if (!in_array($status_label, ['Active', 'Upcoming', 'Archived'], true)) {
+    if (!in_array($status_label, ['Active', 'Archived'], true)) {
         $status_label = 'Active';
     }
     if ($term_label === '' && $academic_year !== '') {
@@ -109,6 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         if ($error === '') {
             try {
                 if ($submitId > 0) {
+                    if ($status_label === 'Active') {
+                        gecmArchiveOtherDeptCalendars($pdo, $deptCode, $submitId);
+                    }
                     $stmt = $pdo->prepare("
                         UPDATE department_academic_calendars
                         SET academic_year = ?, term_type = ?, term_label = ?, status_label = ?,
@@ -122,6 +125,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                     ]);
                     setDeptFlash('success', 'Academic calendar updated successfully.');
                 } else {
+                    gecmArchiveOtherDeptCalendars($pdo, $deptCode);
+                    $status_label = 'Active';
                     $stmt = $pdo->prepare("
                         INSERT INTO department_academic_calendars
                         (dept_code, academic_year, term_type, term_label, status_label, file_path, file_size, display_order, is_active)
@@ -132,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                         ($pdfPath !== '' ? $pdfPath : null), ($fileSize !== '' ? $fileSize : null),
                         $display_order, $is_active
                     ]);
-                    setDeptFlash('success', 'Department academic calendar published successfully.');
+                    setDeptFlash('success', 'New academic calendar uploaded as Active (previous calendars archived).');
                 }
                 header('Location: academic-calendar.php');
                 exit;
@@ -156,9 +161,7 @@ if ($pdo) {
         $editStmt->execute([$editId, $deptCode]);
         $editRecord = $editStmt->fetch(PDO::FETCH_ASSOC);
     }
-    $stmt = $pdo->prepare("SELECT * FROM department_academic_calendars WHERE dept_code = ? ORDER BY display_order ASC, academic_year DESC, id DESC");
-    $stmt->execute([$deptCode]);
-    $calendars = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $calendars = gecmFetchDeptCalendars($pdo, $deptCode, false);
 }
 ?>
 
@@ -215,11 +218,9 @@ if ($pdo) {
                             </td>
                             <td>
                                 <?php if ($cal['status_label'] === 'Active'): ?>
-                                    <span class="badge badge-success">Active</span>
-                                <?php elseif ($cal['status_label'] === 'Upcoming'): ?>
-                                    <span class="badge badge-info">Upcoming</span>
+                                    <span class="badge badge-success" style="white-space: nowrap;">Active</span>
                                 <?php else: ?>
-                                    <span class="badge badge-secondary">Archived</span>
+                                    <span class="badge badge-secondary" style="white-space: nowrap;">Archived</span>
                                 <?php endif; ?>
                             </td>
                             <td>
@@ -291,14 +292,16 @@ if ($pdo) {
                         <label class="form-label" for="cal_term_label">Term / Schedule Label <span class="required">*</span></label>
                         <input type="text" name="term_label" id="cal_term_label" class="form-control" placeholder="e.g. EVEN 2025-26" required>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="cal_status_group">
                         <label class="form-label" for="cal_status">Status Badge</label>
                         <select name="status_label" id="cal_status" class="form-control">
                             <option value="Active">Active</option>
-                            <option value="Upcoming">Upcoming</option>
                             <option value="Archived">Archived</option>
                         </select>
                     </div>
+                </div>
+                <div id="cal_auto_status_note" style="font-size: 12px; color: #0284c7; margin: -6px 0 12px; display: none;">
+                    Newly added calendar automatically becomes <strong>Active</strong> at the top, and previous calendars become <strong>Archived</strong>.
                 </div>
 
                 <div class="form-group">
@@ -344,7 +347,9 @@ function openCalModal() {
     document.getElementById('cal_term_type').value = 'EVEN Term';
     document.getElementById('cal_term_label').value = '';
     document.getElementById('cal_status').value = 'Active';
-    document.getElementById('cal_order').value = '1';
+    document.getElementById('cal_status_group').style.display = 'none';
+    document.getElementById('cal_auto_status_note').style.display = 'block';
+    document.getElementById('cal_order').value = '0';
     document.getElementById('cal_pdf').value = '';
     document.getElementById('cal_pdf').required = true;
     document.getElementById('cal_pdf_req').style.display = 'inline';
@@ -362,7 +367,9 @@ function editCalModal(data) {
     document.getElementById('cal_year').value = data.academic_year || '';
     document.getElementById('cal_term_type').value = data.term_type || 'EVEN Term';
     document.getElementById('cal_term_label').value = data.term_label || '';
-    document.getElementById('cal_status').value = data.status_label || 'Active';
+    document.getElementById('cal_status').value = (data.status_label === 'Active') ? 'Active' : 'Archived';
+    document.getElementById('cal_status_group').style.display = '';
+    document.getElementById('cal_auto_status_note').style.display = 'none';
     document.getElementById('cal_order').value = (data.display_order !== undefined) ? data.display_order : 0;
     document.getElementById('cal_pdf').value = '';
     document.getElementById('cal_pdf').required = !data.file_path;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared Dynamic Instruction Material Component for Department Pages.
+ * Shared Dynamic Instruction Material Component for Department Pages (Direct Google Drive Link Cards).
  */
 
 if (!isset($pdo) || !$pdo) {
@@ -79,52 +79,53 @@ if (isset($pdo) && $pdo) {
             </div>
         <?php endif; ?>
 
-        <div class="dept-table-wrap">
-            <table class="dept-clean-table dept-doc-table" id="matTable_<?= htmlspecialchars($deptCode) ?>">
-                <thead>
-                    <tr>
-                        <th>Subject &amp; Material Title</th>
-                        <th>Semester</th>
-                        <th>Type</th>
-                        <th style="text-align: right;">Document</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($instructionMaterials as $mat):
-                        $pdfHref = $root_path . ltrim((string)$mat['file_path'], '/');
-                    ?>
-                        <tr data-semester="<?= htmlspecialchars($mat['semester'] ?? 'All Semesters') ?>">
-                            <td>
-                                <strong><?= htmlspecialchars($mat['title']) ?></strong>
-                                <div style="font-size: 0.85rem; color: #64748b; margin-top: 2px;">
-                                    <?= htmlspecialchars($mat['subject_name']) ?>
-                                    <?= !empty($mat['subject_code']) ? ' (' . htmlspecialchars($mat['subject_code']) . ')' : '' ?>
-                                </div>
-                                <?php if (!empty($mat['description'])): ?>
-                                    <div style="font-size: 0.82rem; color: #475569; margin-top: 4px;"><?= htmlspecialchars($mat['description']) ?></div>
-                                <?php endif; ?>
-                            </td>
-                            <td><span class="dept-tag-ug"><?= htmlspecialchars($mat['semester'] ?? 'All') ?></span></td>
-                            <td><?= htmlspecialchars($mat['material_type'] ?? 'Lecture Notes') ?></td>
-                            <td style="text-align: right;">
-                                <a href="<?= htmlspecialchars($pdfHref) ?>" target="_blank" rel="noopener noreferrer" class="dept-btn-download">
-                                    <i class="fas fa-file-pdf"></i> Download PDF<?= !empty($mat['file_size']) ? ' (' . htmlspecialchars($mat['file_size']) . ')' : '' ?>
-                                </a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+        <div class="dept-resources-grid" id="matGrid_<?= htmlspecialchars($deptCode) ?>">
+            <?php foreach ($instructionMaterials as $mat):
+                $rawTarget = trim((string)($mat['file_path'] ?? ''));
+                if ($rawTarget === '') {
+                    continue;
+                }
+                if (preg_match('#^https?://#i', $rawTarget) || strpos($rawTarget, '//') === 0) {
+                    $driveHref = gecmSanitizeDirectLink($rawTarget);
+                    if ($driveHref === '') {
+                        continue;
+                    }
+                } else {
+                    $driveHref = $root_path . ltrim($rawTarget, '/');
+                }
+                $subjectLine = trim((string)$mat['subject_name']) . (!empty($mat['subject_code']) ? ' (' . trim((string)$mat['subject_code']) . ')' : '');
+            ?>
+                <a href="<?= htmlspecialchars($driveHref) ?>" target="_blank" rel="noopener noreferrer" class="dept-resource-card" data-semester="<?= htmlspecialchars($mat['semester'] ?? 'All Semesters') ?>">
+                    <div class="dept-resource-icon"><i class="fab fa-google-drive"></i></div>
+                    <div class="dept-resource-body">
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+                            <span class="dept-tag-ug"><?= htmlspecialchars($mat['semester'] ?? 'All') ?></span>
+                            <span class="dept-badge"><?= htmlspecialchars($mat['material_type'] ?? 'Lecture Notes') ?></span>
+                        </div>
+                        <h4><?= htmlspecialchars($mat['title']) ?></h4>
+                        <p>
+                            <strong style="color: #1e293b;"><?= htmlspecialchars($subjectLine) ?></strong>
+                            <?php if (!empty($mat['description'])): ?>
+                                <br><?= htmlspecialchars($mat['description']) ?>
+                            <?php endif; ?>
+                        </p>
+                        <span class="dept-resource-link">
+                            <span>Open Google Drive</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </span>
+                    </div>
+                </a>
+            <?php endforeach; ?>
         </div>
 
         <script>
         function filterDeptMaterials(semVal, code) {
-            var table = document.getElementById('matTable_' + code);
-            if (!table) return;
-            var rows = table.querySelectorAll('tbody tr');
-            rows.forEach(function (row) {
-                var rowSem = row.getAttribute('data-semester') || '';
-                row.style.display = (semVal === 'all' || rowSem === semVal) ? '' : 'none';
+            var grid = document.getElementById('matGrid_' + code);
+            if (!grid) return;
+            var cards = grid.querySelectorAll('.dept-resource-card');
+            cards.forEach(function (card) {
+                var cardSem = card.getAttribute('data-semester') || '';
+                card.style.display = (semVal === 'all' || cardSem === semVal) ? '' : 'none';
             });
         }
         </script>

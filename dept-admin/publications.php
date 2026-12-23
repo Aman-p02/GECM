@@ -19,6 +19,7 @@ if ($action === 'delete' && !empty($_GET['id'])) {
     try {
         $delStmt = $pdo->prepare("DELETE FROM department_publications WHERE id = ? AND dept_code = ?");
         $delStmt->execute([$delId, $deptCode]);
+        gecmCacheInvalidate('dept_publications_');
         setDeptFlash('success', 'Publication deleted successfully.');
         header('Location: publications.php');
         exit;
@@ -56,10 +57,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
                 $stmt->execute([$title, $authors, $pub_date, $pub_year, $journal_details, $paper_url, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCacheInvalidate('dept_publications_');
                 setDeptFlash('success', 'Publication updated successfully.');
             } else {
                 $stmt = $pdo->prepare("INSERT INTO department_publications (dept_code, title, authors, pub_date, pub_year, journal_details, paper_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([$deptCode, $title, $authors, $pub_date, $pub_year, $journal_details, $paper_url, $display_order, $is_active]);
+                gecmCacheInvalidate('dept_publications_');
                 setDeptFlash('success', 'New publication recorded successfully.');
             }
             header('Location: publications.php');

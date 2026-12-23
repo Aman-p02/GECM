@@ -87,16 +87,30 @@ $totalUniqueVisitors = (int)($footerVisitorStats['total_unique_visitors'] ?? 0);
     </button>
 
     <!-- Scripts -->
-    <script src="<?= $root_path ?? '' ?>js/global.js?v=<?= file_exists(__DIR__ . '/../js/global.js') ? filemtime(__DIR__ . '/../js/global.js') : time() ?>"></script>
+    <script defer src="<?= $root_path ?? '' ?>js/global.js?v=<?= file_exists(__DIR__ . '/../js/global.js') ? filemtime(__DIR__ . '/../js/global.js') : time() ?>"></script>
 <?php if (isset($extra_js)): ?>
     <?php if (is_array($extra_js)): ?>
         <?php foreach ($extra_js as $js_file): ?>
-    <script src="<?= ($root_path ?? '') . htmlspecialchars($js_file); ?>?v=<?= file_exists(__DIR__ . '/../' . $js_file) ? filemtime(__DIR__ . '/../' . $js_file) : time() ?>"></script>
+    <script defer src="<?= ($root_path ?? '') . htmlspecialchars($js_file); ?>?v=<?= file_exists(__DIR__ . '/../' . $js_file) ? filemtime(__DIR__ . '/../' . $js_file) : time() ?>"></script>
         <?php endforeach; ?>
     <?php else: ?>
-    <script src="<?= ($root_path ?? '') . htmlspecialchars($extra_js); ?>?v=<?= file_exists(__DIR__ . '/../' . $extra_js) ? filemtime(__DIR__ . '/../' . $extra_js) : time() ?>"></script>
+    <script defer src="<?= ($root_path ?? '') . htmlspecialchars($extra_js); ?>?v=<?= file_exists(__DIR__ . '/../' . $extra_js) ? filemtime(__DIR__ . '/../' . $extra_js) : time() ?>"></script>
     <?php endif; ?>
 <?php endif; ?>
+    <script>
+    window.addEventListener('load', function () {
+        var endpoint = <?= json_encode(($root_path ?? '') . 'api/track_visit.php', JSON_UNESCAPED_SLASHES) ?>;
+        var payload = JSON.stringify({
+            path: window.location.pathname + window.location.search,
+            title: <?= json_encode((string)($page_title ?? 'GEC Modasa'), JSON_UNESCAPED_UNICODE) ?>
+        });
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }));
+        } else if (window.fetch) {
+            fetch(endpoint, { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(function () {});
+        }
+    });
+    </script>
 </body>
 
 </html>

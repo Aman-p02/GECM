@@ -5,27 +5,31 @@
  */
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/cache_helper.php';
 
 /**
  * Determine whether the incoming request is from an automated bot, non-GET action, or asset/admin path.
  */
-function gecmShouldSkipVisitorTracking(): bool
+function gecmShouldSkipVisitorTracking(bool $allowAsyncPost = false, ?string $overrideUri = null): bool
 {
     if (php_sapi_name() === 'cli') {
         return true;
     }
 
-    if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+    $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+    if ($allowAsyncPost ? ($method !== 'POST') : ($method !== 'GET')) {
         return true;
     }
 
-    if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest') {
-        return true;
-    }
+    if (!$allowAsyncPost) {
+        if (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest') {
+            return true;
+        }
 
-    $accept = strtolower($_SERVER['HTTP_ACCEPT'] ?? '');
-    if ($accept !== '' && strpos($accept, 'application/json') === 0) {
-        return true;
+        $accept = strtolower($_SERVER['HTTP_ACCEPT'] ?? '');
+        if ($accept !== '' && strpos($accept, 'application/json') === 0) {
+            return true;
+        }
     }
 
     $ua = trim($_SERVER['HTTP_USER_AGENT'] ?? '');
@@ -38,7 +42,7 @@ function gecmShouldSkipVisitorTracking(): bool
         return true;
     }
 
-    $rawUri = strtolower((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+    $rawUri = strtolower((string) parse_url($overrideUri ?? ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH));
     if (preg_match('#/(admin|dept-admin|fac-admin|api|database|includes|uploads|assets)(/|$)#i', $rawUri)) {
         return true;
     }
@@ -367,25 +371,61 @@ function trackUniqueVisitorVisit(string $rawPageTitle = 'GEC Modasa'): void
 }
 
 /**
- * Fetch global unique visitor and page view totals for footer & dashboard display.
+ * Asynchronous endpoint handler invoked after initial page render.
  */
-function getSiteVisitorSummary(?PDO $pdo = null): array
+function trackAsyncPageVisit(string $rawPageUri, string $rawPageTitle = 'GEC Modasa'): void
 {
-    $conn = $pdo ?? getDBConnection();
-    if (!$conn) {
-        return ['total_unique_visitors' => 0, 'total_page_views' => 0];
+    if (gecmShouldSkipVisitorTracking(true, $rawPageUri)) {
+        return;
+    }
+
+    $pdo = getDBConnection();
+    if (!$pdo) {
+        return;
     }
 
     try {
-        $row = $conn->query("SELECT total_unique_visitors, total_page_views FROM site_visitor_stats WHERE id = 1 LIMIT 1")->fetch(PDO::FETCH_ASSOC);
-        if ($row) {
-            return [
-                'total_unique_visitors' => (int)$row['total_unique_visitors'],
-                'total_page_views'      => (int)$row['total_page_views']
-            ];
+        $ua = trim($_SERVER['HTTP_USER_AGENT'] ?? '');
+        $pagePath = gecmNormalizePagePath($rawPageUri);
+        $pageTitle = gecmCleanPageTitle($rawPageTitle);
+
+        $visitorId = gecmResolveOrCreateVisitor($pdo, $ua);
+        if ($visitorId > 0) {
+            gecmRecordPageVisit($pdo, $visitorId, $pagePath, $pageTitle);
         }
     } catch (Throwable $e) {
-        error_log("Visitor summary error: " . $e->getMessage());
+        error_log("Async visitor tracking error: " . $e->getMessage());
+    }
+}
+
+/**
+ * Fetch global unique visitor and page view totals for footer & dashboard display (cached 60s).
+ */
+function getSiteVisitorSummary(?PDO $pdo = null): array
+{
+    $cached = gecmCacheRemember('visitor_summary', 60, function () use ($pdo) {
+        $conn = $pdo ?? getDBConnection();
+        if (!$conn) {
+            return null;
+        }
+
+        try {
+            $row = $conn->query("SELECT total_unique_visitors, total_page_views FROM site_visitor_stats WHERE id = 1 LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+            if ($row) {
+                return [
+                    'total_unique_visitors' => (int)$row['total_unique_visitors'],
+                    'total_page_views'      => (int)$row['total_page_views']
+                ];
+            }
+            return ['total_unique_visitors' => 0, 'total_page_views' => 0];
+        } catch (Throwable $e) {
+            error_log("Visitor summary error: " . $e->getMessage());
+            return null;
+        }
+    });
+
+    if (is_array($cached)) {
+        return $cached;
     }
 
     return ['total_unique_visitors' => 0, 'total_page_views' => 0];

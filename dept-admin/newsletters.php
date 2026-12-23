@@ -20,6 +20,7 @@ if ($action === 'delete' && !empty($_GET['id'])) {
     try {
         $delStmt = $pdo->prepare("DELETE FROM department_newsletters WHERE id = ? AND dept_code = ?");
         $delStmt->execute([$delId, $deptCode]);
+        gecmCacheInvalidate('dept_newsletters_');
         setDeptFlash('success', 'Newsletter deleted successfully.');
         header('Location: newsletters.php');
         exit;
@@ -58,10 +59,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
                 $stmt->execute([$title, $volume_issue, $issue_period, $pdf_file, $file_size, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCacheInvalidate('dept_newsletters_');
                 setDeptFlash('success', 'Newsletter updated successfully.');
             } else {
                 $stmt = $pdo->prepare("INSERT INTO department_newsletters (dept_code, title, volume_issue, issue_period, pdf_file, file_size, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([$deptCode, $title, $volume_issue, $issue_period, $pdf_file, $file_size, $display_order, $is_active]);
+                gecmCacheInvalidate('dept_newsletters_');
                 setDeptFlash('success', 'New newsletter published successfully.');
             }
             header('Location: newsletters.php');

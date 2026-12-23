@@ -81,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([
                 $deptCode, $title, $activity_date, $photo_url, $description, $external_url, $display_order, $is_active
             ]);
+            gecmCacheInvalidate('dept_activities_');
             setFlashMessage('success', "Activity '$title' added successfully for $deptName!");
         } catch (Exception $e) {
             setFlashMessage('danger', 'Database error: ' . $e->getMessage());
@@ -125,6 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([
                 $title, $activity_date, $photo_url, $description, $external_url, $display_order, $is_active, $id, $deptCode
             ]);
+            gecmCacheInvalidate('dept_activities_');
             setFlashMessage('success', 'Activity updated successfully!');
         } catch (Exception $e) {
             setFlashMessage('danger', 'Database error: ' . $e->getMessage());
@@ -159,6 +161,7 @@ if (isset($_GET['delete'])) {
                         @unlink($phys);
                     }
                 }
+                gecmCacheInvalidate('dept_activities_');
                 setFlashMessage('success', 'Activity deleted successfully.');
                 header('Location: dept-activities.php?dept=' . urlencode($targetDept));
                 exit;
@@ -184,6 +187,7 @@ if (isset($_GET['toggle'])) {
         try {
             $stmt = $pdo->prepare("UPDATE department_activities SET is_active = IF(is_active = 1, 0, 1) WHERE id = ? AND dept_code = ?");
             $stmt->execute([$id, $deptCode]);
+            gecmCacheInvalidate('dept_activities_');
             setFlashMessage('info', 'Activity status updated.');
         } catch (Exception $e) {
             setFlashMessage('danger', 'Status update error: ' . $e->getMessage());
@@ -223,33 +227,7 @@ $page_title = "Activities - " . $deptName;
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<!-- Department Modules Navigation Bar -->
-<div style="background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 12px 20px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-    <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <i class="fas fa-layer-group" style="color: #2563eb;"></i> <?= htmlspecialchars($deptName) ?> (<?= htmlspecialchars($deptCode) ?>)
-        </span>
-    </div>
-
-    <!-- Sub-modules of this Department -->
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <a href="dept-faculty.php?dept=<?= $deptCode ?>" class="btn-sm" style="background: #f1f5f9; color: #475569; padding: 7px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 13px;">
-            <i class="fas fa-users" style="margin-right: 6px;"></i> Faculty Members
-        </a>
-        <a href="dept-activities.php?dept=<?= $deptCode ?>" class="btn-sm" style="background: #1e90ff; color: #ffffff; padding: 7px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 13px;">
-            <i class="fas fa-calendar-check" style="margin-right: 6px;"></i> Activities
-        </a>
-        <a href="dept-publications.php?dept=<?= $deptCode ?>" class="btn-sm" style="background: #f1f5f9; color: #475569; padding: 7px 14px; border-radius: 6px; font-weight: 500; text-decoration: none; font-size: 13px;">
-            <i class="fas fa-book" style="margin-right: 6px;"></i> Publications
-        </a>
-        <a href="dept-board.php?dept=<?= $deptCode ?>" class="btn-sm" style="background: #f1f5f9; color: #475569; padding: 7px 14px; border-radius: 6px; font-weight: 500; text-decoration: none; font-size: 13px;">
-            <i class="fas fa-user-tie" style="margin-right: 6px;"></i> Advisory Board
-        </a>
-        <a href="dept-newsletters.php?dept=<?= urlencode($deptCode) ?>" class="btn-sm" style="background: #f1f5f9; color: #334155; padding: 7px 14px; border-radius: 6px; font-weight: 500; text-decoration: none; font-size: 13px;">
-            <i class="fas fa-newspaper" style="margin-right: 6px;"></i> Newsletters
-        </a>
-    </div>
-</div>
+<?php require_once __DIR__ . '/includes/dept_subnav.php'; ?>
 
 <div class="admin-card">
     <div class="card-top">

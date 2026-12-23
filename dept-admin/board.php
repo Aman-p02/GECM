@@ -20,6 +20,7 @@ if ($action === 'delete' && !empty($_GET['id'])) {
     try {
         $delStmt = $pdo->prepare("DELETE FROM department_advisory_board WHERE id = ? AND dept_code = ?");
         $delStmt->execute([$delId, $deptCode]);
+        gecmCacheInvalidate('dept_board_');
         setDeptFlash('success', 'Board entry deleted successfully.');
         header('Location: board.php');
         exit;
@@ -56,10 +57,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
                 $stmt->execute([$title, $academic_year, $pdf_file, $description, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCacheInvalidate('dept_board_');
                 setDeptFlash('success', 'Board entry updated successfully.');
             } else {
                 $stmt = $pdo->prepare("INSERT INTO department_advisory_board (dept_code, title, academic_year, pdf_file, description, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([$deptCode, $title, $academic_year, $pdf_file, $description, $display_order, $is_active]);
+                gecmCacheInvalidate('dept_board_');
                 setDeptFlash('success', 'Board entry added successfully.');
             }
             header('Location: board.php');

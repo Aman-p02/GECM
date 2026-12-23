@@ -231,3 +231,31 @@ function gecmCacheStats(): array {
         'entries'     => $entries
     ];
 }
+
+/**
+ * Fetch department tab rows using Cache-Aside with stale-fallback and offline flag.
+ */
+function gecmFetchDeptTabCached(string $cachePrefix, string $deptCode, ?PDO $pdo, callable $queryFn, bool &$isOffline = false): array {
+    $safeCode = preg_replace('/[^A-Z0-9_-]/', '', strtoupper(trim($deptCode)));
+    if ($safeCode === '') {
+        $safeCode = 'CE';
+    }
+    $cacheKey = $cachePrefix . '_' . $safeCode;
+    $status = null;
+
+    $cached = gecmCacheRemember($cacheKey, 1800, function () use ($pdo, $safeCode, $queryFn) {
+        if (!$pdo) {
+            return null;
+        }
+        try {
+            $rows = $queryFn($pdo, $safeCode);
+            return is_array($rows) ? $rows : [];
+        } catch (Throwable $e) {
+            error_log("Department cache loader error [{$safeCode}]: " . $e->getMessage());
+            return null;
+        }
+    }, $status);
+
+    $isOffline = ($cached === null);
+    return is_array($cached) ? $cached : [];
+}

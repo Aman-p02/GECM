@@ -20,13 +20,7 @@ $deptCalendars = [];
 if (isset($pdo) && $pdo) {
     ensureDeptAcademicSchema($pdo);
     try {
-        $stmt = $pdo->prepare("
-            SELECT * FROM department_academic_calendars
-            WHERE dept_code = ? AND is_active = 1
-            ORDER BY display_order ASC, academic_year DESC, id DESC
-        ");
-        $stmt->execute([$deptCode]);
-        $deptCalendars = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $deptCalendars = gecmFetchDeptCalendars($pdo, $deptCode, true);
     } catch (Exception $e) {
         error_log("Department Academic Calendar Query Error ($deptCode): " . $e->getMessage());
     }
@@ -66,7 +60,7 @@ if (isset($pdo) && $pdo) {
                         $slugId = 'cal-' . preg_replace('/[^a-z0-9]+/i', '-', strtolower(trim((string)$cal['term_label'])));
                         $slugId = trim($slugId, '-');
                         $statusLabel = trim((string)($cal['status_label'] ?? 'Active'));
-                        $badgeClass = ($statusLabel === 'Active' || $statusLabel === 'Upcoming') ? 'dept-badge-active' : 'dept-badge';
+                        $badgeClass = ($statusLabel === 'Active') ? 'dept-badge-active' : 'dept-badge';
                         $hasPdf = !empty($cal['file_path']);
                         $pdfHref = $hasPdf ? ($root_path . ltrim((string)$cal['file_path'], '/')) : '';
                     ?>

@@ -38,11 +38,9 @@ if (substr($adminBaseUrl, -1) !== '/') {
     <link rel="icon" type="image/png" href="../logos/logo.png">
     <link rel="shortcut icon" href="../logos/logo.png">
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
     <!-- Font Awesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
     <!-- Admin CSS -->
     <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -130,7 +128,7 @@ if (substr($adminBaseUrl, -1) !== '/') {
                 $isAchievementsActive = ($current_page === 'achievements');
                 $currentCategory = strtolower(trim($_GET['category'] ?? 'all'));
 
-                $deptPageItems = ['dept-faculty', 'dept-activities', 'dept-publications', 'dept-board', 'dept-newsletters'];
+                $deptPageItems = ['dept-faculty', 'dept-activities', 'dept-publications', 'dept-materials', 'dept-calendar', 'dept-board', 'dept-newsletters'];
                 $isDeptActive = in_array($current_page, $deptPageItems);
                 $activeDeptCode = $_GET['dept'] ?? ($dept_code ?? 'CE');
                 ?>

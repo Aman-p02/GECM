@@ -18,43 +18,41 @@ if (!isset($pdo) || !$pdo) {
     }
 }
 
+if (!function_exists('gecmFetchDeptTabCached')) {
+    require_once __DIR__ . '/../../includes/cache_helper.php';
+}
+
 $deptCode = $deptCode ?? 'CE';
 $deptName = $deptName ?? 'Department';
 $root_path = $root_path ?? '../../';
 
-$deptPublications = [];
 $yearCounts = [];
-$totalPubs = 0;
+$pubsOffline = false;
+$deptPublications = gecmFetchDeptTabCached('dept_publications', $deptCode, $pdo ?? null, function (PDO $conn, string $code) {
+    $stmt = $conn->prepare("
+        SELECT * FROM department_publications 
+        WHERE dept_code = ? AND is_active = 1 
+        ORDER BY display_order ASC, pub_year DESC, id DESC
+    ");
+    $stmt->execute([$code]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}, $pubsOffline);
 
-if (isset($pdo) && $pdo) {
-    try {
-        $stmt = $pdo->prepare("
-            SELECT * FROM department_publications 
-            WHERE dept_code = ? AND is_active = 1 
-            ORDER BY display_order ASC, pub_year DESC, id DESC
-        ");
-        $stmt->execute([$deptCode]);
-        $deptPublications = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $totalPubs = count($deptPublications);
-
-        foreach ($deptPublications as $p) {
-            $yr = '';
-            if (!empty($p['pub_year']) && preg_match('/\b(20\d\d|19\d\d)\b/', $p['pub_year'], $my)) {
-                $yr = $my[1];
-            } elseif (!empty($p['pub_date']) && preg_match('/\b(20\d\d|19\d\d)\b/', $p['pub_date'], $md)) {
-                $yr = $md[1];
-            } elseif (!empty($p['pub_year']) && is_numeric(trim($p['pub_year']))) {
-                $yr = trim($p['pub_year']);
-            }
-            if (!empty($yr)) {
-                $yearCounts[$yr] = ($yearCounts[$yr] ?? 0) + 1;
-            }
-        }
-        krsort($yearCounts);
-    } catch (Exception $e) {
-        error_log("Dept Publications Query Error ($deptCode): " . $e->getMessage());
+$totalPubs = count($deptPublications);
+foreach ($deptPublications as $p) {
+    $yr = '';
+    if (!empty($p['pub_year']) && preg_match('/\b(20\d\d|19\d\d)\b/', $p['pub_year'], $my)) {
+        $yr = $my[1];
+    } elseif (!empty($p['pub_date']) && preg_match('/\b(20\d\d|19\d\d)\b/', $p['pub_date'], $md)) {
+        $yr = $md[1];
+    } elseif (!empty($p['pub_year']) && is_numeric(trim($p['pub_year']))) {
+        $yr = trim($p['pub_year']);
+    }
+    if (!empty($yr)) {
+        $yearCounts[$yr] = ($yearCounts[$yr] ?? 0) + 1;
     }
 }
+krsort($yearCounts);
 ?>
 
 <!-- Tab: Research Publications -->
@@ -68,8 +66,8 @@ if (isset($pdo) && $pdo) {
     <?php if (empty($deptPublications)): ?>
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 48px 24px; text-align: center; color: #64748b; margin-top: 24px;">
             <i class="fas fa-book-open" style="font-size: 38px; color: #94a3b8; margin-bottom: 14px; display: block;"></i>
-            <p style="font-size: 16px; margin: 0 0 6px 0; font-weight: 600; color: #334155;">Publications Updating</p>
-            <p style="font-size: 14px; margin: 0; color: #64748b;">No research publications have been recorded for this department yet.</p>
+            <p style="font-size: 16px; margin: 0 0 6px 0; font-weight: 600; color: #334155;"><?= $pubsOffline ? 'Database Connection Unavailable' : 'Publications Updating' ?></p>
+            <p style="font-size: 14px; margin: 0; color: #64748b;"><?= $pubsOffline ? 'MySQL service is currently offline. Saved publications will reappear automatically once the database is running.' : 'No research publications have been recorded for this department yet.' ?></p>
         </div>
     <?php else: ?>
         <!-- Publications Filter Toolbar -->
