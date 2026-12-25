@@ -11,7 +11,7 @@
 .courses-hero {
     padding: 56px 0 44px;
     border-bottom: 1px solid #eef2f6;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    background: #ffffff;
 }
 
 .courses-kicker {
@@ -20,7 +20,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 12px;
 }
 
@@ -47,8 +47,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    padding-top: 28px;
-    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
 }
 
 .courses-stat-card {
@@ -60,6 +59,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .courses-stat-num {
@@ -97,7 +97,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 
@@ -275,8 +275,18 @@
     transform: translate3d(0, 0, 0);
 }
 
+.courses-stat-card:hover,
+.courses-stat-card.is-revealed:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .act-reveal {
+    .act-reveal,
+    .courses-stat-card,
+    .courses-stat-card:hover {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;

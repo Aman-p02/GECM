@@ -6,10 +6,10 @@
 :root {
     --site-main-nav-height: 55px;
     --hostel-primary: #111111;
-    --hostel-accent: #ff8800;
+    --hostel-accent: #C2410C;
     --hostel-accent-hover: #e07700;
-    --hostel-accent-light: rgba(255, 136, 0, 0.08);
-    --hostel-kicker: #ff8800;
+    --hostel-accent-light: rgba(194, 65, 12, 0.08);
+    --hostel-kicker: #C2410C;
     --hostel-body: #4b5563;
     --hostel-muted: #6b7280;
     --hostel-border: #e5e7eb;
@@ -245,7 +245,7 @@
     left: 50%;
     width: 0;
     height: 2.5px;
-    background: #ff8800;
+    background: #C2410C;
     border-radius: 1.5px 1.5px 0 0;
     transform: translateX(-50%);
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -253,7 +253,7 @@
 }
 
 .dept-subnav-link:hover {
-    color: #ff8800;
+    color: #C2410C;
     background: transparent;
 }
 
@@ -266,7 +266,7 @@
 
 .dept-subnav-item.active .dept-subnav-link,
 .dept-subnav-link.active {
-    color: #ff8800 !important;
+    color: #C2410C !important;
     font-weight: 600;
 }
 
@@ -892,9 +892,9 @@
 }
 
 .hostel-fee-card:hover {
-    border-color: #ff8800;
+    border-color: #C2410C;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(255, 136, 0, 0.08);
+    box-shadow: 0 6px 16px rgba(194, 65, 12, 0.08);
 }
 
 .hostel-fee-card-top {
@@ -919,7 +919,7 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--hostel-accent);
-    background: rgba(255, 136, 0, 0.08);
+    background: rgba(194, 65, 12, 0.08);
     padding: 3px 8px;
     border-radius: 4px;
 }
@@ -1194,7 +1194,7 @@
 }
 
 .hostel-lightbox-close:hover {
-    background: #ff8800;
+    background: #C2410C;
     transform: scale(1.08);
 }
 

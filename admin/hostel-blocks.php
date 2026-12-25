@@ -54,7 +54,7 @@ if ($pdo) {
             <p style="font-size: 0.86rem; color: #64748b; margin: 0;">Configure total bed capacity and branch-wise seat quotas used by the automated allocation algorithm.</p>
         </div>
         <div>
-            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
+            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
                 <i class="fas fa-play"></i> Run Allocation Algorithm
             </a>
         </div>
@@ -91,7 +91,7 @@ if ($pdo) {
                                     <span style="font-size: 0.95rem;"><?= htmlspecialchars($blk['block_name']) ?></span>
                                 </td>
                                 <td style="padding: 14px 16px;">
-                                    <span style="background: #fff7ed; color: #ff8800; border: 1px solid #fed7aa; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem;">
+                                    <span style="background: #fff7ed; color: #C2410C; border: 1px solid #fed7aa; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem;">
                                         Round <?= (int)$blk['round'] ?>
                                     </span>
                                 </td>
@@ -189,7 +189,7 @@ if ($pdo) {
 
             <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; text-align: right; background: #f8fafc; display: flex; justify-content: flex-end; gap: 10px;">
                 <button type="button" onclick="closeEditModal()" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.88rem;">Cancel</button>
-                <button type="submit" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; padding: 6px 20px; font-weight: 700; font-size: 0.88rem;">Save Configuration</button>
+                <button type="submit" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; padding: 6px 20px; font-weight: 700; font-size: 0.88rem;">Save Configuration</button>
             </div>
         </form>
     </div>

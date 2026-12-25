@@ -328,7 +328,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     <div class="notice-board">
         <div class="section-header">
             <h4>Notice Board</h4>
-            <a href="#" class="view-all">View All</a>
+            <button type="button" class="view-all" id="openNoticesModalBtn" aria-haspopup="dialog" aria-controls="noticesModal">View All</button>
         </div>
         <div class="notice-scroll-container">
             <?php if (!empty($noticesList)): ?>
@@ -404,14 +404,15 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     <div class="latest-shots-card">
         <div class="section-header">
             <h4>Latest Shots</h4>
-            <a href="#" class="view-all">View Gallery</a>
+            <button type="button" class="view-all" id="openGalleryModalBtn" aria-haspopup="dialog" aria-controls="galleryModal">View Gallery</button>
         </div>
         <div class="shots-slider-container">
             <div class="shots-slider" id="shotsSlider">
-                <?php foreach ($latestShots as $shot): ?>
-                <div class="shot-slide">
+                <?php if (!empty($latestShots)): ?>
+                <?php foreach ($latestShots as $shotIdx => $shot): ?>
+                <div class="shot-slide" data-shot-index="<?= (int)$shotIdx ?>" role="button" tabindex="0" aria-label="View <?= htmlspecialchars($shot['title']) ?> in gallery">
                     <div class="shot-img-wrapper">
-                        <img src="<?= htmlspecialchars($shot['image_url']) ?>" alt="<?= htmlspecialchars($shot['title']) ?>" loading="lazy" decoding="async">
+                        <img src="<?= htmlspecialchars($shot['image_url']) ?>" alt="<?= htmlspecialchars($shot['title']) ?>" loading="lazy" decoding="async" onerror="this.src='images/hero_campus_1.jpg'">
                     </div>
                     <div class="shot-content">
                         <h4><?= htmlspecialchars($shot['title']) ?></h4>
@@ -419,6 +420,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                     </div>
                 </div>
                 <?php endforeach; ?>
+                <?php endif; ?>
             </div>
             <div class="slider-dots" id="shotsSliderDots">
                 <!-- Dynamic Indicators -->
@@ -598,6 +600,130 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     </div>
 </section>
 <?php endif; ?>
+
+<!-- All Notices Popup Modal -->
+<div class="home-modal-backdrop" id="noticesModal" role="dialog" aria-modal="true" aria-labelledby="noticesModalTitle" hidden>
+    <div class="home-modal-dialog home-modal-notices">
+        <div class="home-modal-header">
+            <div class="home-modal-title-wrap">
+                <h3 class="home-modal-title" id="noticesModalTitle">All Official Notices &amp; Circulars</h3>
+                <span class="home-modal-count" id="noticesModalCount"><?= is_array($noticesList) ? count($noticesList) : 0 ?> Notices</span>
+            </div>
+            <button type="button" class="home-modal-close" data-modal-close="noticesModal" aria-label="Close notices popup">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="home-modal-toolbar">
+            <div class="home-modal-search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="noticesModalSearch" placeholder="Search notices by title or date..." aria-label="Search notices">
+            </div>
+        </div>
+        <div class="home-modal-body">
+            <?php if (!empty($noticesList)): ?>
+            <ul class="home-modal-notice-list" id="noticesModalList">
+                <?php foreach ($noticesList as $row):
+                    $dateTs = !empty($row['publish_date']) ? strtotime($row['publish_date']) : time();
+                    $day = date('d', $dateTs);
+                    $month = date('M', $dateTs);
+                    $year = date('Y', $dateTs);
+                    $fullDate = date('d M Y', $dateTs);
+                    $badge = $row['badge'] ?? 'None';
+                    $rawLink = trim((string)($row['link_url'] ?? ''));
+                    $hasLink = ($rawLink !== '' && $rawLink !== '#');
+                ?>
+                <li class="home-modal-notice-item" data-search="<?= htmlspecialchars(strtolower(($row['title'] ?? '') . ' ' . $fullDate . ' ' . $badge)) ?>">
+                    <div class="home-modal-notice-date">
+                        <span class="day"><?= $day ?></span>
+                        <span class="month"><?= $month ?></span>
+                        <span class="year"><?= $year ?></span>
+                    </div>
+                    <div class="home-modal-notice-info">
+                        <?php if ($hasLink): ?>
+                        <a href="<?= htmlspecialchars($rawLink) ?>" target="_blank" rel="noopener noreferrer" class="home-modal-notice-link">
+                            <span><?= htmlspecialchars($row['title']) ?></span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <?php else: ?>
+                        <span class="home-modal-notice-title"><?= htmlspecialchars($row['title']) ?></span>
+                        <?php endif; ?>
+                        <div class="home-modal-notice-meta">
+                            <span>Published: <?= htmlspecialchars($fullDate) ?></span>
+                            <?php if ($badge === 'New'): ?>
+                            <span class="badge new">New</span>
+                            <?php elseif ($badge === 'Urgent'): ?>
+                            <span class="badge urgent">Urgent</span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="home-modal-empty" id="noticesModalEmpty" hidden>No notices match your search.</p>
+            <?php else: ?>
+            <p class="home-modal-empty">No official notices available right now.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
+<!-- Campus Gallery Popup Modal -->
+<div class="home-modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" hidden>
+    <div class="home-modal-dialog home-modal-gallery">
+        <div class="home-modal-header">
+            <div class="home-modal-title-wrap">
+                <button type="button" class="home-modal-back" id="galleryBackBtn" hidden aria-label="Back to gallery grid">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> All Photos
+                </button>
+                <h3 class="home-modal-title" id="galleryModalTitle">Campus Gallery: Latest Shots</h3>
+                <span class="home-modal-count" id="galleryModalCount"><?= is_array($latestShots) ? count($latestShots) : 0 ?> Photos</span>
+            </div>
+            <button type="button" class="home-modal-close" data-modal-close="galleryModal" aria-label="Close gallery popup">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="home-modal-body">
+            <?php if (!empty($latestShots)): ?>
+            <div class="home-gallery-grid" id="galleryModalGrid">
+                <?php foreach ($latestShots as $idx => $shot): ?>
+                <button type="button"
+                        class="home-gallery-card"
+                        data-gallery-index="<?= (int)$idx ?>"
+                        data-image="<?= htmlspecialchars($shot['image_url']) ?>"
+                        data-title="<?= htmlspecialchars($shot['title']) ?>"
+                        data-description="<?= htmlspecialchars($shot['description'] ?? '') ?>">
+                    <div class="home-gallery-thumb">
+                        <img src="<?= htmlspecialchars($shot['image_url']) ?>" alt="<?= htmlspecialchars($shot['title']) ?>" loading="lazy" decoding="async" onerror="this.src='images/hero_campus_1.jpg'">
+                    </div>
+                    <div class="home-gallery-caption">
+                        <h4><?= htmlspecialchars($shot['title']) ?></h4>
+                        <p><?= htmlspecialchars($shot['description'] ?? '') ?></p>
+                    </div>
+                </button>
+                <?php endforeach; ?>
+            </div>
+            <div class="home-gallery-viewer" id="galleryModalViewer" hidden>
+                <div class="home-gallery-stage">
+                    <button type="button" class="home-gallery-nav prev" id="galleryPrevBtn" aria-label="Previous photo">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <img id="galleryViewerImg" src="" alt="" onerror="this.src='images/hero_campus_1.jpg'">
+                    <button type="button" class="home-gallery-nav next" id="galleryNextBtn" aria-label="Next photo">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="home-gallery-viewer-info">
+                    <span class="home-gallery-viewer-counter" id="galleryViewerCounter"></span>
+                    <h4 id="galleryViewerTitle"></h4>
+                    <p id="galleryViewerDesc"></p>
+                </div>
+            </div>
+            <?php else: ?>
+            <p class="home-modal-empty">No campus photos available right now.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
 
 <?php
 include_once __DIR__ . '/includes/footer.php';

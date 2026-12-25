@@ -1159,11 +1159,11 @@ require_once __DIR__ . '/includes/header.php';
             }
         ?>
             <!-- Publications Summary Counts Box (Manual Management) -->
-            <div style="background: #ffffff; border: 1px solid #fed7aa; border-radius: 8px; padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(255, 136, 0, 0.08);">
+            <div style="background: #ffffff; border: 1px solid #fed7aa; border-radius: 8px; padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(194, 65, 12, 0.08);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
                     <div>
                         <h3 style="font-size: 15px; font-weight: 700; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-chart-pie" style="color: #ff8800;"></i> Manage Publication Summary Counts
+                            <i class="fas fa-chart-pie" style="color: #C2410C;"></i> Manage Publication Summary Counts
                         </h3>
                         <p style="font-size: 12.5px; color: #64748b; margin: 3px 0 0 0;">
                             Public profile page par summary table me dikhaye jaane wale counts yahan se set karein.

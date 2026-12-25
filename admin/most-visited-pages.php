@@ -205,8 +205,8 @@ if ($publicBasePrefix === '') {
     text-decoration: none;
 }
 .analytics-page-btn.active {
-    background: #ff8800;
-    border-color: #ff8800;
+    background: #C2410C;
+    border-color: #C2410C;
     color: #ffffff;
 }
 </style>
@@ -229,15 +229,15 @@ if ($publicBasePrefix === '') {
                 </div>
             </div>
             <a href="<?= htmlspecialchars($publicBasePrefix . $selectedPage['page_path']) ?>" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: 600;">
-                <i class="fas fa-external-link-alt" style="color: #ff8800;"></i> Open Page
+                <i class="fas fa-external-link-alt" style="color: #C2410C;"></i> Open Page
             </a>
         <?php else: ?>
             <div style="font-size: 13px; color: #475569; font-weight: 600;">
-                <i class="fas fa-chart-line" style="color: #ff8800; margin-right: 6px;"></i>
+                <i class="fas fa-chart-line" style="color: #C2410C; margin-right: 6px;"></i>
                 Overall Unique Visitors &amp; Page Traffic (Click any page to view its separate visitors)
             </div>
             <a href="../" target="_blank" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: 600;">
-                <i class="fas fa-globe" style="color: #ff8800;"></i> View Public Website
+                <i class="fas fa-globe" style="color: #C2410C;"></i> View Public Website
             </a>
         <?php endif; ?>
     </div>
@@ -415,7 +415,7 @@ if ($publicBasePrefix === '') {
                         $detailUrl = 'most-visited-pages?page_id=' . (int)$pg['id'];
                         ?>
                         <tr class="analytics-row-clickable" onclick="window.location.href='<?= htmlspecialchars($detailUrl) ?>'">
-                            <td style="font-weight: 800; color: <?= ($rank <= 3) ? '#ff8800' : '#64748b' ?>; font-size: 14px;">
+                            <td style="font-weight: 800; color: <?= ($rank <= 3) ? '#C2410C' : '#64748b' ?>; font-size: 14px;">
                                 #<?= $rank ?>
                             </td>
                             <td>
@@ -440,7 +440,7 @@ if ($publicBasePrefix === '') {
                             </td>
                             <td style="text-align: center;" onclick="event.stopPropagation();">
                                 <a href="<?= htmlspecialchars($detailUrl) ?>" class="btn btn-primary btn-sm" style="background: #111827; border-color: #111827; color: #ffffff; padding: 6px 12px; font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;">
-                                    <i class="fas fa-users" style="color: #ff8800;"></i> View Visitors
+                                    <i class="fas fa-users" style="color: #C2410C;"></i> View Visitors
                                 </a>
                             </td>
                         </tr>

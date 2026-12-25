@@ -233,9 +233,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .role-pill-label input[type="radio"]:checked + .role-pill-btn {
-            background: #ff8800;
+            background: #C2410C;
             color: #ffffff;
-            box-shadow: 0 2px 8px rgba(255, 136, 0, 0.28);
+            box-shadow: 0 2px 8px rgba(194, 65, 12, 0.28);
         }
 
         /* Form elements */
@@ -286,8 +286,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .form-input:focus {
-            border-color: #ff8800;
-            box-shadow: 0 0 0 3.5px rgba(255, 136, 0, 0.2);
+            border-color: #C2410C;
+            box-shadow: 0 0 0 3.5px rgba(194, 65, 12, 0.2);
         }
 
         /* Monkey inside Password Input (Right Side) */
@@ -436,7 +436,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .checkbox-item input[type="checkbox"] {
-            accent-color: #ff8800;
+            accent-color: #C2410C;
             width: 16px;
             height: 16px;
             cursor: pointer;
@@ -446,7 +446,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .btn-submit {
             width: 100%;
             height: 46px;
-            background-color: #ff8800;
+            background-color: #C2410C;
             border: none;
             border-radius: 8px;
             color: #ffffff;
@@ -457,13 +457,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 12px rgba(255, 136, 0, 0.25);
+            box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
             transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
         }
 
         .btn-submit:hover {
             background-color: #e67a00;
-            box-shadow: 0 6px 16px rgba(255, 136, 0, 0.35);
+            box-shadow: 0 6px 16px rgba(194, 65, 12, 0.35);
         }
 
         .btn-submit:active {
@@ -490,7 +490,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .back-link:hover {
-            color: #ff8800;
+            color: #C2410C;
         }
 
         .disclaimer-text {

@@ -485,7 +485,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                             <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
                                 <div class="act-modal-footer">
-                                    <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 22px; font-size:0.90rem; background:#ff8800; border-color:#ff8800; color:#fff;">
+                                    <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 22px; font-size:0.90rem; background:#C2410C; border-color:#C2410C; color:#fff;">
                                         <i class="fas fa-external-link-alt"></i> Visit Official Link
                                     </a>
                                 </div>
@@ -569,7 +569,7 @@ require_once __DIR__ . '/../includes/header.php';
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 
@@ -626,7 +626,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .team-subgroup-title i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 1rem;
 }
 
@@ -669,7 +669,7 @@ require_once __DIR__ . '/../includes/header.php';
     border-radius: 10px;
     background: #fff7ed;
     border: 1px solid #ffedd5;
-    color: #ff8800;
+    color: #C2410C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -688,7 +688,7 @@ require_once __DIR__ . '/../includes/header.php';
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 3px;
 }
 
@@ -760,7 +760,7 @@ require_once __DIR__ . '/../includes/header.php';
     border-radius: 8px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    color: #ff8800;
+    color: #C2410C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -862,7 +862,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .badge-president {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .badge-vp {
@@ -976,7 +976,7 @@ require_once __DIR__ . '/../includes/header.php';
     border-radius: 10px;
     background: #fafbfc;
     border: 1px solid #e2e8f0;
-    color: #ff8800;
+    color: #C2410C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1040,7 +1040,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 
 .contact-channel-item:hover .channel-icon {
-    color: #ff8800;
+    color: #C2410C;
     border-color: #fed7aa;
 }
 

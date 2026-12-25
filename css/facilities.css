@@ -2,17 +2,35 @@
    Campus Facilities Stylesheet - GEC Modasa
    ========================================================================== */
 
-.fac-page {
-    background-color: #ffffff;
-    color: #1e293b;
-    padding: 0 0 80px 0;
-    min-height: 75vh;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+:root {
+    --fac-accent: #C2410C;
+    --fac-hover: #009dff;
+    --fac-ink: #0f172a;
+    --fac-body: #475569;
+    --fac-border: #e2e8f0;
+    --fac-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --fac-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Hero Section */
+.fac-page {
+    background-color: #ffffff;
+    color: var(--fac-body);
+    padding: 0 0 88px 0;
+    min-height: 75vh;
+    font-family: var(--fac-font-body);
+}
+
+.fac-container {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+/* Hero Section (First Tab Only) */
 .fac-hero {
-    padding: 40px 0 24px;
+    padding: 4px 0 32px;
     background: #ffffff;
 }
 
@@ -22,13 +40,13 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
-    margin-bottom: 8px;
+    color: var(--fac-accent);
+    margin-bottom: 10px;
 }
 
 .fac-heading {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: clamp(2.2rem, 3.8vw, 3rem);
+    font-family: var(--fac-font-display);
+    font-size: clamp(2.1rem, 3.8vw, 2.9rem);
     font-weight: 800;
     color: #000000;
     line-height: 1.15;
@@ -37,95 +55,1034 @@
 }
 
 .fac-lead {
-    font-size: 1.05rem;
-    color: #475569;
-    line-height: 1.65;
+    font-size: 1.04rem;
+    color: var(--fac-body);
+    line-height: 1.68;
     max-width: 820px;
+    margin: 0;
+}
+
+/* Sticky Sub-Navigation Bar (Matching Department Navigation) */
+.fac-subnav-bar.dept-subnav-bar {
+    position: sticky;
+    top: var(--site-main-nav-height, 52px);
+    z-index: 950;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--fac-border);
+    border-bottom: 1px solid var(--fac-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: top 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.dept-subnav-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.dept-subnav-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.dept-subnav-list::-webkit-scrollbar {
+    display: none;
+}
+
+.dept-subnav-item {
+    flex: 0 0 auto;
+}
+
+.dept-subnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 10px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #4b5563;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    font-family: var(--fac-font-display);
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dept-subnav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2.5px;
+    background: var(--fac-accent);
+    border-radius: 1.5px 1.5px 0 0;
+    transform: translateX(-50%);
+    transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.dept-subnav-link:hover {
+    color: var(--fac-accent);
+    background: transparent;
+}
+
+.dept-subnav-link:focus-visible {
+    outline: 2px solid var(--fac-hover);
+    outline-offset: -3px;
+    border-radius: 4px;
+}
+
+.dept-subnav-link:hover::after,
+.dept-subnav-link:active::after,
+.dept-subnav-item.active .dept-subnav-link::after,
+.dept-subnav-link.active::after {
+    width: calc(100% - 16px);
+}
+
+.dept-subnav-item.active .dept-subnav-link,
+.dept-subnav-link.active {
+    color: var(--fac-accent) !important;
+    font-weight: 600;
+}
+
+.dept-subnav-dropdown {
+    position: relative;
+}
+
+.dept-subnav-arrow {
+    font-size: 0.64rem;
+    margin-left: 3px;
+    opacity: 0.65;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dept-subnav-dropdown.is-open .dept-subnav-arrow {
+    transform: rotate(180deg);
+}
+
+.dept-subnav-menu {
+    position: fixed;
+    z-index: 99999;
+    min-width: 220px;
+    max-width: 300px;
+    max-height: 340px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid var(--fac-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+}
+
+.dept-subnav-menu.is-open {
+    display: flex;
+    animation: facFadeIn 0.18s ease-out;
+}
+
+.dept-subnav-menu-link {
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: var(--fac-font-display);
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+
+.dept-subnav-menu-link:hover,
+.dept-subnav-menu-link:focus-visible {
+    background: #fff7ed;
+    color: var(--fac-accent);
+    padding-left: 15px;
+    outline: none;
+}
+
+.dept-subnav-menu-link.active {
+    background: #fff7ed;
+    color: var(--fac-accent) !important;
+    font-weight: 600;
+}
+
+/* Main Tab Content */
+.fac-main-content {
+    padding-top: 38px;
+}
+
+.fac-tab-pane {
+    display: none;
+    animation: facFadeIn 0.25s ease-out;
+}
+
+.fac-tab-pane[hidden] {
+    display: none;
+}
+
+.fac-tab-pane.active {
+    display: block;
+}
+
+@keyframes facFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fac-section-header {
+    margin-bottom: 28px;
+}
+
+.fac-section-kicker {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fac-accent);
+    margin-bottom: 8px;
+}
+
+.fac-section-title {
+    font-family: var(--fac-font-display);
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    color: var(--fac-ink);
+    letter-spacing: -0.02em;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.fac-section-desc {
+    font-size: 1rem;
+    color: var(--fac-body);
+    line-height: 1.68;
+    max-width: 780px;
     margin: 0;
 }
 
 /* Facilities Cards Grid */
 .fac-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    margin-top: 36px;
+}
+
+.fac-grid.fac-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fac-grid.fac-grid-single {
+    grid-template-columns: minmax(0, 620px);
+}
+
+/* Gymkhana Photo Banner & Story Card */
+.fac-banner-slot {
+    margin-bottom: 24px;
+}
+
+.fac-banner-img {
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    border: 1px solid var(--fac-border);
+    display: block;
+}
+
+.fac-banner-placeholder {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    border: 1.5px dashed #cbd5e1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+}
+
+.fac-banner-placeholder i {
+    font-size: 2rem;
+    color: #94a3b8;
+}
+
+.fac-banner-placeholder span {
+    font-family: var(--fac-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.fac-banner-placeholder small {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.fac-story-card {
+    background: #ffffff;
+    border: 1px solid var(--fac-border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.fac-story-card p {
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: #334155;
+    margin: 0 0 14px 0;
+}
+
+.fac-story-card p:last-of-type {
+    margin-bottom: 18px;
+}
+
+.fac-vp-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: var(--fac-ink);
+    font-size: 0.92rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.fac-vp-badge:hover {
+    transform: translateY(-2px);
+    background: #ffedd5;
+    border-color: #fdba74;
+    box-shadow: 0 6px 16px -6px rgba(194, 65, 12, 0.18);
+}
+
+.fac-vp-badge i {
+    color: var(--fac-accent);
+    flex-shrink: 0;
+}
+
+/* Gymkhana Team Table */
+.fac-table-card {
+    background: #ffffff;
+    border: 1px solid var(--fac-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.fac-table-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--fac-border);
+    background: #f8fafc;
+}
+
+.fac-table-title {
+    font-family: var(--fac-font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--fac-ink);
+    margin: 0;
+}
+
+.fac-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fac-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    text-align: left;
+}
+
+.fac-table th {
+    padding: 14px 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #334155;
+    background: #ffffff;
+    border-bottom: 1px solid var(--fac-border);
+    white-space: nowrap;
+}
+
+.fac-table td {
+    padding: 14px 20px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.fac-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fac-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.fac-sr-cell {
+    width: 80px;
+    font-weight: 700;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.fac-name-cell {
+    font-weight: 600;
+    color: var(--fac-ink);
+    min-width: 240px;
+}
+
+.fac-email-link {
+    color: var(--fac-accent);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.fac-email-link:hover,
+.fac-email-link:focus-visible {
+    color: var(--fac-hover);
+    text-decoration: underline;
+    outline: none;
 }
 
 .fac-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--fac-border);
+    border-radius: 12px;
     padding: 26px 24px;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.2s ease, background 0.2s ease;
-    box-shadow: none;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .fac-card:hover {
-    border-color: #009dff;
-    background: #fbfcfe;
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
 }
 
 .fac-card-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    gap: 12px;
     margin-bottom: 16px;
 }
 
 .fac-icon-box {
     width: 48px;
     height: 48px;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #f0f9ff;
     border: 1px solid #bae6fd;
-    color: #009dff;
+    color: var(--fac-hover);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 1.15rem;
     flex-shrink: 0;
 }
 
 .fac-badge {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    padding: 3px 10px;
-    border-radius: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
     background: #fff7ed;
-    color: #ea580c;
+    color: var(--fac-accent);
     border: 1px solid #fed7aa;
 }
 
 .fac-title {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.2rem;
+    font-family: var(--fac-font-display);
+    font-size: 1.15rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--fac-ink);
     margin: 0 0 10px 0;
     line-height: 1.35;
 }
 
 .fac-desc {
-    font-size: 0.95rem;
-    color: #475569;
+    font-size: 0.94rem;
+    color: var(--fac-body);
     line-height: 1.65;
     margin: 0;
     flex: 1;
 }
 
+.fac-action-row {
+    margin-top: 26px;
+}
+
+.fac-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    background: var(--fac-accent);
+    color: #ffffff;
+    font-family: var(--fac-font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fac-action-link:hover,
+.fac-action-link:focus-visible {
+    background: var(--fac-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.fac-action-link i {
+    font-size: 0.82rem;
+    transition: transform 0.2s ease;
+}
+
+.fac-action-link:hover i {
+    transform: translateX(3px);
+}
+
+/* Sport Facilities Showcase */
+.fac-sports-intro {
+    margin-bottom: 24px;
+}
+
+.fac-sports-intro p:last-child {
+    margin-bottom: 0;
+}
+
+.fac-sport-featured {
+    display: flex;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid var(--fac-border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.fac-sport-featured:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+}
+
+.fac-sport-featured .fac-sport-media {
+    flex: 0 0 48%;
+    height: auto;
+    min-height: 270px;
+}
+
+.fac-sport-featured .fac-sport-body {
+    flex: 1 1 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fac-sports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.fac-sport-card {
+    background: #ffffff;
+    border: 1px solid var(--fac-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.fac-sport-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+}
+
+.fac-sport-media {
+    width: 100%;
+    height: 220px;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.fac-sport-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fac-sport-card:hover .fac-sport-media img,
+.fac-sport-featured:hover .fac-sport-media img {
+    transform: scale(1.03);
+}
+
+.fac-sport-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #f8fafc;
+    border-bottom: 1px dashed #cbd5e1;
+    color: #64748b;
+    text-align: center;
+    padding: 16px;
+}
+
+.fac-sport-featured .fac-sport-placeholder {
+    border-bottom: none;
+    border-right: 1px dashed #cbd5e1;
+}
+
+.fac-sport-placeholder i {
+    font-size: 1.75rem;
+    color: #94a3b8;
+}
+
+.fac-sport-placeholder span {
+    font-family: var(--fac-font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.fac-sport-placeholder small {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.fac-sport-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+}
+
+.fac-sport-title {
+    font-family: var(--fac-font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--fac-ink);
+    margin: 0;
+    line-height: 1.35;
+}
+
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1240px) {
+    .dept-subnav-link {
+        padding: 13px 8px;
+        font-size: 0.83rem;
+    }
+}
+
+@media (max-width: 1024px) {
     .fac-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .fac-sport-featured {
+        flex-direction: column;
+    }
+
+    .fac-sport-featured .fac-sport-media {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 240px;
+        min-height: 0;
+    }
+
+    .fac-sport-featured .fac-sport-placeholder {
+        border-right: none;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+}
+
+@media (max-width: 768px) {
+    .fac-page {
+        padding-bottom: 60px;
+    }
+
+    .fac-container {
+        padding: 0 16px;
     }
 
     .fac-hero {
-        padding: 28px 0 16px;
+        padding: 4px 0 24px;
+    }
+
+    .fac-main-content {
+        padding-top: 28px;
+    }
+
+    .fac-grid,
+    .fac-grid.fac-grid-two,
+    .fac-grid.fac-grid-single {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .fac-banner-img {
+        height: auto;
+        max-height: 260px;
+    }
+
+    .fac-banner-placeholder {
+        height: 200px;
+    }
+
+    .fac-story-card {
+        padding: 20px 18px;
+    }
+
+    .fac-vp-badge {
+        display: flex;
+        align-items: flex-start;
+        font-size: 0.88rem;
+    }
+
+    .fac-table-header {
+        padding: 15px 16px;
+    }
+
+    .fac-table th,
+    .fac-table td {
+        padding: 12px 14px;
+        font-size: 0.88rem;
+    }
+
+    .fac-card {
+        padding: 22px 18px;
+    }
+
+    .fac-sports-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .fac-sport-media,
+    .fac-sport-featured .fac-sport-media {
+        height: 200px;
+    }
+
+    .fac-sport-body,
+    .fac-sport-featured .fac-sport-body {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fac-tab-pane,
+    .fac-card,
+    .fac-vp-badge,
+    .fac-sport-featured,
+    .fac-sport-card,
+    .fac-sport-media img,
+    .fac-action-link,
+    .fac-action-link i,
+    .dept-subnav-link,
+    .dept-subnav-link::after,
+    .dept-subnav-arrow,
+    .dept-subnav-menu,
+    .dept-subnav-menu-link,
+    .fac-lightbox-backdrop,
+    .fac-lightbox-dialog {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Clickable Zoomable Facility Images & Full Image Lightbox */
+.fac-lightbox-trigger {
+    cursor: zoom-in;
+}
+
+.fac-lightbox-trigger:focus-visible {
+    outline: 2px solid var(--fac-hover);
+    outline-offset: 2px;
+}
+
+body.fac-modal-open {
+    overflow: hidden;
+}
+
+.fac-lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.fac-lightbox-backdrop[hidden] {
+    display: none;
+}
+
+.fac-lightbox-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fac-lightbox-dialog {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--fac-border);
+    box-shadow: 0 24px 54px -12px rgba(15, 23, 42, 0.35);
+    width: 100%;
+    max-width: 1020px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(10px) scale(0.985);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fac-lightbox-backdrop.is-open .fac-lightbox-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.fac-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--fac-border);
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.fac-lightbox-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.fac-lightbox-counter {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fac-accent);
+}
+
+.fac-lightbox-title {
+    font-family: var(--fac-font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--fac-ink);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.fac-lightbox-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--fac-border);
+    background: #f8fafc;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.fac-lightbox-close:hover,
+.fac-lightbox-close:focus-visible {
+    background: var(--fac-hover);
+    border-color: var(--fac-hover);
+    color: #ffffff;
+    outline: none;
+}
+
+.fac-lightbox-body {
+    padding: 18px 22px 22px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.fac-lightbox-stage {
+    position: relative;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+    height: 460px;
+    height: clamp(300px, 60dvh, 560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fac-lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.fac-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.56);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fac-lightbox-nav[hidden] {
+    display: none;
+}
+
+.fac-lightbox-nav:hover,
+.fac-lightbox-nav:focus-visible {
+    background: var(--fac-hover);
+    border-color: var(--fac-hover);
+    outline: none;
+}
+
+.fac-lightbox-nav.prev {
+    left: 14px;
+}
+
+.fac-lightbox-nav.next {
+    right: 14px;
+}
+
+.fac-lightbox-desc {
+    margin: 14px 4px 0;
+    font-size: 0.94rem;
+    color: var(--fac-body);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.fac-lightbox-desc[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .fac-lightbox-backdrop {
+        padding: 10px;
+    }
+
+    .fac-lightbox-header {
+        padding: 14px 16px;
+    }
+
+    .fac-lightbox-title {
+        font-size: 1rem;
+    }
+
+    .fac-lightbox-body {
+        padding: 14px 16px 18px;
+    }
+
+    .fac-lightbox-stage {
+        height: 250px;
+        height: clamp(220px, 44dvh, 340px);
+        border-radius: 10px;
+    }
+
+    .fac-lightbox-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 0.82rem;
+    }
+
+    .fac-lightbox-nav.prev {
+        left: 10px;
+    }
+
+    .fac-lightbox-nav.next {
+        right: 10px;
     }
 }

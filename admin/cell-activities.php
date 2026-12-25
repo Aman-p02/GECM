@@ -416,7 +416,7 @@ require_once __DIR__ . '/includes/header.php';
                             : 'https://via.placeholder.com/80x50?text=Event';
                     ?>
                         <tr data-status="<?= $isActive ? 'active' : 'inactive' ?>">
-                            <td style="font-weight: 600; color: #ff8800; font-size: 13px; white-space: nowrap;">
+                            <td style="font-weight: 600; color: #C2410C; font-size: 13px; white-space: nowrap;">
                                 <i class="far fa-calendar-alt" style="margin-right: 4px;"></i>
                                 <?= !empty($row['activity_date']) ? date('d M Y', strtotime($row['activity_date'])) : 'Official' ?>
                             </td>
@@ -609,7 +609,7 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-group" style="margin-bottom: 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px;">
                     <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:#0f172a; margin-bottom:4px;">
-                        <i class="far fa-images" style="color:#ff8800;"></i> Additional Gallery Photos (For Auto Slider)
+                        <i class="far fa-images" style="color:#C2410C;"></i> Additional Gallery Photos (For Auto Slider)
                     </label>
                     <p style="font-size:12px; color:#64748b; margin:0 0 8px;">Select multiple event photos (Hold Ctrl / Shift to select multiple images). They will slide automatically every 2.5s in the detail view!</p>
                     <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple style="width:100%; padding:6px 12px; border-radius:6px; border:1px solid #d1d5db; background:#fff;">
@@ -629,7 +629,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" onclick="closeModal('addActivityModal')">Cancel</button>
-                <button type="submit" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 600;">Save Activity</button>
+                <button type="submit" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 600;">Save Activity</button>
             </div>
         </form>
     </div>
@@ -692,7 +692,7 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-group" style="margin-bottom: 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px;">
                     <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:#0f172a; margin-bottom:4px;">
-                        <i class="far fa-images" style="color:#ff8800;"></i> Event Gallery Photos (For Auto Slider)
+                        <i class="far fa-images" style="color:#C2410C;"></i> Event Gallery Photos (For Auto Slider)
                     </label>
                     <?php 
                     $existingGallery = [];
@@ -734,7 +734,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div class="modal-footer">
                 <a href="cell-activities.php?category=<?= $selectedCategory ?>" class="btn btn-secondary">Cancel</a>
-                <button type="submit" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 600;">Update Activity</button>
+                <button type="submit" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 600;">Update Activity</button>
             </div>
         </form>
     </div>

@@ -176,7 +176,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <div style="background: #ffffff; border: 1px dashed #fde68a; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                             <div>
                                 <span style="font-size: 0.85rem; color: #475569;">Grievance Reference Ticket:</span>
-                                <strong style="font-size: 1.05rem; color: #ff8800; letter-spacing: 0.04em; margin-left: 6px;">
+                                <strong style="font-size: 1.05rem; color: #C2410C; letter-spacing: 0.04em; margin-left: 6px;">
                                     <?= htmlspecialchars($generatedTicket) ?>
                                 </strong>
                             </div>
@@ -435,7 +435,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div class="grv-detail-box">
                             <div class="grv-detail-label">
-                                Grievance Category: <span style="color: #ff8800; font-weight: 800;"><?= htmlspecialchars($trackedGrievance['grievance_category']) ?></span>
+                                Grievance Category: <span style="color: #C2410C; font-weight: 800;"><?= htmlspecialchars($trackedGrievance['grievance_category']) ?></span>
                             </div>
                             <div class="grv-detail-content">
                                 <?= nl2br(htmlspecialchars($trackedGrievance['grievance_description'])) ?>

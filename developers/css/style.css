@@ -6,7 +6,7 @@
     --dev-primary-navy: #0c3b6d;
     --dev-secondary: #334155;
     --dev-accent: #e05638;
-    --dev-kicker: #ff8800;
+    --dev-kicker: #C2410C;
     --dev-text-light: #64748b;
     --dev-heading: #111111;
 }
@@ -45,7 +45,7 @@
     left: -5%;
     width: 420px;
     height: 420px;
-    background: rgba(255, 136, 0, 0.12);
+    background: rgba(194, 65, 12, 0.12);
     border-radius: 50%;
 }
 

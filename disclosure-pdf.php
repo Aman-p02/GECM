@@ -61,10 +61,10 @@ require_once __DIR__ . '/includes/header.php';
 <div style="background: #f8fafc; padding: 60px 0 80px; min-height: 75vh; display: flex; align-items: center;">
     <div class="container" style="max-width: 780px; margin: 0 auto; padding: 0 20px;">
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 48px 36px; text-align: center;">
-            <div style="width: 64px; height: 64px; background: #fff7ed; color: #ff8800; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px;">
+            <div style="width: 64px; height: 64px; background: #fff7ed; color: #C2410C; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px;">
                 <i class="fas fa-file-pdf"></i>
             </div>
-            <span style="display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8800; margin-bottom: 8px;">
+            <span style="display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C2410C; margin-bottom: 8px;">
                 STATUTORY NOTIFICATION
             </span>
             <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: #0f172a; margin: 0 0 12px 0;">

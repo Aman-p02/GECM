@@ -25,7 +25,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 
@@ -122,7 +122,7 @@
 }
 
 .ev-activity-item i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 0.82rem;
 }
 
@@ -259,7 +259,7 @@
 }
 
 .ev-guide-title i {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .ev-guide-val {

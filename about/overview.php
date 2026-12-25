@@ -191,7 +191,7 @@ if (isset($pdo) && $pdo) {
                 <div class="about-section-header">
                     <div>
                         <h2 class="about-block-title" id="ugCoursesTitle">
-                            <i class="fas fa-graduation-cap" style="color: #ff8800;"></i> Under Graduate Programs
+                            <i class="fas fa-graduation-cap" style="color: #C2410C;"></i> Under Graduate Programs
                         </h2>
                         <p class="about-block-sub">Approved 4-year degree engineering programs offered under GTU</p>
                     </div>
@@ -263,7 +263,7 @@ if (isset($pdo) && $pdo) {
                 <div class="about-section-header">
                     <div>
                         <h2 class="about-block-title" id="pgCoursesTitle">
-                            <i class="fas fa-user-graduate" style="color: #ff8800;"></i> Post Graduate Programs
+                            <i class="fas fa-user-graduate" style="color: #C2410C;"></i> Post Graduate Programs
                         </h2>
                         <p class="about-block-sub">Advanced 2-year postgraduate specializations in core engineering disciplines</p>
                     </div>

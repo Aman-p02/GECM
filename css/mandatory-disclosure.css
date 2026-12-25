@@ -31,7 +31,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -117,7 +117,7 @@
     left: 0;
     width: 0;
     height: 2.5px;
-    background: #ff8800;
+    background: #C2410C;
     border-radius: 2px 2px 0 0;
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
@@ -127,7 +127,7 @@
 .md-subnav-item.is-open .md-subnav-toggle,
 .md-subnav-item:hover .md-subnav-toggle,
 .md-subnav-toggle.is-current {
-    color: #ff8800 !important;
+    color: #C2410C !important;
 }
 
 .md-subnav-toggle:hover>span::after,
@@ -147,7 +147,7 @@
 .md-subnav-item:hover .subnav-chevron,
 .md-subnav-item.is-open .subnav-chevron,
 .md-subnav-toggle.is-current .subnav-chevron {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .md-subnav-item.is-open .subnav-chevron,
@@ -234,7 +234,7 @@
 .md-subnav-dd-link:hover,
 .md-subnav-dd-link.active {
     background-color: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     padding-left: 22px;
     text-decoration: none;
     font-weight: 600;
@@ -329,7 +329,7 @@
 }
 
 .rti-section-heading i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 1.05rem;
 }
 
@@ -432,7 +432,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 2px;
 }
 
@@ -473,7 +473,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -595,7 +595,7 @@
     .md-subnav-toggle.is-current {
         background: transparent;
         border: none;
-        color: #ff8800 !important;
+        color: #C2410C !important;
     }
 
     .subnav-chevron {
@@ -628,7 +628,7 @@
     .md-subnav-dd-link:hover,
     .md-subnav-dd-link.active {
         background-color: #fff7ed;
-        color: #ff8800;
+        color: #C2410C;
     }
 
     .md-subnav-dd-link:last-child {

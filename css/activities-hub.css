@@ -66,7 +66,7 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 12px;
 }
 
@@ -320,12 +320,12 @@
 }
 
 .act-subnav-link:hover {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .act-subnav-link.active,
 .act-subnav-link.is-current {
-    color: #ff8800;
+    color: #C2410C;
     font-weight: 700;
 }
 
@@ -337,7 +337,7 @@
     left: 8px;
     right: 8px;
     height: 2.5px;
-    background: #ff8800;
+    background: #C2410C;
     border-radius: 2px 2px 0 0;
 }
 
@@ -458,7 +458,7 @@
 
 /* Exact Official Department Accent Colors */
 .act-dept-badge.badge-ce {
-    background: #ff8800;
+    background: #C2410C;
     border-color: rgba(255, 255, 255, 0.35);
     color: #ffffff;
 }
@@ -611,7 +611,7 @@
     gap: 6px;
     font-size: 0.80rem;
     font-weight: 700;
-    color: var(--card-dept-color, #ff8800);
+    color: var(--card-dept-color, #C2410C);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 10px;
@@ -647,7 +647,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
     font-size: 0.82rem;
     font-weight: 600;
@@ -674,8 +674,8 @@
 }
 
 .act-hub-page .btn-primary {
-    background: #ff8800 !important;
-    border-color: #ff8800 !important;
+    background: #C2410C !important;
+    border-color: #C2410C !important;
     color: #ffffff !important;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
@@ -714,7 +714,7 @@
     padding: 6px 14px;
     border-radius: 6px;
     border: 1px solid var(--card-dept-border, #e2e8f0);
-    color: var(--card-dept-color, #ff8800);
+    color: var(--card-dept-color, #C2410C);
     background: var(--card-dept-subtle, #fff7ed);
     text-decoration: none;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1010,8 +1010,8 @@ body.act-modal-open {
 }
 
 .act-slider-arrow:hover {
-    background: #ff8800;
-    border-color: #ff8800;
+    background: #C2410C;
+    border-color: #C2410C;
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
@@ -1070,8 +1070,8 @@ body.act-modal-open {
 }
 
 .act-slider-dot:hover:not(.is-active) {
-    background: #ff8800;
-    border-color: #ff8800;
+    background: #C2410C;
+    border-color: #C2410C;
     transform: scale(1.2);
 }
 
@@ -1475,7 +1475,7 @@ body.act-modal-open {
     left: 0;
     width: 0;
     height: 1.75px;
-    background: #ff8800;
+    background: #C2410C;
     border-radius: 1px 1px 0 0;
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
@@ -1484,7 +1484,7 @@ body.act-modal-open {
 .fac-subnav-link:hover,
 .fac-subnav-item:hover .fac-subnav-link,
 .fac-subnav-link.is-active {
-    color: #ff8800 !important;
+    color: #C2410C !important;
 }
 
 .fac-subnav-link:hover > span::after,
@@ -1643,7 +1643,7 @@ body.act-modal-open {
 
     .fac-subnav-link.is-active {
         background: #ffffff;
-        color: #ff8800;
+        color: #C2410C;
         font-weight: 700;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }

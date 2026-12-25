@@ -3,7 +3,7 @@
    Strictly aligned with GECM Design System:
    - Primary: #0c3b6d (Deep Navy)
    - Accent: #0284c7 (Ocean Blue)
-   - Accent Warm: #ff8800 (Institutional Orange)
+   - Accent Warm: #C2410C (Institutional Orange)
    - Fonts: Inter, sans-serif
    ========================================================================== */
 
@@ -36,7 +36,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 

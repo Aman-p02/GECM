@@ -2,7 +2,7 @@
    Principal Profile Stylesheet - GEC Modasa Executive Leadership Layout
    Theme: Plus Jakarta Sans / Inter
    Colors: Pure White (#ffffff), Slate (#0f172a / #334155),
-           Accent Blue (#009dff), Brand Orange (#ff8800)
+           Accent Blue (#009dff), Brand Orange (#C2410C)
    ========================================================================== */
 
 .pr-page-wrapper {
@@ -36,7 +36,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -124,15 +124,15 @@
     align-items: center;
     justify-content: center;
     padding: 12px 18px;
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff !important;
-    border: 1px solid #ff8800;
+    border: 1px solid #C2410C;
     border-radius: 8px;
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none !important;
     transition: all 0.2s ease;
-    box-shadow: 0 3px 10px rgba(255, 136, 0, 0.22);
+    box-shadow: 0 3px 10px rgba(194, 65, 12, 0.22);
     text-align: center;
 }
 
@@ -204,7 +204,7 @@
     text-transform: uppercase;
     letter-spacing: 0.12em;
     background: transparent;
-    color: #ff8800;
+    color: #C2410C;
     border: none;
 }
 
@@ -235,7 +235,7 @@
 }
 
 .pr-profile-affil i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 0.82rem;
 }
 
@@ -283,7 +283,7 @@
 
 .pr-icon-orange {
     background: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     border: 1px solid #fed7aa;
 }
 
@@ -341,7 +341,7 @@
 }
 
 .pr-spec-title i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 0.85rem;
 }
 
@@ -430,23 +430,23 @@
 }
 
 .pr-tab-btn:hover {
-    color: #ff8800;
+    color: #C2410C;
     background: transparent;
 }
 
 .pr-tab-btn:hover i {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .pr-tab-btn.active {
-    color: #ff8800 !important;
-    border-bottom-color: #ff8800;
+    color: #C2410C !important;
+    border-bottom-color: #C2410C;
     font-weight: 700;
     background: transparent;
 }
 
 .pr-tab-btn.active i {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .pr-tab-count {
@@ -461,7 +461,7 @@
 
 .pr-tab-btn.active .pr-tab-count {
     background: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     border-color: #fed7aa;
 }
 
@@ -543,7 +543,7 @@
     height: 14px;
     border-radius: 50%;
     background: #ffffff;
-    border: 3px solid #ff8800;
+    border: 3px solid #C2410C;
     box-shadow: 0 0 0 3px #fff7ed;
     margin-top: 6px;
     z-index: 2;
@@ -617,7 +617,7 @@
 }
 
 .pr-qual-univ i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 0.85rem;
 }
 
@@ -656,7 +656,7 @@
 }
 
 .pr-pub-summary-title i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 1rem;
 }
 
@@ -671,7 +671,7 @@
 }
 
 .pr-pub-total-badge strong {
-    color: #ff8800;
+    color: #C2410C;
     font-weight: 800;
     font-size: 0.95rem;
 }
@@ -736,7 +736,7 @@
 }
 
 .pr-pub-papers-title i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 1rem;
 }
 
@@ -772,7 +772,7 @@
     height: 36px;
     border-radius: 8px;
     background: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     border: 1px solid #fed7aa;
     display: flex;
     align-items: center;
@@ -942,7 +942,7 @@
 .pr-entry-tag {
     font-size: 0.74rem;
     font-weight: 700;
-    color: #ff8800;
+    color: #C2410C;
     background: #fff7ed;
     border: 1px solid #fed7aa;
     padding: 2px 8px;
@@ -1098,7 +1098,7 @@
         height: 30px;
         border-radius: 50%;
         background: #ffffff;
-        color: #ff8800;
+        color: #C2410C;
         border: 1.5px solid #fed7aa;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
         align-items: center;

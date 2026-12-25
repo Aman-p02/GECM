@@ -1,7 +1,7 @@
 /* ==========================================================================
    GEC Modasa - Vision & Mission Stylesheet
    Theme: Plus Jakarta Sans / Inter, Pure White (#ffffff), Slate (#0f172a / #334155),
-   Brand Orange (#ff8800), Accent Blue (#009dff)
+   Brand Orange (#C2410C), Accent Blue (#009dff)
    Aligned with Department Charter Architecture
    ========================================================================== */
 
@@ -35,7 +35,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -80,6 +80,13 @@
     border-radius: 12px;
     padding: 38px 44px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.vm-charter-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
 }
 
 .vm-vision-hero-card {
@@ -99,13 +106,13 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .vm-vision-quote-mark {
     font-family: Georgia, Cambria, 'Times New Roman', serif;
     font-size: 3.5rem;
-    color: #ff8800;
+    color: #C2410C;
     line-height: 1;
     display: block;
     margin-bottom: -10px;
@@ -221,7 +228,7 @@
 
 .vm-value-icon.orange {
     background: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     border: 1px solid #fed7aa;
 }
 
@@ -275,5 +282,14 @@
     .vm-mission-index {
         font-size: 1.1rem;
         width: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vm-charter-card,
+    .vm-charter-card:hover,
+    .vm-value-card {
+        transform: none !important;
+        transition: none !important;
     }
 }

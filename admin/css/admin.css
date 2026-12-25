@@ -3,17 +3,17 @@
 :root {
     --admin-sidebar-bg: #111827;
     --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
-    --admin-sidebar-active: #ff8800;
+    --admin-sidebar-active: #C2410C;
     --admin-sidebar-text: #a4b2c6;
     --admin-sidebar-text-active: #ffffff;
-    --admin-brand-color: #ff8800;
+    --admin-brand-color: #C2410C;
     --admin-topbar-bg: #ffffff;
     --admin-body-bg: #f8fafc;
     --admin-card-bg: #ffffff;
     --admin-border-color: #e5e9f0;
     --admin-text-main: #0f172a;
     --admin-text-muted: #64748b;
-    --admin-primary: #ff8800;
+    --admin-primary: #C2410C;
     --admin-primary-hover: #e67a00;
     --admin-success: #28a745;
     --admin-danger: #dc3545;
@@ -242,9 +242,9 @@ a:hover {
 
 .submenu-item.active .submenu-link {
     color: #ffffff;
-    background-color: rgba(255, 136, 0, 0.20);
+    background-color: rgba(194, 65, 12, 0.20);
     font-weight: 600;
-    border-left: 3px solid #ff8800;
+    border-left: 3px solid #C2410C;
     padding-left: 14px;
 }
 
@@ -469,7 +469,7 @@ a:hover {
     font-size: 20px;
 }
 
-.icon-blue { background-color: #fff7ed; color: #ff8800; }
+.icon-blue { background-color: #fff7ed; color: #C2410C; }
 .icon-green { background-color: #e8f5e9; color: #388e3c; }
 .icon-purple { background-color: #f3e5f5; color: #7b1fa2; }
 .icon-amber { background-color: #fff8e1; color: #ffa000; }
@@ -703,7 +703,7 @@ a:hover {
 
 .badge-success { background-color: #28a745; color: #fff; }
 .badge-secondary { background-color: #6c757d; color: #fff; }
-.badge-primary { background-color: #ff8800; color: #fff; }
+.badge-primary { background-color: #C2410C; color: #fff; }
 .badge-warning { background-color: #ffc107; color: #212529; }
 .badge-danger { background-color: #dc3545; color: #fff; }
 .badge-info { background-color: #17a2b8; color: #fff; }
@@ -876,7 +876,7 @@ a:hover {
 
 .form-control:focus {
     border-color: var(--admin-primary);
-    box-shadow: 0 0 0 3px rgba(255, 136, 0, 0.18);
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
 }
 
 textarea.form-control {
@@ -1147,7 +1147,7 @@ textarea.form-control {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
     border: none;
     box-shadow: none !important;

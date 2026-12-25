@@ -20,7 +20,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 12px;
 }
 
@@ -57,7 +57,7 @@
 }
 
 .admission-acpc-link {
-    color: #ff8800;
+    color: #C2410C;
     font-weight: 700;
     text-decoration: none;
     transition: color 0.2s ease, text-decoration 0.2s ease;
@@ -101,7 +101,7 @@
     height: 42px;
     border-radius: 6px;
     background: #ffffff;
-    color: #ff8800;
+    color: #C2410C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -154,7 +154,7 @@
 }
 
 .admission-btn.primary {
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
 }
 

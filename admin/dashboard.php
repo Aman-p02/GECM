@@ -46,7 +46,7 @@ if ($pdo) {
             </p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="achievements.php?category=student_achievements" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <a href="achievements.php?category=student_achievements" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
                 <i class="fas fa-trophy"></i> Manage Achievements
             </a>
             <a href="cell-activities.php?category=ssip" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.25); color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
@@ -80,7 +80,7 @@ if ($pdo) {
                 <i class="fas fa-users" style="color: #009dff; margin-right: 4px;"></i> Notable Alumni (<?= $totalAlumni ?>)
             </a>
             <a href="hero.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
-                <i class="fas fa-images" style="color: #ff8800; margin-right: 4px;"></i> Hero Slides (<?= $totalSlides ?>)
+                <i class="fas fa-images" style="color: #C2410C; margin-right: 4px;"></i> Hero Slides (<?= $totalSlides ?>)
             </a>
             <a href="notices.php" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
                 <i class="fas fa-bullhorn" style="color: #16a34a; margin-right: 4px;"></i> Notices (<?= $totalNotices ?>)
@@ -95,7 +95,7 @@ if ($pdo) {
     </div>
 
     <!-- Achievements & Clubs Management Box -->
-    <div class="admin-card" style="margin-bottom: 0; padding: 22px; border-top: 4px solid #ff8800;">
+    <div class="admin-card" style="margin-bottom: 0; padding: 22px; border-top: 4px solid #C2410C;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <div style="width: 38px; height: 38px; border-radius: 8px; background: #fff7ed; color: #ea580c; display: flex; align-items: center; justify-content: center; font-size: 18px;">
@@ -106,13 +106,13 @@ if ($pdo) {
                     <span style="font-size: 12px; color: #64748b;">Accolades, hackathon winners, patents &amp; clubs</span>
                 </div>
             </div>
-            <a href="achievements.php?category=student_achievements" class="btn btn-sm btn-primary" style="background: #ff8800; border-color: #ff8800; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 6px; text-decoration: none;">
+            <a href="achievements.php?category=student_achievements" class="btn btn-sm btn-primary" style="background: #C2410C; border-color: #C2410C; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 6px; text-decoration: none;">
                 + Add / Manage
             </a>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
             <a href="achievements.php?category=student_achievements" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
-                <i class="fas fa-user-graduate" style="color: #ff8800; margin-right: 4px;"></i> Student Achievements
+                <i class="fas fa-user-graduate" style="color: #C2410C; margin-right: 4px;"></i> Student Achievements
             </a>
             <a href="achievements.php?category=faculty_achievements" class="btn btn-sm btn-light" style="font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 6px 10px;">
                 <i class="fas fa-chalkboard-teacher" style="color: #0284c7; margin-right: 4px;"></i> Faculty Achievements

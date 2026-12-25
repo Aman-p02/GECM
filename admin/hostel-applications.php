@@ -87,7 +87,7 @@ if ($pdo) {
             <p style="font-size: 0.86rem; color: #64748b; margin: 0;">Showing <strong><?= $totalFiltered ?></strong> registered students matching current filters.</p>
         </div>
         <div style="display: flex; gap: 10px;">
-            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
+            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
                 <i class="fas fa-play-circle"></i> Proceed to Allocation Wizard
             </a>
         </div>
@@ -175,7 +175,7 @@ if ($pdo) {
                     <?php else: ?>
                         <?php foreach ($applications as $app): ?>
                             <tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='#ffffff'">
-                                <td style="padding: 13px 16px; font-weight: 700; color: #ff8800;">
+                                <td style="padding: 13px 16px; font-weight: 700; color: #C2410C;">
                                     #<?= $app['id'] ?>
                                 </td>
                                 <td style="padding: 13px 16px;">
@@ -190,7 +190,7 @@ if ($pdo) {
                                     <?= htmlspecialchars($app['acpc_merit_rank']) ?>
                                 </td>
                                 <td style="padding: 13px 16px;">
-                                    <span style="font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #fff7ed; color: #ff8800; border: 1px solid #fed7aa;">
+                                    <span style="font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #fff7ed; color: #C2410C; border: 1px solid #fed7aa;">
                                         <?= htmlspecialchars($app['category']) ?>
                                     </span>
                                 </td>
@@ -260,7 +260,7 @@ function showAppDetails(app) {
                 <h3 style="margin: 0 0 4px 0; font-size: 1.25rem; font-weight: 800; color: #0f172a;">${app.student_name}</h3>
                 <div style="color: #64748b; font-size: 0.88rem; margin-bottom: 6px;">Father's Name: <strong>${app.father_name}</strong></div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span style="font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #fff7ed; color: #ff8800; border: 1px solid #fed7aa;">${app.category}</span>
+                    <span style="font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #fff7ed; color: #C2410C; border: 1px solid #fed7aa;">${app.category}</span>
                     <span style="font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;">${app.gender}</span>
                     <span style="font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">${app.branch} (Sem ${app.current_sem})</span>
                 </div>

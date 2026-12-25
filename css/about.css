@@ -1,7 +1,7 @@
 /* ==========================================================================
    About GECM Stylesheet (Modern Institutional Layout)
    Matching the official GECM Theme: Plus Jakarta Sans / Inter,
-   Pure White (#ffffff), Slate (#0f172a / #334155), Accent Blue (#009dff), Brand Orange (#ff8800)
+   Pure White (#ffffff), Slate (#0f172a / #334155), Accent Blue (#009dff), Brand Orange (#C2410C)
    ========================================================================== */
 
 .about-page {
@@ -37,7 +37,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .about-metric-num.highlight {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .about-metric-label {
@@ -166,7 +166,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -215,7 +215,7 @@
 }
 
 .about-chip i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 0.92rem;
     width: 18px;
     text-align: center;
@@ -295,7 +295,7 @@
 
 .about-affil-icon-box.aicte {
     background: #fffffe;
-    color: #ff8800;
+    color: #C2410C;
     border: 1px solid #ffedd5;
 }
 
@@ -354,7 +354,7 @@
     display: inline-block;
     font-size: 0.76rem;
     font-weight: 700;
-    color: #ff8800;
+    color: #C2410C;
     background: #fdf9f3;
     border: 1px solid #ffdcb4;
     padding: 3px 8px;
@@ -394,7 +394,7 @@
     gap: 6px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #ff8800;
+    color: #C2410C;
     text-decoration: none;
     padding: 5px 12px;
     border-radius: 6px;
@@ -564,7 +564,7 @@
     border-radius: 10px;
     background: #fff7ed;
     border: 1px solid #ffedd5;
-    color: #ff8800;
+    color: #C2410C;
     display: inline-flex;
     align-items: center;
     justify-content: center;

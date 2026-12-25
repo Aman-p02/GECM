@@ -3,14 +3,14 @@
    Matches exact department subnav theme from GECM website (Reference Image 1)
    Theme:
    - Full width layout matching main site navbar (1440px / 36px padding)
-   - Active Tab: Institutional Orange (#ff8800) with bottom underline indicator
-   - Inactive: Clean grey (#475569), hover #ff8800
+   - Active Tab: Institutional Orange (#C2410C) with bottom underline indicator
+   - Inactive: Clean grey (#475569), hover #C2410C
    - No horizontal scrolling, with "More" dropdown at the end
    - Clean, modern, responsive
    ========================================================================== */
 
 :root {
-    --student-accent: #ff8800;
+    --student-accent: #C2410C;
     --student-primary: #0c3b6d;
     --student-body: #475569;
     --student-border: #e2e8f0;
@@ -45,7 +45,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     margin-bottom: 6px;
 }
 
@@ -133,7 +133,7 @@
     white-space: nowrap;
 }
 
-/* Hover and active expanding indicator underline (Orange #ff8800) */
+/* Hover and active expanding indicator underline (Orange #C2410C) */
 .student-subnav-link::after {
     content: '';
     position: absolute;
@@ -141,7 +141,7 @@
     left: 50%;
     width: 0;
     height: 2.5px;
-    background: var(--student-accent, #ff8800);
+    background: var(--student-accent, #C2410C);
     border-radius: 1.5px 1.5px 0 0;
     transform: translateX(-50%);
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -149,7 +149,7 @@
 }
 
 .student-subnav-link:hover {
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     background: transparent;
 }
 
@@ -163,7 +163,7 @@
 /* Active tab text state */
 .student-subnav-item.active .student-subnav-link,
 .student-subnav-link.active {
-    color: var(--student-accent, #ff8800) !important;
+    color: var(--student-accent, #C2410C) !important;
     font-weight: 600;
 }
 
@@ -234,12 +234,12 @@
 
 .student-dropdown-link:hover {
     background: #fff7ed;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
 }
 
 .student-dropdown-link.active {
     background: #fff7ed;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     font-weight: 600;
 }
 
@@ -248,7 +248,7 @@
     font-family: 'Font Awesome 5 Free';
     font-weight: 900;
     font-size: 11px;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
 }
 
 /* ==========================================================================
@@ -301,7 +301,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     margin-bottom: 4px;
 }
 
@@ -359,7 +359,7 @@
 }
 
 .student-list-icon {
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     font-size: 14px;
     margin-top: 4px;
     flex-shrink: 0;
@@ -395,7 +395,7 @@
     height: 30px;
     border-radius: 50%;
     background: #fff7ed;
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
     font-size: 0.85rem;
     font-weight: 700;
     display: flex;
@@ -406,9 +406,9 @@
 }
 
 .modern-step-card:hover .modern-step-badge {
-    background: var(--student-accent, #ff8800);
+    background: var(--student-accent, #C2410C);
     color: #ffffff;
-    border-color: var(--student-accent, #ff8800);
+    border-color: var(--student-accent, #C2410C);
 }
 
 .modern-step-content {
@@ -429,7 +429,7 @@
 
 .theme-callout.warning {
     background-color: #fffbeb;
-    border-left-color: #ff8800;
+    border-left-color: #C2410C;
 }
 
 .theme-callout-title {
@@ -495,7 +495,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--student-accent, #ff8800);
+    background: var(--student-accent, #C2410C);
     color: #ffffff;
     font-size: 0.92rem;
     font-weight: 600;
@@ -503,7 +503,7 @@
     border-radius: 6px;
     text-decoration: none;
     transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(255, 136, 0, 0.25);
+    box-shadow: 0 1px 3px rgba(194, 65, 12, 0.25);
     border: none;
     cursor: pointer;
 }
@@ -512,7 +512,7 @@
     background: #e67a00;
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(255, 136, 0, 0.35);
+    box-shadow: 0 3px 8px rgba(194, 65, 12, 0.35);
 }
 
 /* Contact / Desk Info Grid */
@@ -541,7 +541,7 @@
 }
 
 .desk-card-title i {
-    color: var(--student-accent, #ff8800);
+    color: var(--student-accent, #C2410C);
 }
 
 .desk-card-val {

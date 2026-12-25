@@ -3,7 +3,7 @@
    Matches website design tokens:
    - Primary: #0c3b6d (Deep Navy)
    - Accent: #009dff (Electric Blue)
-   - Secondary: #ff8800 (Institutional Orange)
+   - Secondary: #C2410C (Institutional Orange)
    - Fonts: Inter, sans-serif
    ========================================================================== */
 
@@ -36,7 +36,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 
@@ -88,7 +88,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 4px;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .rules-section-title i {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 1.2rem;
 }
 
@@ -126,7 +126,7 @@
 }
 
 .rules-bullet-icon {
-    color: #ff8800;
+    color: #C2410C;
     font-size: 14px;
     margin-top: 5px;
     flex-shrink: 0;
@@ -135,7 +135,7 @@
 /* Warning & Info Callouts */
 .rules-callout {
     background-color: #f8fafc;
-    border-left: 4px solid #ff8800;
+    border-left: 4px solid #C2410C;
     border-radius: 0 8px 8px 0;
     padding: 16px 20px;
     margin: 18px 0;
@@ -243,7 +243,7 @@
 }
 
 .example-box-title i {
-    color: #ff8800;
+    color: #C2410C;
 }
 
 .example-box-text {

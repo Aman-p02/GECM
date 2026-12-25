@@ -24,7 +24,7 @@
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 6px;
 }
 
@@ -62,9 +62,9 @@
 }
 
 .grv-tab-btn.active {
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(255, 136, 0, 0.28);
+    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.28);
 }
 
 /* Main Card */
@@ -128,7 +128,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #ff8800;
+    color: #C2410C;
     padding: 0 10px;
     margin-left: 6px;
 }
@@ -180,8 +180,8 @@
 .grv-input:focus,
 .grv-select:focus,
 .grv-textarea:focus {
-    border-color: #ff8800;
-    box-shadow: 0 0 0 3px rgba(255, 136, 0, 0.18);
+    border-color: #C2410C;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
 }
 
 .grv-input::placeholder,
@@ -194,7 +194,7 @@
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ff8800'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C2410C'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
     background-size: 14px;
@@ -212,7 +212,7 @@
 .grv-submit-btn {
     width: 100%;
     padding: 14px 24px;
-    background-color: #ff8800;
+    background-color: #C2410C;
     color: #ffffff;
     font-size: 0.98rem;
     font-weight: 800;
@@ -226,12 +226,12 @@
     justify-content: center;
     gap: 8px;
     margin-top: 10px;
-    box-shadow: 0 3px 10px rgba(255, 136, 0, 0.25);
+    box-shadow: 0 3px 10px rgba(194, 65, 12, 0.25);
 }
 
 .grv-submit-btn:hover {
     background-color: #e67a00;
-    box-shadow: 0 4px 14px rgba(255, 136, 0, 0.35);
+    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
     transform: translateY(-1px);
 }
 
@@ -258,7 +258,7 @@
 
 .grv-track-btn {
     padding: 11px 22px;
-    background-color: #ff8800;
+    background-color: #C2410C;
     color: #ffffff;
     font-size: 0.90rem;
     font-weight: 700;

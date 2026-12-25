@@ -1,10 +1,10 @@
 
 :root {
     --coh-primary: #111111;
-    --coh-accent: #ff8800;
+    --coh-accent: #C2410C;
     --coh-accent-hover: #e07700;
-    --coh-accent-light: rgba(255, 136, 0, 0.08);
-    --coh-kicker: #ff8800;
+    --coh-accent-light: rgba(194, 65, 12, 0.08);
+    --coh-kicker: #C2410C;
     --coh-body: #4b5563;
     --coh-muted: #6b7280;
     --coh-border: #e5e7eb;

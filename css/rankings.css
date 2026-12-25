@@ -1,7 +1,7 @@
 /* ==========================================================================
    Institutional Rankings & Surveys Stylesheet - GEC Modasa
    Theme: Plus Jakarta Sans / Inter Typography
-   Colors: Institutional Orange (#ff8800), Accent Blue (#009dff), Slate (#0f172a / #1e293b)
+   Colors: Institutional Orange (#C2410C), Accent Blue (#009dff), Slate (#0f172a / #1e293b)
    Zero hover jitter, clean white surfaces, fully responsive
    ========================================================================== */
 
@@ -35,7 +35,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -194,7 +194,7 @@
     align-items: center;
     gap: 8px;
     padding: 9px 18px;
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
     border-radius: 6px;
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -239,7 +239,7 @@
 
 .rnk-empty-state i {
     font-size: 42px;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 16px;
     display: block;
 }

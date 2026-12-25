@@ -17,7 +17,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff8800;
+    color: #C2410C;
     margin-bottom: 8px;
 }
 
@@ -169,9 +169,9 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #ff8800;
+    background: #C2410C;
     color: #ffffff;
-    border: 1px solid #ff8800;
+    border: 1px solid #C2410C;
     padding: 8px 18px;
     border-radius: 6px;
     font-size: 0.88rem;
@@ -190,7 +190,7 @@
 }
 
 .br-view-btn:focus-visible {
-    outline: 2px solid #ff8800;
+    outline: 2px solid #C2410C;
     outline-offset: 2px;
 }
 

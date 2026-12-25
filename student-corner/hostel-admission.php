@@ -161,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
 .hostel-form-legend {
     font-size: 0.92rem;
     font-weight: 800;
-    color: #ff8800;
+    color: #C2410C;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 0 8px;
@@ -189,8 +189,8 @@ require_once __DIR__ . '/../includes/header.php';
 }
 .hostel-input:focus, .hostel-select:focus, .hostel-textarea:focus {
     outline: none;
-    border-color: #ff8800;
-    box-shadow: 0 0 0 3px rgba(255, 136, 0, 0.15);
+    border-color: #C2410C;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
 }
 .hostel-grid-2 {
     display: grid;
@@ -220,12 +220,12 @@ require_once __DIR__ . '/../includes/header.php';
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 .btn-hostel-outline i {
-    color: #ff8800;
+    color: #C2410C;
 }
 .btn-hostel-outline:hover {
     background: #f8fafc;
-    border-color: #ff8800;
-    color: #ff8800 !important;
+    border-color: #C2410C;
+    color: #C2410C !important;
     transform: translateY(-1px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
@@ -238,11 +238,11 @@ require_once __DIR__ . '/../includes/header.php';
     padding: 10px 20px;
     text-decoration: none !important;
     border-radius: 6px;
-    border: 1.5px solid #ff8800;
-    background: #ff8800;
+    border: 1.5px solid #C2410C;
+    background: #C2410C;
     color: #ffffff !important;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(255, 136, 0, 0.25);
+    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.25);
 }
 .btn-hostel-solid i {
     color: #ffffff;
@@ -252,7 +252,7 @@ require_once __DIR__ . '/../includes/header.php';
     border-color: #e67a00;
     color: #ffffff !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(255, 136, 0, 0.35);
+    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
 }
 @media (max-width: 650px) {
     .hostel-form-card { padding: 24px 18px; }
@@ -264,7 +264,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div style="max-width: 820px; margin: 0 auto;">
 
         <div style="text-align: center; margin-bottom: 28px;">
-            <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8800; display: block; margin-bottom: 4px;">
+            <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #C2410C; display: block; margin-bottom: 4px;">
                 ACADEMIC YEAR <?= htmlspecialchars($academicYear) ?>
             </span>
             <h1 style="font-size: clamp(1.6rem, 2.5vw, 2.1rem); font-weight: 800; color: #000000; margin: 0 0 8px 0; letter-spacing: -0.02em;">
@@ -284,7 +284,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <p style="margin: 0 0 16px 0; font-size: 0.92rem; color: #047857;"><?= htmlspecialchars($successMessage) ?></p>
                 <div style="background: #ffffff; border: 1px dashed #6ee7b7; border-radius: 8px; padding: 12px 20px; display: inline-block;">
                     <span style="font-size: 0.85rem; color: #475569;">Your Application Reference ID:</span>
-                    <strong style="font-size: 1.25rem; color: #ff8800; margin-left: 6px;">#<?= htmlspecialchars($generatedAppId) ?></strong>
+                    <strong style="font-size: 1.25rem; color: #C2410C; margin-left: 6px;">#<?= htmlspecialchars($generatedAppId) ?></strong>
                 </div>
                 <div style="margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
                     <a href="hostel-admission.php" class="btn-hostel-outline" style="font-size: 0.85rem; padding: 8px 16px;">
@@ -307,7 +307,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php if (!$formIsOpen): ?>
             <!-- Admissions Closed Notice Card -->
             <div class="hostel-form-card" style="text-align: center; padding: 48px 24px;">
-                <div style="width: 64px; height: 64px; border-radius: 50%; background: #fff7ed; color: #ff8800; border: 2px solid #fed7aa; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 18px auto;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: #fff7ed; color: #C2410C; border: 2px solid #fed7aa; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 18px auto;">
                     <i class="fas fa-calendar-times"></i>
                 </div>
                 <h2 style="font-size: 1.45rem; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">Hostel Admissions Are Currently Closed</h2>
@@ -448,7 +448,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <div id="distanceCard" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.86rem; color: #065f46;">
                             <i class="fas fa-map-marker-alt" style="color: #047857; margin-right: 6px;"></i>
-                            Calculated Distance from GEC Modasa: <strong id="distanceValue" style="color: #ff8800; font-size: 1rem;">0 KM</strong>
+                            Calculated Distance from GEC Modasa: <strong id="distanceValue" style="color: #C2410C; font-size: 1rem;">0 KM</strong>
                         </div>
 
                         <div style="margin-bottom: 14px;">
@@ -483,7 +483,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </fieldset>
 
-                    <button type="submit" id="submitAppBtn" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 136, 0, 0.25);">
+                    <button type="submit" id="submitAppBtn" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);">
                         Submit Application &amp; Generate Acknowledgment
                     </button>
                 </form>

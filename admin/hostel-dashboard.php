@@ -115,7 +115,7 @@ if ($pdo) {
             </label>
             <label for="toggleFormIntake" style="position: relative; width: 62px; height: 32px; display: inline-block; cursor: pointer; margin: 0; user-select: none;">
                 <input type="checkbox" id="toggleFormIntake" style="position: absolute; opacity: 0; width: 0; height: 0;" <?= $formIsOpen ? 'checked' : '' ?> onchange="toggleFormIntakeState(this.checked)">
-                <span id="switchSlider" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: <?= $formIsOpen ? '#ff8800' : '#cbd5e1' ?>; transition: .3s; border-radius: 34px;">
+                <span id="switchSlider" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: <?= $formIsOpen ? '#C2410C' : '#cbd5e1' ?>; transition: .3s; border-radius: 34px;">
                     <span id="switchCircle" style="position: absolute; content: ''; height: 24px; width: 24px; left: <?= $formIsOpen ? '34px' : '4px' ?>; bottom: 4px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></span>
                 </span>
             </label>
@@ -127,7 +127,7 @@ if ($pdo) {
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #64748b;">Total Applications</span>
-                <div style="width: 36px; height: 36px; border-radius: 8px; background: #fff7ed; color: #ff8800; display: flex; align-items: center; justify-content: center; font-size: 1.05rem;">
+                <div style="width: 36px; height: 36px; border-radius: 8px; background: #fff7ed; color: #C2410C; display: flex; align-items: center; justify-content: center; font-size: 1.05rem;">
                     <i class="fas fa-file-alt"></i>
                 </div>
             </div>
@@ -176,7 +176,7 @@ if ($pdo) {
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
                 <h3 style="font-size: 1.10rem; font-weight: 800; color: #0f172a; margin: 0;">Hostel Block Capacity Status</h3>
-                <a href="hostel-blocks.php" style="font-size: 0.82rem; font-weight: 700; color: #ff8800; text-decoration: none;">Manage All &rarr;</a>
+                <a href="hostel-blocks.php" style="font-size: 0.82rem; font-weight: 700; color: #C2410C; text-decoration: none;">Manage All &rarr;</a>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 14px;">
@@ -193,7 +193,7 @@ if ($pdo) {
                             </div>
                             <!-- Progress Bar -->
                             <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 8px;">
-                                <div style="width: <?= $b['percent'] ?>%; height: 100%; background: <?= $b['percent'] > 90 ? '#ef4444' : ($b['percent'] > 60 ? '#f59e0b' : '#ff8800') ?>; border-radius: 4px; transition: width .4s;"></div>
+                                <div style="width: <?= $b['percent'] ?>%; height: 100%; background: <?= $b['percent'] > 90 ? '#ef4444' : ($b['percent'] > 60 ? '#f59e0b' : '#C2410C') ?>; border-radius: 4px; transition: width .4s;"></div>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: #64748b;">
                                 <span>Confirmed: <strong style="color: #047857;"><?= $b['confirmed'] ?></strong></span>
@@ -209,7 +209,7 @@ if ($pdo) {
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
                 <h3 style="font-size: 1.10rem; font-weight: 800; color: #0f172a; margin: 0;">Recent Registrations</h3>
-                <a href="hostel-applications.php" style="font-size: 0.82rem; font-weight: 700; color: #ff8800; text-decoration: none;">View All (<?= $totalApps ?>) &rarr;</a>
+                <a href="hostel-applications.php" style="font-size: 0.82rem; font-weight: 700; color: #C2410C; text-decoration: none;">View All (<?= $totalApps ?>) &rarr;</a>
             </div>
 
             <?php if (empty($recentApps)): ?>
@@ -229,7 +229,7 @@ if ($pdo) {
                                     <span><?= htmlspecialchars($app['district']) ?></span>
                                 </div>
                             </div>
-                            <span style="font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #fff7ed; color: #ff8800; border: 1px solid #fed7aa;">
+                            <span style="font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #fff7ed; color: #C2410C; border: 1px solid #fed7aa;">
                                 <?= htmlspecialchars($app['category']) ?>
                             </span>
                         </div>
@@ -249,7 +249,7 @@ function toggleFormIntakeState(isOpen) {
     const circle = document.getElementById('switchCircle');
     const badge = document.getElementById('badgeFormStatus');
 
-    slider.style.backgroundColor = isOpen ? '#ff8800' : '#cbd5e1';
+    slider.style.backgroundColor = isOpen ? '#C2410C' : '#cbd5e1';
     circle.style.left = isOpen ? '34px' : '4px';
 
     fetch('hostel-dashboard.php', {
@@ -274,7 +274,7 @@ function toggleFormIntakeState(isOpen) {
         } else {
             alert('Failed to update form status: ' + (data.error || 'Unknown error'));
             document.getElementById('toggleFormIntake').checked = !isOpen;
-            slider.style.backgroundColor = !isOpen ? '#ff8800' : '#cbd5e1';
+            slider.style.backgroundColor = !isOpen ? '#C2410C' : '#cbd5e1';
             circle.style.left = !isOpen ? '34px' : '4px';
         }
     })
@@ -282,7 +282,7 @@ function toggleFormIntakeState(isOpen) {
         console.error(err);
         alert('Server communication error.');
         document.getElementById('toggleFormIntake').checked = !isOpen;
-        slider.style.backgroundColor = !isOpen ? '#ff8800' : '#cbd5e1';
+        slider.style.backgroundColor = !isOpen ? '#C2410C' : '#cbd5e1';
         circle.style.left = !isOpen ? '34px' : '4px';
     });
 }

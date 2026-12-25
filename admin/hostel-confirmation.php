@@ -101,7 +101,7 @@ if ($pdo) {
                     <i class="fas fa-calendar-times"></i> Cancel Expired Deadlines
                 </button>
             </form>
-            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; font-weight: 700; font-size: 0.84rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
+            <a href="hostel-allocation.php" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; font-weight: 700; font-size: 0.84rem; padding: 8px 16px; border-radius: 6px; text-decoration: none;">
                 <i class="fas fa-plus"></i> Run New Allocation
             </a>
         </div>
@@ -180,7 +180,7 @@ if ($pdo) {
                                 </td>
                                 <td style="padding: 13px 16px;">
                                     <span style="font-weight: 700; color: #0f172a;"><?= htmlspecialchars($row['hostel_block']) ?></span>
-                                    <span style="font-size: 0.78rem; color: #ff8800; display: block;">Round <?= (int)$row['round'] ?></span>
+                                    <span style="font-size: 0.78rem; color: #C2410C; display: block;">Round <?= (int)$row['round'] ?></span>
                                 </td>
                                 <td style="padding: 13px 16px;">
                                     <span style="font-weight: 600; color: <?= $isExpired ? '#dc2626' : '#1e293b' ?>;">

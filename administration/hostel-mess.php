@@ -224,9 +224,9 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
 
             <!-- Live Admission Status Callout Banner -->
             <?php if ($formIsOpen): ?>
-                <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #ff8800; border-radius: 12px; padding: 18px 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(255, 136, 0, 0.15);">
+                <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid #C2410C; border-radius: 12px; padding: 18px 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(194, 65, 12, 0.15);">
                     <div style="display: flex; align-items: center; gap: 14px;">
-                        <div style="width: 44px; height: 44px; border-radius: 50%; background: #ff8800; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                        <div style="width: 44px; height: 44px; border-radius: 50%; background: #C2410C; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
                             <i class="fas fa-bullhorn"></i>
                         </div>
                         <div>
@@ -237,7 +237,7 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
                             <h3 style="margin: 4px 0 0 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;">Hostel Online Application Intake is Now Active!</h3>
                         </div>
                     </div>
-                    <a href="<?= $root_path ?>student-corner/hostel-admission" class="btn btn-primary" style="background: #ff8800; border: none; color: #fff; padding: 10px 22px; font-weight: 700; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 10px rgba(255, 136, 0, 0.3);">
+                    <a href="<?= $root_path ?>student-corner/hostel-admission" class="btn btn-primary" style="background: #C2410C; border: none; color: #fff; padding: 10px 22px; font-weight: 700; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 10px rgba(194, 65, 12, 0.3);">
                         Apply Online Now <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -247,7 +247,7 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
                         <i class="fas fa-info-circle" style="color: #94a3b8; font-size: 1.1rem;"></i>
                         <span>Hostel admissions for the current session are currently <strong>closed</strong>.</span>
                     </div>
-                    <a href="<?= $root_path ?>student-corner/hostel-admission" style="font-size: 0.85rem; font-weight: 600; color: #ff8800; text-decoration: none;">View Admission Details &rarr;</a>
+                    <a href="<?= $root_path ?>student-corner/hostel-admission" style="font-size: 0.85rem; font-weight: 600; color: #C2410C; text-decoration: none;">View Admission Details &rarr;</a>
                 </div>
             <?php endif; ?>
 
@@ -543,7 +543,7 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
                             if (empty($text)) continue;
                         ?>
                             <tr>
-                                <td class="hostel-idx" style="text-align: center; vertical-align: top; padding-top: 18px; font-weight: 700; color: #ff8800; font-size: 0.95rem;">
+                                <td class="hostel-idx" style="text-align: center; vertical-align: top; padding-top: 18px; font-weight: 700; color: #C2410C; font-size: 0.95rem;">
                                     <?= sprintf('%02d', $ruleNo) ?>
                                 </td>
                                 <td style="padding: 16px 20px; vertical-align: middle;">
@@ -618,7 +618,7 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
                             if (empty($text)) continue;
                         ?>
                             <tr>
-                                <td class="hostel-idx" style="text-align: center; vertical-align: top; padding-top: 18px; font-weight: 700; color: #ff8800; font-size: 0.95rem;">
+                                <td class="hostel-idx" style="text-align: center; vertical-align: top; padding-top: 18px; font-weight: 700; color: #C2410C; font-size: 0.95rem;">
                                     <?= sprintf('%02d', $feeRuleNo) ?>
                                 </td>
                                 <td style="padding: 16px 20px; vertical-align: middle;">

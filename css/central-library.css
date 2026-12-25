@@ -1,9 +1,9 @@
 
 :root {
     --dept-primary: #111111;
-    --dept-accent: #ff8800;
+    --dept-accent: #C2410C;
     --dept-accent-hover: #e67a00;
-    --dept-kicker: #ff8800;
+    --dept-kicker: #C2410C;
     --dept-body: #4b5563;
     --dept-muted: #6b7280;
     --dept-border: #e5e7eb;
@@ -238,7 +238,7 @@
     left: 0;
     width: 0;
     height: 2.5px;
-    background: #ff8800;
+    background: #C2410C;
     border-radius: 2px 2px 0 0;
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
@@ -247,7 +247,7 @@
 .lib-nav-link:hover,
 .lib-nav-link.active,
 .lib-nav-item.active>.lib-nav-link {
-    color: #ff8800 !important;
+    color: #C2410C !important;
 }
 
 .lib-nav-link:hover .lib-nav-text::after,
@@ -267,7 +267,7 @@
 .lib-nav-dropdown:hover .lib-arrow,
 .lib-nav-dropdown.open .lib-arrow {
     transform: rotate(180deg);
-    color: #ff8800;
+    color: #C2410C;
 }
 
 /* Dropdown Menu */
@@ -357,7 +357,7 @@
 .lib-dd-link:hover,
 .lib-dd-link.active {
     background-color: #fff7ed;
-    color: #ff8800;
+    color: #C2410C;
     font-weight: 600;
 }
 
@@ -751,7 +751,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--dept-accent, #ff8800);
+    color: var(--dept-accent, #C2410C);
     background: none;
     border: none;
     padding: 0;
@@ -777,7 +777,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--dept-accent, #ff8800);
+    color: var(--dept-accent, #C2410C);
     font-family: var(--dept-font-display);
     font-weight: 600;
     font-size: 0.88rem;

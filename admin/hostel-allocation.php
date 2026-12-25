@@ -213,7 +213,7 @@ if (!empty($selectedBlock) && $pdo) {
     <!-- Step 1: Configuration Form Card -->
     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
         <h4 style="margin: 0 0 16px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <span style="width: 24px; height: 24px; border-radius: 50%; background: #ff8800; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px;">1</span>
+            <span style="width: 24px; height: 24px; border-radius: 50%; background: #C2410C; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px;">1</span>
             Select Allocation Parameters
         </h4>
 
@@ -265,7 +265,7 @@ if (!empty($selectedBlock) && $pdo) {
                 <input type="date" name="reporting_date" class="form-control" value="<?= htmlspecialchars($reportingDate) ?>" required style="font-size: 0.90rem; height: 40px;">
             </div>
 
-            <button type="submit" class="btn btn-primary" style="background: #ff8800; border-color: #ff8800; color: #fff; height: 40px; font-weight: 700; font-size: 0.90rem; padding: 0 20px;">
+            <button type="submit" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; height: 40px; font-weight: 700; font-size: 0.90rem; padding: 0 20px;">
                 <i class="fas fa-magic"></i> Run Algorithm
             </button>
         </form>
@@ -278,7 +278,7 @@ if (!empty($selectedBlock) && $pdo) {
                 <h4 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">
                     Calculated Seat Quota Matrix: <?= htmlspecialchars($selectedBlock) ?> (Capacity: <?= $blockConfig['capacity'] ?> Beds)
                 </h4>
-                <a href="hostel-blocks.php" style="font-size: 0.82rem; font-weight: 700; color: #ff8800; text-decoration: none;">Edit Quota Seats &rarr;</a>
+                <a href="hostel-blocks.php" style="font-size: 0.82rem; font-weight: 700; color: #C2410C; text-decoration: none;">Edit Quota Seats &rarr;</a>
             </div>
 
             <div style="overflow-x: auto;">
@@ -306,7 +306,7 @@ if (!empty($selectedBlock) && $pdo) {
                                 ?>
                                     <td style="padding: 8px 10px;"><?= $val ?></td>
                                 <?php endforeach; ?>
-                                <td style="padding: 8px 10px; font-weight: 700; color: #ff8800;"><?= $rowSum ?></td>
+                                <td style="padding: 8px 10px; font-weight: 700; color: #C2410C;"><?= $rowSum ?></td>
                             </tr>
                         <?php endforeach; ?>
                         <tr style="background: #fff7ed; font-weight: 800; border-top: 2px solid #fed7aa; color: #0f172a;">
@@ -379,7 +379,7 @@ if (!empty($selectedBlock) && $pdo) {
                         <?php else: ?>
                             <?php $mNo = 1; foreach ($allocatedStudents as $st): ?>
                                 <tr style="border-bottom: 1px solid #f1f5f9;">
-                                    <td style="padding: 11px 14px; font-weight: 800; color: #ff8800;"><?= $mNo++ ?></td>
+                                    <td style="padding: 11px 14px; font-weight: 800; color: #C2410C;"><?= $mNo++ ?></td>
                                     <td style="padding: 11px 14px; font-weight: 700; color: #0f172a;"><?= htmlspecialchars($st['student_name']) ?></td>
                                     <td style="padding: 11px 14px; font-weight: 600; color: #1e293b;"><?= htmlspecialchars($st['branch']) ?></td>
                                     <td style="padding: 11px 14px;"><?= htmlspecialchars($st['category']) ?></td>

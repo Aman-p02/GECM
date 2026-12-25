@@ -312,7 +312,7 @@ require_once __DIR__ . '/includes/header.php';
                                     <?php endif; ?>
                                 </td>
                                 <td style="padding: 14px; text-align: right;">
-                                    <button type="button" class="btn btn-sm" style="background: #ff8800; color: #fff; font-size: 12.5px; padding: 6px 12px; border-radius: 4px; font-weight: 600;" onclick="openUploadModal(<?= $cat['id'] ?>, '<?= htmlspecialchars(addslashes($cat['dept_name'])) ?>', '<?= !empty($cat['file_path']) ? 'replace' : 'upload' ?>')">
+                                    <button type="button" class="btn btn-sm" style="background: #C2410C; color: #fff; font-size: 12.5px; padding: 6px 12px; border-radius: 4px; font-weight: 600;" onclick="openUploadModal(<?= $cat['id'] ?>, '<?= htmlspecialchars(addslashes($cat['dept_name'])) ?>', '<?= !empty($cat['file_path']) ? 'replace' : 'upload' ?>')">
                                         <i class="fas fa-upload" style="margin-right: 4px;"></i> <?= !empty($cat['file_path']) ? 'Replace XLSX' : 'Upload XLSX' ?>
                                     </button>
                                     <?php if (!empty($cat['file_path'])): ?>
@@ -377,7 +377,7 @@ require_once __DIR__ . '/includes/header.php';
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
             <div>
                 <h2 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0 0 4px;">
-                    <i class="fas fa-users" style="color: #ff8800; margin-right: 6px;"></i> Library Committee (Faculty Team)
+                    <i class="fas fa-users" style="color: #C2410C; margin-right: 6px;"></i> Library Committee (Faculty Team)
                 </h2>
                 <p style="color: #64748b; margin: 0; font-size: 13px;">Add, edit name/designation, or remove faculty members of the Library Committee.</p>
             </div>
@@ -410,7 +410,7 @@ require_once __DIR__ . '/includes/header.php';
                                     <div style="color: #64748b; font-size: 12px; margin-top: 2px;"><?= htmlspecialchars($mem['department_info']) ?></div>
                                 </td>
                                 <td style="padding: 12px 14px;">
-                                    <span class="badge" style="background: #fff7ed; color: #c2410c; border: 1px solid rgba(255,136,0,0.25); padding: 5px 9px; border-radius: 4px; font-weight: 600; font-size: 12px;">
+                                    <span class="badge" style="background: #fff7ed; color: #c2410c; border: 1px solid rgba(194, 65, 12,0.25); padding: 5px 9px; border-radius: 4px; font-weight: 600; font-size: 12px;">
                                         <?= htmlspecialchars($mem['designation']) ?>
                                     </span>
                                 </td>

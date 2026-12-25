@@ -100,7 +100,7 @@ $moreTabs = [
             <div class="student-tab-pane active" id="tab-about">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">ADMINISTRATIVE OVERVIEW</span>
-                    <h2 class="pane-heading"><i class="fas fa-university" style="color: #ff8800;"></i> About Student Section</h2>
+                    <h2 class="pane-heading"><i class="fas fa-university" style="color: #C2410C;"></i> About Student Section</h2>
                     <p class="pane-desc">Central Academic Administration &amp; Student Affairs Desk</p>
                 </div>
                 
@@ -108,7 +108,7 @@ $moreTabs = [
                     The Student Section at Government Engineering College, Modasa serves as the central administrative hub connecting students with the college administration, Gujarat Technological University (GTU), and the Directorate of Technical Education (DTE), Government of Gujarat. The section is dedicated to delivering transparent, efficient, and student-focused academic administration throughout a student's degree journey.
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-tasks" style="color: #ff8800;"></i> Key Responsibilities &amp; Student Services</h3>
+                <h3 class="student-subheading"><i class="fas fa-tasks" style="color: #C2410C;"></i> Key Responsibilities &amp; Student Services</h3>
                 <ul class="student-list">
                     <li class="student-list-item">
                         <i class="fas fa-chevron-circle-right student-list-icon"></i>
@@ -136,7 +136,7 @@ $moreTabs = [
                     </li>
                 </ul>
 
-                <h3 class="student-subheading"><i class="fas fa-headset" style="color: #ff8800;"></i> Helpdesk &amp; Office Information</h3>
+                <h3 class="student-subheading"><i class="fas fa-headset" style="color: #C2410C;"></i> Helpdesk &amp; Office Information</h3>
                 <div class="desk-grid">
                     <div class="desk-card">
                         <div class="desk-card-title"><i class="fas fa-map-marker-alt"></i> Office Location</div>
@@ -163,7 +163,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-registration">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">ADMISSION REPORTING</span>
-                    <h2 class="pane-heading"><i class="fas fa-user-plus" style="color: #ff8800;"></i> Registration Process</h2>
+                    <h2 class="pane-heading"><i class="fas fa-user-plus" style="color: #C2410C;"></i> Registration Process</h2>
                     <p class="pane-desc">Mandatory Guidelines for ACPC Admitted Candidates &amp; GTU Enrollment</p>
                 </div>
 
@@ -194,7 +194,7 @@ $moreTabs = [
                     </div>
                 </div>
 
-                <h3 class="student-subheading"><i class="fas fa-clipboard-check" style="color: #ff8800;"></i> Mandatory Documents Checklist</h3>
+                <h3 class="student-subheading"><i class="fas fa-clipboard-check" style="color: #C2410C;"></i> Mandatory Documents Checklist</h3>
                 <ul class="student-list">
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span>ACPC Admission Allotment Letter and Token Fee Payment Receipt.</span></li>
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span>10th (SSC) Board Marksheet and Passing Certificate.</span></li>
@@ -213,7 +213,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-fees-structure">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">GOVERNMENT NORMS</span>
-                    <h2 class="pane-heading"><i class="fas fa-file-invoice-dollar" style="color: #ff8800;"></i> Fees Structure</h2>
+                    <h2 class="pane-heading"><i class="fas fa-file-invoice-dollar" style="color: #C2410C;"></i> Fees Structure</h2>
                     <p class="pane-desc">Government Approved Tuition &amp; Term Fees for B.E. &amp; M.E. Programs</p>
                 </div>
 
@@ -224,7 +224,7 @@ $moreTabs = [
                     </p>
                 </div>
 
-                <h3 class="student-subheading"><i class="fas fa-table" style="color: #ff8800;"></i> Institutional Term Fees Breakdown</h3>
+                <h3 class="student-subheading"><i class="fas fa-table" style="color: #C2410C;"></i> Institutional Term Fees Breakdown</h3>
                 <div class="theme-table-wrap">
                     <table class="theme-table">
                         <thead>
@@ -281,7 +281,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-fees-payment">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">DIGITAL PAYMENTS</span>
-                    <h2 class="pane-heading"><i class="fas fa-credit-card" style="color: #ff8800;"></i> Fees Payment</h2>
+                    <h2 class="pane-heading"><i class="fas fa-credit-card" style="color: #C2410C;"></i> Fees Payment</h2>
                     <p class="pane-desc">Online Institutional Fee Collection Guidelines</p>
                 </div>
 
@@ -329,7 +329,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-bus-concession">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">COMMUTER SERVICES</span>
-                    <h2 class="pane-heading"><i class="fas fa-bus" style="color: #ff8800;"></i> Bus concession</h2>
+                    <h2 class="pane-heading"><i class="fas fa-bus" style="color: #C2410C;"></i> Bus concession</h2>
                     <p class="pane-desc">GSRTC Student Bus Pass &amp; Commuter Concession Procedure</p>
                 </div>
 
@@ -337,7 +337,7 @@ $moreTabs = [
                     Students commuting daily to Government Engineering College, Modasa from towns and rural regions of Aravalli, Sabarkantha, Gandhinagar, and surrounding districts are eligible for subsidized bus travel concession passes provided by the Gujarat State Road Transport Corporation (GSRTC).
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-route" style="color: #ff8800;"></i> Procedure for Availing GSRTC Bus Concession</h3>
+                <h3 class="student-subheading"><i class="fas fa-route" style="color: #C2410C;"></i> Procedure for Availing GSRTC Bus Concession</h3>
                 <ul class="student-list">
                     <li class="student-list-item">
                         <i class="fas fa-chevron-circle-right student-list-icon"></i>
@@ -368,7 +368,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-admission-cancellation">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">ADMISSION CLEARANCE</span>
-                    <h2 class="pane-heading"><i class="fas fa-user-times" style="color: #ff8800;"></i> Admission Cancellation</h2>
+                    <h2 class="pane-heading"><i class="fas fa-user-times" style="color: #C2410C;"></i> Admission Cancellation</h2>
                     <p class="pane-desc">Formal Withdrawal &amp; Fee Refund Guidelines</p>
                 </div>
 
@@ -409,7 +409,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-institute-transfer">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">INTER-COLLEGE MIGRATION</span>
-                    <h2 class="pane-heading"><i class="fas fa-exchange-alt" style="color: #ff8800;"></i> Institute Transfer</h2>
+                    <h2 class="pane-heading"><i class="fas fa-exchange-alt" style="color: #C2410C;"></i> Institute Transfer</h2>
                     <p class="pane-desc">Gujarat Technological University (GTU) Inter-College Transfer Regulations</p>
                 </div>
 
@@ -443,7 +443,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-student-icard">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">CAMPUS IDENTITY</span>
-                    <h2 class="pane-heading"><i class="fas fa-id-card" style="color: #ff8800;"></i> Student I-Card</h2>
+                    <h2 class="pane-heading"><i class="fas fa-id-card" style="color: #C2410C;"></i> Student I-Card</h2>
                     <p class="pane-desc">College Identity Card Issuance &amp; Replacement Rules</p>
                 </div>
 
@@ -451,13 +451,13 @@ $moreTabs = [
                     The College Identity Card is an essential official credential that confirms a student's active enrollment at Government Engineering College, Modasa. It is required for campus entry, library book issue, laboratory access, and university examinations.
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-id-badge" style="color: #ff8800;"></i> Issuance of New ID Card</h3>
+                <h3 class="student-subheading"><i class="fas fa-id-badge" style="color: #C2410C;"></i> Issuance of New ID Card</h3>
                 <ul class="student-list">
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span>Issued free of cost to newly admitted 1st year and D2D students upon completion of the college registration process.</span></li>
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span>Students must carry their ID card at all times inside the college premises and present it upon request by faculty or security personnel.</span></li>
                 </ul>
 
-                <h3 class="student-subheading"><i class="fas fa-clone" style="color: #ff8800;"></i> Duplicate ID Card Process (In Case of Loss / Damage)</h3>
+                <h3 class="student-subheading"><i class="fas fa-clone" style="color: #C2410C;"></i> Duplicate ID Card Process (In Case of Loss / Damage)</h3>
                 <div class="step-container">
                     <div class="modern-step-card">
                         <div class="modern-step-badge">1</div>
@@ -480,7 +480,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-gtu-certificates">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">UNIVERSITY CREDENTIALS</span>
-                    <h2 class="pane-heading"><i class="fas fa-certificate" style="color: #ff8800;"></i> GTU Certificates</h2>
+                    <h2 class="pane-heading"><i class="fas fa-certificate" style="color: #C2410C;"></i> GTU Certificates</h2>
                     <p class="pane-desc">University Credentials, Endorsements &amp; Academic Records</p>
                 </div>
 
@@ -524,7 +524,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-bonafide-certificate">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">INSTITUTIONAL CERTIFICATES</span>
-                    <h2 class="pane-heading"><i class="fas fa-file-signature" style="color: #ff8800;"></i> Bonafide / Character Certificate</h2>
+                    <h2 class="pane-heading"><i class="fas fa-file-signature" style="color: #C2410C;"></i> Bonafide / Character Certificate</h2>
                     <p class="pane-desc">Application Procedure for Institutional Verification Certificates</p>
                 </div>
 
@@ -532,7 +532,7 @@ $moreTabs = [
                     Bonafide and Character certificates are issued by the institute to bonafide enrolled students for legitimate personal, academic, and financial purposes.
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-layer-group" style="color: #ff8800;"></i> Certificate Categories</h3>
+                <h3 class="student-subheading"><i class="fas fa-layer-group" style="color: #C2410C;"></i> Certificate Categories</h3>
                 <div class="desk-grid" style="margin-bottom: 24px;">
                     <div class="desk-card">
                         <div class="desk-card-title"><i class="fas fa-id-badge"></i> Bonafide Certificate</div>
@@ -544,7 +544,7 @@ $moreTabs = [
                     </div>
                 </div>
 
-                <h3 class="student-subheading"><i class="fas fa-stream" style="color: #ff8800;"></i> Application Steps</h3>
+                <h3 class="student-subheading"><i class="fas fa-stream" style="color: #C2410C;"></i> Application Steps</h3>
                 <ul class="student-list">
                     <li class="student-list-item"><i class="fas fa-chevron-circle-right student-list-icon"></i><span>Collect the Bonafide Application Slip from the student section or write a formal request specifying the purpose.</span></li>
                     <li class="student-list-item"><i class="fas fa-chevron-circle-right student-list-icon"></i><span>Attach a photocopy of your valid College ID Card and current term fee receipt.</span></li>
@@ -559,7 +559,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-name-correction">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">RECORD RECTIFICATION</span>
-                    <h2 class="pane-heading"><i class="fas fa-edit" style="color: #ff8800;"></i> Name Correction</h2>
+                    <h2 class="pane-heading"><i class="fas fa-edit" style="color: #C2410C;"></i> Name Correction</h2>
                     <p class="pane-desc">Procedure for Correction of Student Name, Father's Name, or Surname</p>
                 </div>
 
@@ -589,7 +589,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-transcript">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">HIGHER EDUCATION</span>
-                    <h2 class="pane-heading"><i class="fas fa-scroll" style="color: #ff8800;"></i> Transcript</h2>
+                    <h2 class="pane-heading"><i class="fas fa-scroll" style="color: #C2410C;"></i> Transcript</h2>
                     <p class="pane-desc">Official Academic Transcripts for Higher Education Abroad &amp; Credential Evaluation</p>
                 </div>
 
@@ -623,7 +623,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-no-due-certificate">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">CLEARANCE PROTOCOL</span>
-                    <h2 class="pane-heading"><i class="fas fa-check-double" style="color: #ff8800;"></i> No Due Certificate</h2>
+                    <h2 class="pane-heading"><i class="fas fa-check-double" style="color: #C2410C;"></i> No Due Certificate</h2>
                     <p class="pane-desc">Clearance Procedure for Final Year Passouts &amp; Withdrawing Students</p>
                 </div>
 
@@ -631,7 +631,7 @@ $moreTabs = [
                     A No Due Certificate (Clearance Certificate) is mandatory for final semester graduating students prior to obtaining caution money refunds, original certificates, transfer certificates, or official transcripts:
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-clipboard-list" style="color: #ff8800;"></i> Clearance Checklist &amp; Countersignatures</h3>
+                <h3 class="student-subheading"><i class="fas fa-clipboard-list" style="color: #C2410C;"></i> Clearance Checklist &amp; Countersignatures</h3>
                 <ul class="student-list">
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span><strong>Parent Engineering Department:</strong> Clearance of lab equipment, departmental library books, and project reports from respective HoD.</span></li>
                     <li class="student-list-item"><i class="fas fa-check-circle student-list-icon"></i><span><strong>Central Library:</strong> Return of all borrowed reference books, cancellation of borrower tickets, and clearance of any pending library dues.</span></li>
@@ -647,7 +647,7 @@ $moreTabs = [
             <div class="student-tab-pane" id="tab-education-verification">
                 <div class="pane-title-wrap">
                     <span class="pane-kicker">CREDENTIAL VERIFICATION</span>
-                    <h2 class="pane-heading"><i class="fas fa-user-check" style="color: #ff8800;"></i> Student Education Verification</h2>
+                    <h2 class="pane-heading"><i class="fas fa-user-check" style="color: #C2410C;"></i> Student Education Verification</h2>
                     <p class="pane-desc">Credential Verification Service for Employers, Screening Agencies &amp; Embassies</p>
                 </div>
 
@@ -655,7 +655,7 @@ $moreTabs = [
                     Government Engineering College, Modasa provides education credential verification services for prospective employers, corporate background verification (BGV) partners, embassies, and academic bodies verifying the genuineness of degrees and grade sheets issued to its alumni.
                 </p>
 
-                <h3 class="student-subheading"><i class="fas fa-shield-alt" style="color: #ff8800;"></i> Official Verification Submission Protocol</h3>
+                <h3 class="student-subheading"><i class="fas fa-shield-alt" style="color: #C2410C;"></i> Official Verification Submission Protocol</h3>
                 <ul class="student-list">
                     <li class="student-list-item">
                         <i class="fas fa-chevron-circle-right student-list-icon"></i>
