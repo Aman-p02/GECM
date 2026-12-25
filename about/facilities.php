@@ -70,14 +70,14 @@ require_once __DIR__ . '/../includes/header.php';
                 <!-- Gymkhana Photo (Full Width Top) & About Info (Below) -->
                 <div class="fac-banner-slot">
                     <?php if (file_exists(__DIR__ . '/../images/gymkhana_building.jpg')): ?>
-                    <img src="<?= $root_path ?>images/gymkhana_building.jpg"
+                    <img src="<?= $root_path ?>images/gymkhana_building.jpg?v=<?= filemtime(__DIR__ . '/../images/gymkhana_building.jpg') ?>"
                          alt="Gymkhana Building at Government Engineering College, Modasa"
                          class="fac-banner-img fac-lightbox-trigger"
                          tabindex="0"
                          role="button"
                          aria-label="View full image: Gymkhana Building"
-                         data-lightbox-title="Gymkhana Building"
-                         data-lightbox-desc="The Gymkhana building houses the student canteen, table tennis room, tennis court, and recreation facilities.">
+                         data-lightbox-badge="Gymkhana"
+                         data-lightbox-title="Gymkhana Building">
                     <?php else: ?>
                     <div class="fac-banner-placeholder" aria-label="Reserved space for Gymkhana building photo">
                         <i class="fas fa-image" aria-hidden="true"></i>
@@ -217,14 +217,14 @@ require_once __DIR__ . '/../includes/header.php';
                 <article class="fac-sport-featured">
                     <div class="fac-sport-media">
                         <?php if (file_exists(__DIR__ . '/../images/sports_cricket.jpg')): ?>
-                        <img src="<?= $root_path ?>images/sports_cricket.jpg"
+                        <img src="<?= $root_path ?>images/sports_cricket.jpg?v=<?= filemtime(__DIR__ . '/../images/sports_cricket.jpg') ?>"
                              alt="Cricket Ground with AstroTurf Wicket at GEC Modasa"
                              class="fac-lightbox-trigger"
                              tabindex="0"
                              role="button"
                              aria-label="View full image: Cricket Ground (AstroTurf Wicket)"
+                             data-lightbox-badge="Featured Ground"
                              data-lightbox-title="Cricket Ground (AstroTurf Wicket)"
-                             data-lightbox-desc="Full-size cricket ground featuring an AstroTurf wicket, uniform leveling, and high-mast lighting facilities."
                              loading="lazy">
                         <?php else: ?>
                         <div class="fac-sport-placeholder" aria-label="Reserved space for Cricket Ground photo">
@@ -277,14 +277,14 @@ require_once __DIR__ . '/../includes/header.php';
                     <article class="fac-sport-card">
                         <div class="fac-sport-media">
                             <?php if (file_exists(__DIR__ . '/../' . $sport['image'])): ?>
-                            <img src="<?= $root_path . htmlspecialchars($sport['image']) ?>"
+                            <img src="<?= $root_path . htmlspecialchars($sport['image']) ?>?v=<?= filemtime(__DIR__ . '/../' . $sport['image']) ?>"
                                  alt="<?= $sport['title'] ?>"
                                  class="fac-lightbox-trigger"
                                  tabindex="0"
                                  role="button"
                                  aria-label="View full image: <?= $sport['title'] ?>"
+                                 data-lightbox-badge="<?= $sport['badge'] ?>"
                                  data-lightbox-title="<?= $sport['title'] ?>"
-                                 data-lightbox-desc="<?= htmlspecialchars($sport['desc']) ?>"
                                  loading="lazy">
                             <?php else: ?>
                             <div class="fac-sport-placeholder" aria-label="Reserved space for <?= $sport['title'] ?> photo">
@@ -387,44 +387,40 @@ require_once __DIR__ . '/../includes/header.php';
                     <span class="fac-section-kicker">ACADEMIC EVENTS &amp; TALKS</span>
                     <h2 class="fac-section-title">Seminar Room</h2>
                     <p class="fac-section-desc">
-                        Purpose-built seminar halls designed for expert technical lectures, project presentations, training workshops, and institutional gatherings.
+                        Purpose-built air-conditioned seminar venue designed for guest lectures, workshops, conferences, and interactive academic programs.
                     </p>
                 </div>
 
-                <div class="fac-grid">
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Presentation</span>
+                <article class="fac-sport-featured">
+                    <div class="fac-sport-media">
+                        <?php if (file_exists(__DIR__ . '/../images/seminar_room.jpg')): ?>
+                        <img src="<?= $root_path ?>images/seminar_room.jpg?v=<?= filemtime(__DIR__ . '/../images/seminar_room.jpg') ?>"
+                             alt="Seminar Room at Government Engineering College, Modasa"
+                             class="fac-lightbox-trigger"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View full image: Seminar Room"
+                             data-lightbox-badge="Seminar Room"
+                             data-lightbox-title="Seminar Room (200+ Seating Capacity)">
+                        <?php else: ?>
+                        <div class="fac-sport-placeholder" aria-label="Reserved space for Seminar Room photo">
+                            <i class="fas fa-image" aria-hidden="true"></i>
+                            <span>Seminar Room Photo</span>
+                            <small>Image space reserved (images/seminar_room.jpg)</small>
                         </div>
-                        <h3 class="fac-title">Audio-Visual &amp; Projection Setup</h3>
+                        <?php endif; ?>
+                    </div>
+                    <div class="fac-sport-body">
+                        <span class="fac-badge">200+ Seating Capacity</span>
+                        <h3 class="fac-sport-title">Air-Conditioned Seminar Hall</h3>
                         <p class="fac-desc">
-                            Equipped with high-clarity multimedia projectors, display screens, and public address audio systems for seamless academic delivery.
+                            The Seminar Room is a spacious, fully air-conditioned venue with a seating capacity of 200+ participants, designed to support a wide range of academic and professional activities. It is one of the state-of-the-art facilities of the college, offering a comfortable and well-equipped environment for learning and interaction.
                         </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-users" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Acoustics</span>
-                        </div>
-                        <h3 class="fac-title">Tiered &amp; Comfortable Seating</h3>
                         <p class="fac-desc">
-                            Well-ventilated, acoustically treated seating environments tailored for interactive seminars, conferences, and student orientations.
+                            The hall is equipped with a high-quality projector integrated with a sound system and audio mixer, ensuring clear audio-visual delivery for presentations, lectures, and multimedia sessions. The Seminar Room is extensively used for guest lectures by eminent personalities, seminars, workshops, panel discussions, debates, council meetings, conferences, and various academic and society events, making it an ideal venue for both formal and interactive programs.
                         </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Workshops</span>
-                        </div>
-                        <h3 class="fac-title">Placement Drives &amp; Symposiums</h3>
-                        <p class="fac-desc">
-                            Hosts campus recruitment pre-placement talks, faculty development programmes, alumni interactions, and technical symposium sessions.
-                        </p>
-                    </article>
-                </div>
+                    </div>
+                </article>
             </section>
 
             <!-- Tab 3: Computer & Internet Facility -->
@@ -437,40 +433,36 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="fac-grid">
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Backbone</span>
+                <article class="fac-sport-featured">
+                    <div class="fac-sport-media">
+                        <?php if (file_exists(__DIR__ . '/../images/computer_internet.jpg')): ?>
+                        <img src="<?= $root_path ?>images/computer_internet.jpg?v=<?= filemtime(__DIR__ . '/../images/computer_internet.jpg') ?>"
+                             alt="Computer and Internet Facility at Government Engineering College, Modasa"
+                             class="fac-lightbox-trigger"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View full image: Computer and Internet Facility"
+                             data-lightbox-badge="Computer &amp; Internet"
+                             data-lightbox-title="Computer &amp; Internet Facility (NKN 100 Mbps)">
+                        <?php else: ?>
+                        <div class="fac-sport-placeholder" aria-label="Reserved space for Computer and Internet Facility photo">
+                            <i class="fas fa-image" aria-hidden="true"></i>
+                            <span>Computer &amp; Internet Photo</span>
+                            <small>Image space reserved (images/computer_internet.jpg)</small>
                         </div>
-                        <h3 class="fac-title">Campus-Wide Fiber Optic Network</h3>
+                        <?php endif; ?>
+                    </div>
+                    <div class="fac-sport-body">
+                        <span class="fac-badge">Up to 100 Mbps NKN</span>
+                        <h3 class="fac-sport-title">Computing Labs &amp; NKN Leased Line</h3>
                         <p class="fac-desc">
-                            High-speed optical fiber connectivity interconnecting academic departments, administrative offices, central library, and laboratories.
+                            The institute provides well-equipped internet laboratories with high-speed connectivity, enabling students to access and explore unlimited information online. To maintain cleanliness and proper functioning of equipment, food and drinks are not allowed in any of the computer rooms. The computing facilities include several well-equipped computer laboratories and a computer network laboratory. Most computer laboratories are free from scheduled classes at certain times and are available exclusively to students for assignments, practice, research, and internet access.
                         </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-wifi" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Connectivity</span>
-                        </div>
-                        <h3 class="fac-title">Wi-Fi &amp; Internet Access</h3>
                         <p class="fac-desc">
-                            Managed wireless and wired internet access across academic blocks enabling access to e-journals, NPTEL/MOOC portals, and research tools.
+                            Each department has its own computer labs with internet connectivity of up to 100 Mbps through the NKN leased line, and all labs are interconnected to provide reliable network access.
                         </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-desktop" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Computing</span>
-                        </div>
-                        <h3 class="fac-title">Departmental Computing Labs</h3>
-                        <p class="fac-desc">
-                            Modern workstations and licensed engineering software suites supporting CAD simulation, programming, data analysis, and project work.
-                        </p>
-                    </article>
-                </div>
+                    </div>
+                </article>
             </section>
 
             <!-- Tab 4: CCTV Surveillance System -->
@@ -483,39 +475,13 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="fac-grid">
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-video" aria-hidden="true"></i></div>
-                            <span class="fac-badge">24x7</span>
-                        </div>
-                        <h3 class="fac-title">Continuous Campus Monitoring</h3>
-                        <p class="fac-desc">
-                            Round-the-clock camera coverage across entry gates, main corridors, parking zones, examination areas, and campus perimeters.
-                        </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Security</span>
-                        </div>
-                        <h3 class="fac-title">Academic &amp; Hostel Zone Safety</h3>
-                        <p class="fac-desc">
-                            Strategic surveillance placement across departmental blocks, central library approaches, and residential hostel premises.
-                        </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-hdd" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Archive</span>
-                        </div>
-                        <h3 class="fac-title">Centralized Recording &amp; Review</h3>
-                        <p class="fac-desc">
-                            Centralized network video storage and administrative monitoring supporting campus safety protocols and incident review.
-                        </p>
-                    </article>
+                <div class="fac-story-card">
+                    <p>
+                        College campuses pose many unique challenges when it comes to security. A video surveillance system must be carefully planned out in order to keep watch over the diverse assortment of facilities that comprise a typical campus community. A system of properly installed campus security cameras will go a long way in ensuring the safety of students, faculty, and facilities on campus.
+                    </p>
+                    <p>
+                        Campus is secured with <strong>55 CCTV cameras</strong> connected with central monitoring system to monitor the class room activities from principal office and from DTE office.
+                    </p>
                 </div>
             </section>
 
@@ -529,39 +495,13 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="fac-grid">
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></div>
-                            <span class="fac-badge">HD Audio/Video</span>
-                        </div>
-                        <h3 class="fac-title">Dedicated Conferencing Suite</h3>
-                        <p class="fac-desc">
-                            Equipped with high-definition wide-angle cameras, echo-cancelling microphones, and large-format display panels for clear virtual meetings.
-                        </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-globe" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Webinars</span>
-                        </div>
-                        <h3 class="fac-title">Expert Webinars &amp; Online Sessions</h3>
-                        <p class="fac-desc">
-                            Supports interactive online guest lectures, industry expert talks, and live technical workshops connected with partner institutions.
-                        </p>
-                    </article>
-
-                    <article class="fac-card">
-                        <div class="fac-card-header">
-                            <div class="fac-icon-box"><i class="fas fa-university" aria-hidden="true"></i></div>
-                            <span class="fac-badge">Governance</span>
-                        </div>
-                        <h3 class="fac-title">University &amp; DTE Coordination</h3>
-                        <p class="fac-desc">
-                            Facilitates seamless virtual meetings with Gujarat Technological University (GTU), Directorate of Technical Education (DTE), and committees.
-                        </p>
-                    </article>
+                <div class="fac-story-card">
+                    <p>
+                        Video allows colleges to expand globally at much less cost. A video conference is a live communications connection between people in separate locations involving audio, video, and often data transmission (text, graphics, PowerPoint presentations, sharing Word or Excel documents, etc.).
+                    </p>
+                    <p>
+                        <strong>College is connected with video conferencing system of DTE office, Gandhinagar.</strong>
+                    </p>
                 </div>
             </section>
 
@@ -570,29 +510,17 @@ require_once __DIR__ . '/../includes/header.php';
 
 </div>
 
-<!-- Full Image Lightbox Popup -->
-<div class="fac-lightbox-backdrop" id="facLightboxModal" role="dialog" aria-modal="true" aria-labelledby="facLightboxTitle" hidden>
+<!-- Lightbox Modal for Single Fullscreen Image Viewing (Matching Hostel & Mess / Library) -->
+<div class="fac-lightbox" id="facLightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="facLightboxTitle">
+    <div class="fac-lightbox-backdrop" id="facLightboxBackdrop"></div>
     <div class="fac-lightbox-dialog">
-        <div class="fac-lightbox-header">
-            <div class="fac-lightbox-heading">
-                <span class="fac-lightbox-counter" id="facLightboxCounter"></span>
-                <h3 class="fac-lightbox-title" id="facLightboxTitle"></h3>
-            </div>
-            <button type="button" class="fac-lightbox-close" id="facLightboxClose" aria-label="Close full image view">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
+        <button type="button" class="fac-lightbox-close" id="facLightboxClose" aria-label="Close Lightbox">&times;</button>
+        <div class="fac-lightbox-media">
+            <img id="facLightboxImg" src="" alt="">
         </div>
-        <div class="fac-lightbox-body">
-            <div class="fac-lightbox-stage" id="facLightboxStage">
-                <button type="button" class="fac-lightbox-nav prev" id="facLightboxPrev" aria-label="Previous image">
-                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                </button>
-                <img id="facLightboxImg" src="" alt="">
-                <button type="button" class="fac-lightbox-nav next" id="facLightboxNext" aria-label="Next image">
-                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                </button>
-            </div>
-            <p class="fac-lightbox-desc" id="facLightboxDesc"></p>
+        <div class="fac-lightbox-info">
+            <span class="fac-lightbox-badge" id="facLightboxBadge">Campus Facility</span>
+            <p class="fac-lightbox-caption" id="facLightboxTitle"></p>
         </div>
     </div>
 </div>
@@ -793,64 +721,39 @@ document.addEventListener("DOMContentLoaded", function () {
         activateTab("sports-gymkhana", false);
     }
 
-    // Full Image Lightbox Popup Controller
-    const lightboxModal = document.getElementById("facLightboxModal");
+    // Single Image Lightbox Modal Controller (Matching Hostel & Mess / Library)
+    const lightbox = document.getElementById("facLightboxModal");
+    const lightboxBackdrop = document.getElementById("facLightboxBackdrop");
     const lightboxClose = document.getElementById("facLightboxClose");
-    const lightboxPrev = document.getElementById("facLightboxPrev");
-    const lightboxNext = document.getElementById("facLightboxNext");
-    const lightboxStage = document.getElementById("facLightboxStage");
     const lightboxImg = document.getElementById("facLightboxImg");
+    const lightboxBadge = document.getElementById("facLightboxBadge");
     const lightboxTitle = document.getElementById("facLightboxTitle");
-    const lightboxDesc = document.getElementById("facLightboxDesc");
-    const lightboxCounter = document.getElementById("facLightboxCounter");
-    let lightboxItems = [];
-    let lightboxIndex = 0;
     let lastLightboxTrigger = null;
 
-    function renderLightboxImage(index) {
-        if (!lightboxItems.length || !lightboxImg) return;
-        lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
-        const item = lightboxItems[lightboxIndex];
-        const title = item.getAttribute("data-lightbox-title") || item.getAttribute("alt") || "Campus Facility";
-        const desc = item.getAttribute("data-lightbox-desc") || "";
-
-        lightboxImg.src = item.currentSrc || item.src;
-        lightboxImg.alt = item.getAttribute("alt") || title;
-        if (lightboxTitle) lightboxTitle.textContent = title;
-        if (lightboxDesc) {
-            lightboxDesc.textContent = desc;
-            lightboxDesc.hidden = desc.trim() === "";
-        }
-        const multi = lightboxItems.length > 1;
-        if (lightboxCounter) {
-            lightboxCounter.textContent = multi ? ("Photo " + (lightboxIndex + 1) + " of " + lightboxItems.length) : "Full View";
-        }
-        if (lightboxPrev) lightboxPrev.hidden = !multi;
-        if (lightboxNext) lightboxNext.hidden = !multi;
-    }
-
     function openLightbox(triggerEl) {
-        if (!lightboxModal || !triggerEl) return;
-        const pane = triggerEl.closest(".fac-tab-pane") || document;
-        lightboxItems = Array.from(pane.querySelectorAll(".fac-lightbox-trigger"));
-        const idx = Math.max(0, lightboxItems.indexOf(triggerEl));
-        lastLightboxTrigger = triggerEl;
+        if (!lightbox || !lightboxImg || !triggerEl) return;
+        const imgSrc = triggerEl.currentSrc || triggerEl.src;
+        if (!imgSrc) return;
 
-        renderLightboxImage(idx);
-        lightboxModal.hidden = false;
+        lastLightboxTrigger = triggerEl;
+        const title = triggerEl.getAttribute("data-lightbox-title") || triggerEl.getAttribute("alt") || "Campus Facility";
+        const badge = triggerEl.getAttribute("data-lightbox-badge") || "Campus Facility";
+
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = title;
+        if (lightboxBadge) lightboxBadge.textContent = badge;
+        if (lightboxTitle) lightboxTitle.textContent = title;
+
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("fac-modal-open");
-        requestAnimationFrame(() => lightboxModal.classList.add("is-open"));
         if (lightboxClose) setTimeout(() => lightboxClose.focus(), 50);
     }
 
     function closeLightbox() {
-        if (!lightboxModal || lightboxModal.hidden) return;
-        lightboxModal.classList.remove("is-open");
-        setTimeout(() => {
-            if (!lightboxModal.classList.contains("is-open")) {
-                lightboxModal.hidden = true;
-            }
-        }, 200);
+        if (!lightbox || !lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
         document.body.classList.remove("fac-modal-open");
         if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
             lastLightboxTrigger.focus();
@@ -869,47 +772,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener("click", () => renderLightboxImage(lightboxIndex - 1));
-    if (lightboxNext) lightboxNext.addEventListener("click", () => renderLightboxImage(lightboxIndex + 1));
-
-    if (lightboxModal) {
-        lightboxModal.addEventListener("click", (e) => {
-            if (e.target === lightboxModal) closeLightbox();
-        });
-    }
-
-    if (lightboxStage) {
-        let touchStartX = 0;
-        let touchStartY = 0;
-        lightboxStage.addEventListener("touchstart", (e) => {
-            if (!e.changedTouches || !e.changedTouches.length) return;
-            touchStartX = e.changedTouches[0].clientX;
-            touchStartY = e.changedTouches[0].clientY;
-        }, { passive: true });
-        lightboxStage.addEventListener("touchend", (e) => {
-            if (lightboxItems.length < 2 || !e.changedTouches || !e.changedTouches.length) return;
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const dy = e.changedTouches[0].clientY - touchStartY;
-            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-                if (dx < 0) renderLightboxImage(lightboxIndex + 1);
-                else renderLightboxImage(lightboxIndex - 1);
-            }
-        }, { passive: true });
-    }
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
 
     document.addEventListener("keydown", (e) => {
-        if (!lightboxModal || lightboxModal.hidden) return;
-        if (e.key === "Escape") {
+        if (e.key === "Escape" && lightbox && lightbox.classList.contains("is-open")) {
             e.preventDefault();
             closeLightbox();
-        } else if (lightboxItems.length > 1) {
-            if (e.key === "ArrowLeft") {
-                e.preventDefault();
-                renderLightboxImage(lightboxIndex - 1);
-            } else if (e.key === "ArrowRight") {
-                e.preventDefault();
-                renderLightboxImage(lightboxIndex + 1);
-            }
         }
     });
 });
