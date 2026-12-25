@@ -1017,11 +1017,13 @@ require_once __DIR__ . '/../includes/header.php';
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.contact-channel-item:hover {
+.contact-channel-item:hover,
+.contact-channel-item:focus-visible {
     background: #ffffff;
     border-color: #cbd5e1;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+    outline: none;
 }
 
 .contact-channel-item .channel-icon {
@@ -1036,12 +1038,120 @@ require_once __DIR__ . '/../includes/header.php';
     justify-content: center;
     font-size: 1rem;
     flex-shrink: 0;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.contact-channel-item:hover .channel-icon {
-    color: #C2410C;
-    border-color: #fed7aa;
+.contact-channel-item .channel-label {
+    transition: color 0.2s ease;
+}
+
+/* Official Brand Hover Colors per Channel */
+.contact-channel-item.channel-email:hover,
+.contact-channel-item.channel-email:focus-visible {
+    border-color: rgba(234, 67, 53, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(234, 67, 53, 0.18);
+}
+
+.contact-channel-item.channel-email:hover .channel-icon,
+.contact-channel-item.channel-email:focus-visible .channel-icon {
+    background: #EA4335;
+    border-color: #EA4335;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-email:hover .channel-label,
+.contact-channel-item.channel-email:focus-visible .channel-label {
+    color: #D93025;
+}
+
+.contact-channel-item.channel-instagram:hover,
+.contact-channel-item.channel-instagram:focus-visible {
+    border-color: rgba(225, 48, 108, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(225, 48, 108, 0.2);
+}
+
+.contact-channel-item.channel-instagram:hover .channel-icon,
+.contact-channel-item.channel-instagram:focus-visible .channel-icon {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-instagram:hover .channel-label,
+.contact-channel-item.channel-instagram:focus-visible .channel-label {
+    color: #E1306C;
+}
+
+.contact-channel-item.channel-youtube:hover,
+.contact-channel-item.channel-youtube:focus-visible {
+    border-color: rgba(255, 0, 0, 0.42);
+    box-shadow: 0 8px 18px -6px rgba(255, 0, 0, 0.18);
+}
+
+.contact-channel-item.channel-youtube:hover .channel-icon,
+.contact-channel-item.channel-youtube:focus-visible .channel-icon {
+    background: #FF0000;
+    border-color: #FF0000;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-youtube:hover .channel-label,
+.contact-channel-item.channel-youtube:focus-visible .channel-label {
+    color: #FF0000;
+}
+
+.contact-channel-item.channel-linkedin:hover,
+.contact-channel-item.channel-linkedin:focus-visible {
+    border-color: rgba(10, 102, 194, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(10, 102, 194, 0.18);
+}
+
+.contact-channel-item.channel-linkedin:hover .channel-icon,
+.contact-channel-item.channel-linkedin:focus-visible .channel-icon {
+    background: #0A66C2;
+    border-color: #0A66C2;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-linkedin:hover .channel-label,
+.contact-channel-item.channel-linkedin:focus-visible .channel-label {
+    color: #0A66C2;
+}
+
+.contact-channel-item.channel-facebook:hover,
+.contact-channel-item.channel-facebook:focus-visible {
+    border-color: rgba(24, 119, 242, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(24, 119, 242, 0.18);
+}
+
+.contact-channel-item.channel-facebook:hover .channel-icon,
+.contact-channel-item.channel-facebook:focus-visible .channel-icon {
+    background: #1877F2;
+    border-color: #1877F2;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-facebook:hover .channel-label,
+.contact-channel-item.channel-facebook:focus-visible .channel-label {
+    color: #1877F2;
+}
+
+.contact-channel-item.channel-x:hover,
+.contact-channel-item.channel-x:focus-visible {
+    border-color: rgba(15, 23, 42, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.16);
+}
+
+.contact-channel-item.channel-x:hover .channel-icon,
+.contact-channel-item.channel-x:focus-visible .channel-icon {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+.contact-channel-item.channel-x:hover .channel-label,
+.contact-channel-item.channel-x:focus-visible .channel-label {
+    color: #000000;
 }
 
 .channel-text {

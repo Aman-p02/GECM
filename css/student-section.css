@@ -17,7 +17,7 @@
 }
 
 .student-page {
-    background-color: #fbfcfd;
+    background-color: #ffffff;
     color: #1f2937;
     padding: 0 0 70px 0;
     min-height: 80vh;
@@ -25,38 +25,41 @@
 }
 
 /* ==========================================================================
-   Page Hero Banner (Full width matching header 1440px)
+   Page Hero Banner (Shown below Subnav, inside About tab only)
    ========================================================================== */
 .student-hero {
-    padding: 34px 0 24px;
-    border-bottom: 1px solid #eef2f6;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    padding: 0 0 24px 0;
+    border-bottom: none;
+    background: transparent;
+}
+
+.student-page:not([data-active-tab="about"]) .student-hero {
+    display: none;
 }
 
 .student-hero-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 36px;
+    width: 100%;
+    padding: 0;
 }
 
 .student-kicker {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--student-accent, #C2410C);
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .student-heading {
     font-family: 'Inter', sans-serif;
-    font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
     color: #000000;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.025em;
-    margin: 0 0 8px 0;
+    margin: 0 0 10px 0;
 }
 
 .student-lead {
@@ -257,15 +260,15 @@
 .student-main-content {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 36px 36px 0 36px;
+    padding: 32px 36px 0 36px;
 }
 
 .student-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 38px 42px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
 }
 
 .student-tab-pane {
@@ -297,23 +300,26 @@
 
 .pane-kicker {
     display: inline-block;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--student-accent, #C2410C);
-    margin-bottom: 4px;
+    margin-bottom: 10px;
 }
 
 .pane-heading {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 6px 0;
-    letter-spacing: -0.015em;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    color: #000000;
+    margin: 0 0 10px 0;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .pane-desc {
@@ -515,55 +521,399 @@
     box-shadow: 0 3px 8px rgba(194, 65, 12, 0.35);
 }
 
+/* About Tab Modern Institutional UI (Story + Service Cards + Desk Info Cards) */
+.student-about-story {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 34px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.student-story-text {
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: #334155;
+    margin: 0;
+}
+
+/* About Activities List Grid */
+.student-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin-top: 20px;
+}
+
+.student-act-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #0f172a;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.student-act-item i {
+    color: var(--student-accent, #C2410C);
+    font-size: 0.92rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.student-act-item:hover,
+.student-act-item:focus-visible {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: var(--student-accent, #C2410C);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.student-act-item:hover i {
+    transform: translateX(2px);
+}
+
+/* Student Section Team Table Card (Matching Facilities / Departments) */
+.student-team-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.student-team-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.student-team-note {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.student-team-table th {
+    background: #ffffff;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #334155;
+    padding: 14px 20px;
+    white-space: nowrap;
+}
+
+.student-team-table td {
+    padding: 14px 20px;
+}
+
+.student-sr-cell {
+    font-weight: 700;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.student-name-cell {
+    font-weight: 600;
+    color: #0f172a;
+    min-width: 190px;
+}
+
+.student-role-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.student-role-pill.role-convener {
+    background: #fff7ed;
+    color: #C2410C;
+    border: 1px solid #fed7aa;
+}
+
+.student-role-pill.role-co-convener {
+    background: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.student-role-pill.role-member {
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .student-activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-team-header {
+        padding: 15px 16px;
+    }
+
+    .student-team-table th,
+    .student-team-table td {
+        padding: 11px 14px;
+        font-size: 0.86rem;
+    }
+}
+
+.student-section-head {
+    margin: 0 0 20px 0;
+}
+
+.student-section-kicker {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--student-accent, #C2410C);
+    margin-bottom: 6px;
+}
+
+.student-section-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.student-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.student-service-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.student-service-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+}
+
+.student-service-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.student-service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #009dff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.student-service-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: var(--student-accent, #C2410C);
+    border: 1px solid #fed7aa;
+}
+
+.student-service-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    line-height: 1.35;
+}
+
+.student-service-desc {
+    font-size: 0.92rem;
+    color: #475569;
+    line-height: 1.62;
+    margin: 0;
+}
+
 /* Contact / Desk Info Grid */
 .desk-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
-    margin-top: 20px;
 }
 
 .desk-card {
-    background: #f8fafc;
-    border: 1px solid #eef2f6;
-    border-radius: 8px;
-    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.desk-card-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 6px 0;
+.desk-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.08);
+}
+
+.desk-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: var(--student-accent, #C2410C);
     display: flex;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
+    font-size: 0.98rem;
+    flex-shrink: 0;
 }
 
-.desk-card-title i {
-    color: var(--student-accent, #C2410C);
+.desk-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.desk-card-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 4px;
 }
 
 .desk-card-val {
-    font-size: 0.89rem;
-    color: #475569;
+    font-size: 0.88rem;
+    color: #0f172a;
+    font-weight: 500;
     line-height: 1.5;
     margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.desk-card-sub {
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.desk-link {
+    color: var(--student-accent, #C2410C);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease;
+}
+
+.desk-link:hover,
+.desk-link:focus-visible {
+    color: #009dff;
+    text-decoration: underline;
+    outline: none;
+}
+
+/* Scroll Reveal Animation System */
+.student-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.student-reveal.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.student-service-card.student-reveal.is-revealed,
+.desk-card.student-reveal.is-revealed {
+    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.student-service-card.student-reveal.is-revealed:hover {
+    transform: translateY(-3px);
+}
+
+.desk-card.student-reveal.is-revealed:hover {
+    transform: translateY(-2px);
 }
 
 /* Responsive adjustments */
 @media (max-width: 1200px) {
-    .student-hero-inner,
     .student-subnav-container,
     .student-main-content {
         padding-left: 24px;
         padding-right: 24px;
     }
+
+    .desk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .student-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 991px) {
     .student-card {
-        padding: 28px 24px;
+        padding: 0;
     }
     
     .student-subnav-link {
@@ -573,11 +923,14 @@
 }
 
 @media (max-width: 768px) {
-    .student-hero-inner,
     .student-subnav-container,
     .student-main-content {
         padding-left: 16px;
         padding-right: 16px;
+    }
+
+    .student-main-content {
+        padding-top: 22px;
     }
 
     .student-subnav-bar {
@@ -591,20 +944,43 @@
     }
 
     .student-hero {
-        padding: 24px 0 16px;
+        padding: 0 0 18px 0;
     }
 
-    .student-heading {
-        font-size: 1.65rem;
+    .student-about-story {
+        padding: 20px 18px;
+        margin-bottom: 26px;
+    }
+
+    .student-services-grid,
+    .desk-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .student-heading,
+    .pane-heading {
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
     }
 
     .student-card {
-        padding: 22px 16px;
+        padding: 0;
     }
 
     .student-more-dropdown {
         left: 0;
         right: auto;
         min-width: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-reveal,
+    .student-reveal.is-revealed,
+    .student-service-card,
+    .desk-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }

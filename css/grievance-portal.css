@@ -78,13 +78,13 @@
 
 .grv-title {
     font-family: 'Inter', sans-serif;
-    font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
     color: #000000;
     text-align: center;
     margin: 0 0 24px 0;
     letter-spacing: -0.025em;
-    line-height: 1.25;
+    line-height: 1.15;
 }
 
 /* Alert Notifications */

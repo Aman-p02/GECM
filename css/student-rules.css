@@ -32,22 +32,22 @@
 
 .rules-kicker {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #C2410C;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .rules-heading {
     font-family: 'Inter', sans-serif;
-    font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
     color: #000000;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.025em;
-    margin: 0 0 8px 0;
+    margin: 0 0 10px 0;
 }
 
 .rules-lead {
@@ -280,7 +280,7 @@
     }
 
     .rules-heading {
-        font-size: 1.65rem;
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
     }
 
     .rules-card {
