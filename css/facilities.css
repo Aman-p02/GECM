@@ -18,6 +18,7 @@
     padding: 0 0 88px 0;
     min-height: 75vh;
     font-family: var(--fac-font-body);
+    overflow-x: clip;
 }
 
 .fac-container {
@@ -46,7 +47,7 @@
 
 .fac-heading {
     font-family: var(--fac-font-display);
-    font-size: clamp(2.1rem, 3.8vw, 2.9rem);
+    font-size: clamp(1.75rem, 4vw, 2.9rem);
     font-weight: 800;
     color: #000000;
     line-height: 1.15;
@@ -269,7 +270,7 @@
 
 .fac-section-title {
     font-family: var(--fac-font-display);
-    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-size: clamp(1.45rem, 3vw, 2.15rem);
     font-weight: 800;
     color: var(--fac-ink);
     letter-spacing: -0.02em;
@@ -555,6 +556,7 @@
     line-height: 1.65;
     margin: 0;
     flex: 1;
+    overflow-wrap: break-word;
 }
 
 .fac-action-row {
@@ -754,11 +756,20 @@
     .fac-sport-featured .fac-sport-media {
         flex: 0 0 auto;
         width: 100%;
-        height: 240px;
+        height: auto;
         min-height: 0;
+        aspect-ratio: 16 / 9;
+        max-height: 360px;
+    }
+
+    #tab-seminar-room .fac-sport-featured .fac-sport-media,
+    #tab-computer-internet .fac-sport-featured .fac-sport-media {
+        aspect-ratio: 4 / 3;
+        max-height: 380px;
     }
 
     .fac-sport-featured .fac-sport-placeholder {
+        min-height: 220px;
         border-right: none;
         border-bottom: 1px dashed #cbd5e1;
     }
@@ -775,6 +786,12 @@
 
     .fac-hero {
         padding: 4px 0 24px;
+    }
+
+    .fac-lead,
+    .fac-section-desc {
+        font-size: 0.95rem;
+        line-height: 1.65;
     }
 
     .fac-main-content {
@@ -801,8 +818,16 @@
         padding: 20px 18px;
     }
 
+    .fac-story-card p {
+        font-size: 0.94rem;
+        line-height: 1.68;
+        overflow-wrap: break-word;
+    }
+
     .fac-vp-badge {
         display: flex;
+        width: 100%;
+        box-sizing: border-box;
         align-items: flex-start;
         font-size: 0.88rem;
     }
@@ -821,6 +846,14 @@
         padding: 22px 18px;
     }
 
+    .fac-card-header {
+        flex-wrap: wrap;
+    }
+
+    .fac-action-link {
+        min-height: 44px;
+    }
+
     .fac-sports-grid {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -828,12 +861,79 @@
 
     .fac-sport-media,
     .fac-sport-featured .fac-sport-media {
-        height: 200px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    #tab-seminar-room .fac-sport-featured .fac-sport-media,
+    #tab-computer-internet .fac-sport-featured .fac-sport-media {
+        aspect-ratio: 4 / 3;
+        max-height: 320px;
+    }
+
+    .fac-sport-placeholder {
+        min-height: 190px;
     }
 
     .fac-sport-body,
     .fac-sport-featured .fac-sport-body {
         padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fac-container {
+        padding: 0 14px;
+    }
+
+    .fac-main-content {
+        padding-top: 22px;
+    }
+
+    .fac-section-header {
+        margin-bottom: 20px;
+    }
+
+    .fac-story-card {
+        padding: 18px 15px;
+        margin-bottom: 20px;
+    }
+
+    .fac-table-header {
+        padding: 14px;
+    }
+
+    .fac-table th,
+    .fac-table td {
+        padding: 10px 12px;
+        font-size: 0.84rem;
+    }
+
+    .fac-sr-cell {
+        width: 52px;
+    }
+
+    .fac-name-cell {
+        min-width: 170px;
+    }
+
+    .fac-email-link {
+        word-break: break-word;
+    }
+
+    .fac-card {
+        padding: 18px 16px;
+    }
+
+    .fac-sport-body,
+    .fac-sport-featured .fac-sport-body {
+        padding: 16px;
+    }
+
+    .fac-action-link {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
     }
 }
 
@@ -1003,14 +1103,27 @@ body.fac-modal-open {
     }
 
     .fac-lightbox-dialog {
-        max-height: 85vh;
-        max-height: 85dvh;
+        max-height: 88vh;
+        max-height: 88dvh;
     }
 
-    .fac-lightbox-media,
+    .fac-lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.45rem;
+    }
+
+    .fac-lightbox-media {
+        min-height: 0;
+        max-height: 62vh;
+        max-height: 62dvh;
+    }
+
     .fac-lightbox-media img {
-        max-height: 55vh;
-        max-height: 55dvh;
+        max-height: 62vh;
+        max-height: 62dvh;
     }
 
     .fac-lightbox-info {
@@ -1019,5 +1132,49 @@ body.fac-modal-open {
 
     .fac-lightbox-caption {
         font-size: 0.96rem;
+    }
+}
+
+/* ==========================================================================
+   Scroll Reveal Animation System
+   ========================================================================== */
+.fac-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.fac-reveal.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.fac-card.fac-reveal.is-revealed,
+.fac-sport-featured.fac-reveal.is-revealed,
+.fac-sport-card.fac-reveal.is-revealed {
+    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.fac-card.fac-reveal.is-revealed:hover,
+.fac-sport-featured.fac-reveal.is-revealed:hover,
+.fac-sport-card.fac-reveal.is-revealed:hover {
+    transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fac-reveal,
+    .fac-reveal.is-revealed {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .fac-card.fac-reveal.is-revealed,
+    .fac-sport-featured.fac-reveal.is-revealed,
+    .fac-sport-card.fac-reveal.is-revealed {
+        transition: none !important;
     }
 }

@@ -88,12 +88,12 @@
 
 .dept-heading {
     font-family: var(--dept-font-display);
-    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
-    color: #111111;
-    line-height: 1.08;
+    color: #000000;
+    line-height: 1.15;
     margin: 0 0 18px;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
 }
 
 .dept-tagline {
@@ -910,7 +910,7 @@
     }
 
     .dept-heading {
-        font-size: 2rem;
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
         margin-bottom: 10px;
     }
 
@@ -950,7 +950,7 @@
     }
 
     .dept-heading {
-        font-size: 1.8rem;
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
         margin: 0 0 8px;
         line-height: 1.15;
     }

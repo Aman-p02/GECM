@@ -454,11 +454,12 @@ require_once __DIR__ . '/../includes/header.php';
 
             <!-- Right Body / Information -->
             <div class="pr-profile-body">
+                <h2 class="pr-profile-name"><?= htmlspecialchars($name) ?></h2>
+
                 <div class="pr-badge-strip">
                     <span class="pr-badge-lead">Head of the Institute &bull; Principal</span>
                 </div>
 
-                <h2 class="pr-profile-name"><?= htmlspecialchars($name) ?></h2>
                 <div class="pr-profile-desig">Principal &amp; Professor in Mechanical Engineering</div>
                 <div class="pr-profile-affil">
                     <i class="fas fa-university" aria-hidden="true"></i>

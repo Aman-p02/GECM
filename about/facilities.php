@@ -573,11 +573,17 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
+        let activePane = null;
         tabPanes.forEach((pane) => {
             const isMatch = pane.id === "tab-" + tabId;
             pane.classList.toggle("active", isMatch);
             pane.hidden = !isMatch;
+            if (isMatch) activePane = pane;
         });
+
+        if (activePane) {
+            setupRevealElements(activePane);
+        }
 
         if (pageRoot) {
             pageRoot.setAttribute("data-active-tab", tabId);
@@ -713,6 +719,59 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("scroll", closeAllMenus, { passive: true });
     window.addEventListener("resize", closeAllMenus, { passive: true });
+
+    const revealSelectors = [
+        ".fac-hero",
+        ".fac-section-header",
+        ".fac-banner-slot",
+        ".fac-story-card",
+        ".fac-table-card",
+        ".fac-action-row",
+        ".fac-card",
+        ".fac-sport-featured",
+        ".fac-sport-card"
+    ];
+
+    let revealObserver = null;
+    if ("IntersectionObserver" in window) {
+        revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: "0px 0px 20px 0px",
+            threshold: 0.02
+        });
+    }
+
+    function setupRevealElements(container) {
+        if (!container) return;
+        const elements = container.querySelectorAll(revealSelectors.join(", "));
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        let inViewIndex = 0;
+
+        elements.forEach((el) => {
+            if (el.classList.contains("is-revealed")) return;
+            if (!el.classList.contains("fac-reveal")) {
+                el.classList.add("fac-reveal");
+            }
+            const rect = el.getBoundingClientRect();
+            if (rect.top < viewportHeight - 24 && rect.bottom > 0) {
+                const delay = 60 + Math.min(inViewIndex, 4) * 70;
+                inViewIndex += 1;
+                setTimeout(() => el.classList.add("is-revealed"), delay);
+                if (revealObserver) revealObserver.unobserve(el);
+            } else if (revealObserver) {
+                revealObserver.observe(el);
+            } else {
+                el.classList.add("is-revealed");
+            }
+        });
+    }
 
     const initialHash = (window.location.hash || "").replace(/^#/, "").trim();
     if (initialHash && validTabs.has(initialHash)) {

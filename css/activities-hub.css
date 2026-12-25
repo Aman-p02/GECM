@@ -877,40 +877,36 @@ body.act-modal-open {
 }
 
 .act-modal-dialog {
+    position: relative;
     background: #ffffff;
     border-radius: 16px;
     width: 100%;
     max-width: 860px;
     max-height: 90vh;
     max-height: 90dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
+    overflow: hidden;
     box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.35);
     display: flex;
     flex-direction: column;
     animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     overscroll-behavior: contain;
-    touch-action: pan-y;
     box-sizing: border-box;
 }
 
-.act-modal-dialog::-webkit-scrollbar {
+.act-modal-body::-webkit-scrollbar {
     width: 6px;
 }
 
-.act-modal-dialog::-webkit-scrollbar-track {
+.act-modal-body::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.act-modal-dialog::-webkit-scrollbar-thumb {
+.act-modal-body::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 9999px;
 }
 
-.act-modal-dialog::-webkit-scrollbar-thumb:hover {
+.act-modal-body::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }
 
@@ -928,20 +924,24 @@ body.act-modal-open {
 
 .act-modal-media {
     width: 100%;
-    max-height: 400px;
-    max-height: min(400px, 46dvh);
+    max-height: 440px;
+    max-height: min(440px, 50dvh);
     flex-shrink: 0;
-    background: #0f172a;
+    background: #0b1120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     position: relative;
 }
 
 .act-modal-media img {
-    width: 100%;
-    height: 100%;
-    max-height: 400px;
-    max-height: min(400px, 46dvh);
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 440px;
+    max-height: min(440px, 50dvh);
+    width: auto;
+    height: auto;
+    object-fit: contain;
     display: block;
 }
 
@@ -974,12 +974,18 @@ body.act-modal-open {
     height: 100%;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b1120;
 }
 
 .act-modal-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     display: block;
     user-select: none;
     -webkit-user-drag: none;
@@ -1087,7 +1093,8 @@ body.act-modal-open {
 .act-slider-counter {
     position: absolute;
     top: 16px;
-    right: 16px;
+    left: 16px;
+    right: auto;
     z-index: 10;
     background: rgba(15, 23, 42, 0.45);
     backdrop-filter: blur(10px);
@@ -1127,9 +1134,14 @@ body.act-modal-open {
 
 .act-modal-header {
     padding: 22px 68px 16px 28px;
-    position: relative;
+    position: static;
     border-bottom: 1px solid #f1f5f9;
     flex-shrink: 0;
+}
+
+.act-modal-media + .act-modal-header,
+.act-modal-slider-wrap + .act-modal-header {
+    padding-right: 28px;
 }
 
 .act-modal-title,
@@ -1146,25 +1158,33 @@ body.act-modal-open {
 
 .act-modal-close {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    background: #f1f5f9;
-    border: none;
-    width: 36px;
-    height: 36px;
+    top: 14px;
+    right: 14px;
+    z-index: 25;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: #475569;
+    color: #ffffff;
     font-size: 1rem;
-    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.act-modal-close:hover {
-    background: #000000;
+.act-modal-close:hover,
+.act-modal-close:focus-visible {
+    background: #C2410C;
+    border-color: #C2410C;
     color: #ffffff;
+    transform: scale(1.06);
+    outline: none;
 }
 
 .act-modal-body {
@@ -1172,7 +1192,16 @@ body.act-modal-open {
     font-size: 0.98rem;
     line-height: 1.74;
     color: #334155;
-    flex-shrink: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 185px;
+    max-height: min(185px, 28dvh);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
@@ -1208,19 +1237,29 @@ body.act-modal-open {
     .act-modal-dialog {
         max-height: 92vh;
         max-height: 92dvh;
+        overflow: hidden;
         border-radius: 14px;
     }
 
-    .act-modal-media,
+    .act-modal-media {
+        width: 100%;
+        max-height: 280px;
+        max-height: min(280px, 38dvh);
+    }
+
     .act-modal-media img {
-        max-height: 240px;
-        max-height: clamp(190px, 32dvh, 250px);
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 280px;
+        max-height: min(280px, 38dvh);
+        object-fit: contain;
     }
 
     .act-modal-slider-wrap {
-        height: 240px;
-        height: clamp(190px, 32dvh, 250px);
-        max-height: 250px;
+        height: 260px;
+        height: clamp(200px, 36dvh, 280px);
+        max-height: 280px;
     }
 
     .act-slider-arrow {
@@ -1233,6 +1272,11 @@ body.act-modal-open {
         padding: 18px 56px 14px 18px;
     }
 
+    .act-modal-media + .act-modal-header,
+    .act-modal-slider-wrap + .act-modal-header {
+        padding-right: 18px;
+    }
+
     .act-modal-title,
     .act-modal-header h2 {
         font-size: 1.18rem !important;
@@ -1240,15 +1284,17 @@ body.act-modal-open {
     }
 
     .act-modal-close {
-        top: 14px;
-        right: 14px;
-        width: 34px;
-        height: 34px;
-        font-size: 0.92rem;
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
     }
 
     .act-modal-body {
         padding: 16px 18px 20px;
+        max-height: 200px;
+        max-height: min(200px, 34dvh);
         font-size: 0.92rem !important;
         line-height: 1.68 !important;
     }

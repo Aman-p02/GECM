@@ -9,9 +9,9 @@
 
 /* Hero Section */
 .admission-hero {
-    padding: 64px 0 44px;
-    border-bottom: 1px solid #eef2f6;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    padding: 48px 0 12px;
+    border-bottom: none;
+    background: #ffffff;
 }
 
 .admission-kicker {
@@ -36,7 +36,7 @@
 
 /* Content Container */
 .admission-content {
-    padding-top: 48px;
+    padding-top: 24px;
 }
 
 /* Official Notice Card */
@@ -80,13 +80,21 @@
 }
 
 .admission-card {
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.admission-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
 }
 
 .admission-card-header {
@@ -100,7 +108,8 @@
     width: 42px;
     height: 42px;
     border-radius: 6px;
-    background: #ffffff;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
     color: #C2410C;
     display: flex;
     align-items: center;
@@ -166,7 +175,11 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .admission-hero {
-        padding: 44px 0 32px;
+        padding: 32px 0 8px;
+    }
+
+    .admission-content {
+        padding-top: 18px;
     }
 
     .admission-grid {
@@ -174,7 +187,12 @@
     }
 
     .admission-notice-card {
-        padding: 24px;
+        padding: 22px 20px;
+        margin-bottom: 24px;
+    }
+
+    .admission-card {
+        padding: 22px 20px;
     }
 
     .admission-statement {
@@ -199,10 +217,25 @@
     transform: translate3d(0, 0, 0);
 }
 
+.admission-card.act-reveal.is-revealed {
+    transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.admission-card.act-reveal.is-revealed:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .act-reveal {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
+    }
+
+    .admission-card,
+    .admission-card.act-reveal.is-revealed {
         transition: none !important;
     }
 }

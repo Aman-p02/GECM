@@ -210,6 +210,7 @@
     justify-content: space-between;
     gap: 16px;
     background: #ffffff;
+    flex-shrink: 0;
 }
 
 .activity-modal-title {
@@ -222,23 +223,43 @@
 }
 
 .activity-modal-close {
-    background: none;
+    background: #f1f5f9;
     border: none;
-    font-size: 1.6rem;
-    color: var(--dept-muted, #94a3b8);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    color: #475569;
     cursor: pointer;
     line-height: 1;
-    padding: 0 4px;
-    transition: color 0.15s ease;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.activity-modal-close:hover {
-    color: #111111;
+.activity-modal-close:hover,
+.activity-modal-close:focus-visible {
+    background: #C2410C;
+    color: #ffffff;
+    transform: scale(1.06);
+    outline: none;
 }
 
 .activity-modal-body {
     padding: 24px;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 360px;
+    max-height: min(360px, 55dvh);
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
 }
 
 .activity-modal-date {
