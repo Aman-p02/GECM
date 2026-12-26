@@ -185,6 +185,7 @@
    - Added About Finishing School overview card to `activities/finishing-school-activities.php` and imported **14** official Finishing School activities (`23` unique MD5 images, `MISSING_FILES=0`, `REMAINING_DUPS=0`) from `gecmodasa.ac.in`.
    - Imported Anchor Nodal activity (**1** item: *Anchor Nodal Project*, `3` unique MD5 images, `MISSING_FILES=0`, `REMAINING_DUPS=0`) into `cell_activities` (`category = 'anchor_nodal'`).
    - Added WDC & UBA sub-navbar dropdowns (`About WDC`, `WDC Activities`, `About UBA`, `UBA Activities`) and both About sections (`Vision`, `Mission`, WDC `Objectives`, UBA overview + downloaded `uploads/cell_activities/uba/UBA.pdf`) in `activities/wdc-uba-activities.php`.
+   - Imported **1** UBA activity (`5` unique MD5 images) and **11** WDC activities (`43` unique MD5 images; `2` whitespace empty-media cards where source had 0 images, `MISSING_FILES=0`, `REMAINING_DUPS=0`) into `cell_activities`.
 2. **Departmental, Cell & Student Corner Refinements**:
    - Verified department activities import (`HUB=275`), removed `77` intra-activity duplicate image refs/files (`REMAINING_DUPS=0`), and added year-wise filter, visible count, and solid View button (`departments/includes/activities-tab.php`, `departments/includes/activities.css`).
    - Fixed activity modal layouts (`css/activities-hub.css`, `departments/includes/activities.css`) so media stays pinned at top while body text scrolls.
