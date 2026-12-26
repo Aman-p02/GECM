@@ -189,8 +189,8 @@ require_once __DIR__ . '/../includes/header.php';
 }
 .hostel-input:focus, .hostel-select:focus, .hostel-textarea:focus {
     outline: none;
-    border-color: #C2410C;
-    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+    border-color: #009dff;
+    box-shadow: none;
 }
 .hostel-grid-2 {
     display: grid;
@@ -217,17 +217,21 @@ require_once __DIR__ . '/../includes/header.php';
     background: #ffffff;
     color: #1e293b !important;
     transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: none;
 }
 .btn-hostel-outline i {
     color: #C2410C;
+    transition: color 0.2s ease;
 }
 .btn-hostel-outline:hover {
-    background: #f8fafc;
-    border-color: #C2410C;
-    color: #C2410C !important;
+    background: #ffffff;
+    border-color: #009dff;
+    color: #009dff !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
+}
+.btn-hostel-outline:hover i {
+    color: #009dff;
 }
 .btn-hostel-solid {
     display: inline-flex;
@@ -242,17 +246,37 @@ require_once __DIR__ . '/../includes/header.php';
     background: #C2410C;
     color: #ffffff !important;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.25);
+    box-shadow: none;
 }
 .btn-hostel-solid i {
     color: #ffffff;
 }
 .btn-hostel-solid:hover {
-    background: #e67a00;
-    border-color: #e67a00;
+    background: #009dff;
+    border-color: #009dff;
     color: #ffffff !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+    box-shadow: none;
+}
+.btn-hostel-submit {
+    background: #C2410C;
+    border: 1.5px solid #C2410C;
+    color: #ffffff;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn-hostel-submit:hover {
+    background: #009dff;
+    border-color: #009dff;
+    color: #ffffff;
+    box-shadow: none;
+    transform: translateY(-1px);
 }
 @media (max-width: 650px) {
     .hostel-form-card { padding: 24px 18px; }
@@ -260,7 +284,7 @@ require_once __DIR__ . '/../includes/header.php';
 }
 </style>
 
-<div style="background: #f8fafc; padding: 40px 16px; min-height: 80vh;" id="mainContent">
+<div style="background: #ffffff; padding: 40px 16px; min-height: 80vh;" id="mainContent">
     <div style="max-width: 820px; margin: 0 auto;">
 
         <div style="text-align: center; margin-bottom: 28px;">
@@ -483,7 +507,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </fieldset>
 
-                    <button type="submit" id="submitAppBtn" class="btn btn-primary" style="background: #C2410C; border-color: #C2410C; color: #fff; width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 800; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);">
+                    <button type="submit" id="submitAppBtn" class="btn-hostel-submit">
                         Submit Application &amp; Generate Acknowledgment
                     </button>
                 </form>

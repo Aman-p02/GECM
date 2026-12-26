@@ -4,7 +4,108 @@
    -------------------------------------------------------------------------- */
 
 .dept-activities-wrapper {
-    margin-top: 32px;
+    margin-top: 24px;
+}
+
+/* Year Filter & Total Count Toolbar */
+.dept-act-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid var(--dept-border, #e5e7eb);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+}
+
+.dept-act-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dept-act-filter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.dept-act-filter-label i {
+    color: var(--dept-accent, #C2410C);
+}
+
+.dept-act-year-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    min-width: 170px;
+    padding: 8px 36px 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.dept-act-year-select:hover,
+.dept-act-year-select:focus-visible {
+    border-color: var(--dept-accent, #2563eb);
+    outline: none;
+}
+
+.dept-act-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 14px;
+    background: var(--dept-bg-subtle, #f8fafc);
+    border: 1px solid var(--dept-border, #e5e7eb);
+    border-radius: 9999px;
+    font-size: 0.84rem;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.dept-act-count-pill strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .dept-act-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .dept-act-filter-group {
+        justify-content: space-between;
+    }
+
+    .dept-act-year-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .dept-act-count-pill {
+        justify-content: center;
+    }
 }
 
 /* Responsive Editorial Activity Grid */
@@ -87,25 +188,43 @@
 
 .dept-act-slider {
     position: relative;
-    margin-bottom: 20px;
-    background: var(--dept-bg-subtle, #f8fafc);
-    border-radius: 8px;
+    width: 100%;
+    height: clamp(240px, 44vh, 380px);
+    height: clamp(240px, 44dvh, 380px);
+    flex-shrink: 0;
+    background: #0b1120;
     overflow: hidden;
-    border: 1px solid var(--dept-border, #e5e7eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dept-act-slider-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .dept-act-slide {
     display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
 .dept-act-slide.is-active {
-    display: block;
+    display: flex;
 }
 
 .dept-act-slide img {
     max-width: 100%;
-    max-height: 420px;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
     display: block;
     margin: 0 auto;
@@ -210,23 +329,37 @@
 
 .activity-btn-view {
     font-family: var(--dept-font-display, inherit);
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--dept-accent, #2563eb);
-    background: none;
+    color: #ffffff;
+    background: var(--dept-accent, #C2410C);
     border: none;
+    border-radius: 6px;
     cursor: pointer;
-    padding: 0;
+    padding: 8px 16px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: gap 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+    gap: 8px;
+    box-shadow: none;
+    outline: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.activity-btn-view:hover,
+.activity-btn-view:hover {
+    background: #009dff;
+    color: #ffffff;
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
 .activity-btn-view:hover i {
-    gap: 10px;
-    color: #009dff;
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+.activity-btn-view:focus-visible {
+    outline: 2px solid #009dff;
+    outline-offset: 2px;
 }
 
 .activity-btn-view i {
@@ -293,21 +426,45 @@
 }
 
 .activity-modal-dialog {
+    position: relative;
     background: #ffffff;
     border: 1px solid var(--dept-border, #e5e7eb);
-    border-radius: 8px;
+    border-radius: 16px;
     width: 100%;
-    max-width: 680px;
+    max-width: 860px;
     max-height: 90vh;
+    max-height: 90dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    overscroll-behavior: contain;
+    box-shadow: 0 25px 60px -10px rgba(15, 23, 42, 0.35);
+}
+
+.activity-modal-media {
+    width: 100%;
+    height: clamp(240px, 44vh, 380px);
+    height: clamp(240px, 44dvh, 380px);
+    flex-shrink: 0;
+    background: #0b1120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.activity-modal-media img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 .activity-modal-header {
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--dept-border, #e5e7eb);
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--dept-border, #f1f5f9);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -352,17 +509,39 @@
 }
 
 .activity-modal-body {
-    padding: 24px;
+    padding: 20px 28px 24px;
     flex: 1 1 auto;
     min-height: 0;
-    max-height: 360px;
-    max-height: min(360px, 55dvh);
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
+}
+
+.activity-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.activity-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.activity-modal-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.activity-modal-footer {
+    padding: 14px 28px 18px;
+    border-top: 1px solid var(--dept-border, #f1f5f9);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #ffffff;
+    flex-shrink: 0;
 }
 
 .activity-modal-date {
@@ -407,6 +586,33 @@
     .dept-activities-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+
+    .activity-modal-backdrop {
+        padding: 12px;
+    }
+
+    .activity-modal-dialog {
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 14px;
+    }
+
+    .activity-modal-media,
+    .dept-act-slider {
+        height: clamp(190px, 34dvh, 260px);
+    }
+
+    .activity-modal-header {
+        padding: 14px 18px;
+    }
+
+    .activity-modal-body {
+        padding: 16px 18px 20px;
+    }
+
+    .activity-modal-footer {
+        padding: 12px 18px 16px;
     }
 }
 

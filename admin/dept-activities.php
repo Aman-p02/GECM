@@ -240,7 +240,7 @@ if ($pdo) {
         $stmt = $pdo->prepare("
             SELECT * FROM department_activities 
             WHERE dept_code = ? 
-            ORDER BY id DESC
+            ORDER BY COALESCE(activity_date, DATE(created_at)) DESC, id DESC
         ");
         $stmt->execute([$deptCode]);
         $activitiesList = $stmt->fetchAll(PDO::FETCH_ASSOC);

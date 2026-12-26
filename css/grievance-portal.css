@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .grv-page {
-    background-color: #f8fafc;
+    background-color: #ffffff;
     color: #1e293b;
     padding: 34px 16px 80px;
     min-height: 85vh;
@@ -58,13 +58,18 @@
 }
 
 .grv-tab-btn:hover {
-    color: #000000;
+    color: #009dff;
 }
 
 .grv-tab-btn.active {
     background: #C2410C;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.28);
+    box-shadow: none;
+}
+
+.grv-tab-btn.active:hover {
+    background: #009dff;
+    color: #ffffff;
 }
 
 /* Main Card */
@@ -180,8 +185,8 @@
 .grv-input:focus,
 .grv-select:focus,
 .grv-textarea:focus {
-    border-color: #C2410C;
-    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
+    border-color: #009dff;
+    box-shadow: none;
 }
 
 .grv-input::placeholder,
@@ -226,12 +231,12 @@
     justify-content: center;
     gap: 8px;
     margin-top: 10px;
-    box-shadow: 0 3px 10px rgba(194, 65, 12, 0.25);
+    box-shadow: none;
 }
 
 .grv-submit-btn:hover {
-    background-color: #e67a00;
-    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+    background-color: #009dff;
+    box-shadow: none;
     transform: translateY(-1px);
 }
 
@@ -270,10 +275,12 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    box-shadow: none;
 }
 
 .grv-track-btn:hover {
-    background-color: #e67a00;
+    background-color: #009dff;
+    box-shadow: none;
 }
 
 /* Status Result Card */

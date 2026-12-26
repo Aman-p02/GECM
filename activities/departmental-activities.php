@@ -41,7 +41,7 @@ if ($pdo) {
         $stmt = $pdo->query("
             SELECT * FROM department_activities 
             WHERE is_active = 1 
-            ORDER BY id DESC
+            ORDER BY COALESCE(activity_date, DATE(created_at)) DESC, id DESC
         ");
         $activities = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

@@ -34,11 +34,23 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
     $stmt = $conn->prepare("
         SELECT * FROM department_activities 
         WHERE dept_code = ? AND is_active = 1 
-        ORDER BY id DESC
+        ORDER BY COALESCE(activity_date, DATE(created_at)) DESC, id DESC
     ");
     $stmt->execute([$code]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }, $activitiesOffline);
+
+$deptActYears = [];
+foreach ($deptActivities as $actRow) {
+    $yrSource = !empty($actRow['activity_date']) ? $actRow['activity_date'] : ($actRow['created_at'] ?? '');
+    if (!empty($yrSource)) {
+        $yrVal = date('Y', strtotime($yrSource));
+        if (!in_array($yrVal, $deptActYears, true)) {
+            $deptActYears[] = $yrVal;
+        }
+    }
+}
+rsort($deptActYears);
 ?>
 
 <!-- Tab: Activities & Events -->
@@ -57,15 +69,37 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
                 <p style="font-size: 13.5px; margin: 0; color: var(--dept-muted, #64748b);"><?= $activitiesOffline ? 'MySQL service is currently offline. Saved activities will reappear automatically once the database is running.' : 'No recent activities or events have been published for this department yet.' ?></p>
             </div>
         <?php else: ?>
+            <!-- Year Filter & Total Count Toolbar -->
+            <div class="dept-act-toolbar">
+                <div class="dept-act-filter-group">
+                    <label class="dept-act-filter-label" for="deptActYearFilter">
+                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                        <span>Filter by Year</span>
+                    </label>
+                    <select id="deptActYearFilter" class="dept-act-year-select" aria-label="Filter department activities by year">
+                        <option value="ALL">All Years (<?= count($deptActivities) ?>)</option>
+                        <?php foreach ($deptActYears as $yrOpt): ?>
+                            <option value="<?= htmlspecialchars($yrOpt) ?>"><?= htmlspecialchars($yrOpt) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="dept-act-count-pill" aria-live="polite">
+                    Showing <strong id="deptActVisibleCount"><?= count($deptActivities) ?></strong> of <strong><?= count($deptActivities) ?></strong> activities
+                </div>
+            </div>
+
             <!-- Editorial Activities Grid -->
-            <div class="dept-activities-grid">
+            <div class="dept-activities-grid" id="deptActivitiesGrid">
                 <?php foreach ($deptActivities as $act):
                     $images = getActivityImages($act, $root_path);
                     $photoSrc = !empty($images[0]) ? $images[0] : '';
                     $modalId = 'actModal_' . $act['id'];
                     $sliderId = 'deptTabSlider_' . $act['id'];
+                    $yrSrc = !empty($act['activity_date']) ? $act['activity_date'] : ($act['created_at'] ?? '');
+                    $actYear = !empty($yrSrc) ? date('Y', strtotime($yrSrc)) : '';
                 ?>
-                    <article class="activity-card">
+                    <article class="activity-card" data-year="<?= htmlspecialchars($actYear) ?>">
                         <?php if ($photoSrc !== ''): ?>
                             <div class="activity-card-media" style="cursor: pointer;" onclick="openActivityModal('<?= $modalId ?>')">
                                 <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('activity-card-media--empty'); this.remove();">
@@ -113,32 +147,31 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
                                 <h3 class="activity-modal-title" id="<?= $modalId ?>_title"><?= htmlspecialchars($act['title']) ?></h3>
                                 <button type="button" class="activity-modal-close" onclick="closeActivityModal('<?= $modalId ?>')" aria-label="Close dialog">&times;</button>
                             </div>
-                            <div class="activity-modal-body">
-                                <?php if (!empty($images)): ?>
-                                    <?php if (count($images) === 1): ?>
-                                        <div style="margin-bottom: 20px; text-align: center; background: var(--dept-bg-subtle, #f8fafc); border-radius: 6px; overflow: hidden; border: 1px solid var(--dept-border, #e5e7eb);">
-                                            <img src="<?= htmlspecialchars($images[0]) ?>" alt="<?= htmlspecialchars($act['title']) ?>" style="max-width: 100%; max-height: 420px; object-fit: contain; display: block; margin: 0 auto;">
+                            <?php if (!empty($images)): ?>
+                                <?php if (count($images) === 1): ?>
+                                    <div class="activity-modal-media">
+                                        <img src="<?= htmlspecialchars($images[0]) ?>" alt="<?= htmlspecialchars($act['title']) ?>">
+                                    </div>
+                                <?php else: ?>
+                                    <div class="dept-act-slider" id="<?= $sliderId ?>" data-slide-idx="0">
+                                        <div class="dept-act-slider-track">
+                                            <?php foreach ($images as $idx => $imgUrl): ?>
+                                                <div class="dept-act-slide <?= ($idx === 0) ? 'is-active' : '' ?>">
+                                                    <img src="<?= htmlspecialchars($imgUrl) ?>" alt="<?= htmlspecialchars($act['title']) ?> - Photo <?= $idx + 1 ?>" loading="lazy">
+                                                </div>
+                                            <?php endforeach; ?>
                                         </div>
-                                    <?php else: ?>
-                                        <div class="dept-act-slider" id="<?= $sliderId ?>" data-slide-idx="0">
-                                            <div class="dept-act-slider-track">
-                                                <?php foreach ($images as $idx => $imgUrl): ?>
-                                                    <div class="dept-act-slide <?= ($idx === 0) ? 'is-active' : '' ?>">
-                                                        <img src="<?= htmlspecialchars($imgUrl) ?>" alt="<?= htmlspecialchars($act['title']) ?> - Photo <?= $idx + 1 ?>" loading="lazy">
-                                                    </div>
-                                                <?php endforeach; ?>
-                                            </div>
-                                            <button type="button" class="dept-act-slider-arrow dept-act-slider-prev" onclick="moveDeptActSlide('<?= $sliderId ?>', -1)" aria-label="Previous Photo">
-                                                <i class="fas fa-chevron-left"></i>
-                                            </button>
-                                            <button type="button" class="dept-act-slider-arrow dept-act-slider-next" onclick="moveDeptActSlide('<?= $sliderId ?>', 1)" aria-label="Next Photo">
-                                                <i class="fas fa-chevron-right"></i>
-                                            </button>
-                                            <div class="dept-act-slider-counter">1 / <?= count($images) ?></div>
-                                        </div>
-                                    <?php endif; ?>
+                                        <button type="button" class="dept-act-slider-arrow dept-act-slider-prev" onclick="moveDeptActSlide('<?= $sliderId ?>', -1)" aria-label="Previous Photo">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <button type="button" class="dept-act-slider-arrow dept-act-slider-next" onclick="moveDeptActSlide('<?= $sliderId ?>', 1)" aria-label="Next Photo">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                        <div class="dept-act-slider-counter">1 / <?= count($images) ?></div>
+                                    </div>
                                 <?php endif; ?>
-
+                            <?php endif; ?>
+                            <div class="activity-modal-body">
                                 <?php if (!empty($act['activity_date'])): ?>
                                     <div class="activity-modal-date">
                                         <i class="far fa-calendar-alt"></i> <?= date('F d, Y', strtotime($act['activity_date'])) ?>
@@ -148,15 +181,14 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
                                 <div class="activity-modal-text">
                                     <?= htmlspecialchars($act['description']) ?>
                                 </div>
-
-                                <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
-                                    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--dept-border, #e5e7eb); display: flex; justify-content: flex-start;">
-                                        <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="act-modal-link-mini dept-link-<?= strtolower($deptCode) ?>" title="View Document">
-                                            <i class="fas fa-external-link-alt"></i> <span>View</span>
-                                        </a>
-                                    </div>
-                                <?php endif; ?>
                             </div>
+                            <?php if (!empty($act['external_url']) && $act['external_url'] !== '#'): ?>
+                                <div class="activity-modal-footer">
+                                    <a href="<?= htmlspecialchars($act['external_url']) ?>" target="_blank" rel="noopener noreferrer" class="act-modal-link-mini dept-link-<?= strtolower($deptCode) ?>" title="View Document">
+                                        <i class="fas fa-external-link-alt"></i> <span>View</span>
+                                    </a>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -208,4 +240,23 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
             document.body.style.overflow = '';
         }
     });
+    (function () {
+        var yearSelect = document.getElementById('deptActYearFilter');
+        var grid = document.getElementById('deptActivitiesGrid');
+        var countEl = document.getElementById('deptActVisibleCount');
+        if (!yearSelect || !grid) return;
+
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.activity-card'));
+        yearSelect.addEventListener('change', function () {
+            var selected = yearSelect.value || 'ALL';
+            var visible = 0;
+            cards.forEach(function (card) {
+                var cardYear = card.getAttribute('data-year') || '';
+                var show = (selected === 'ALL' || cardYear === selected);
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (countEl) countEl.textContent = String(visible);
+        });
+    })();
 </script>

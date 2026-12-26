@@ -1222,8 +1222,6 @@ body.act-modal-open {
     color: #334155;
     flex: 1 1 auto;
     min-height: 0;
-    max-height: 185px;
-    max-height: min(185px, 28dvh);
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
