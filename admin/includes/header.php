@@ -118,7 +118,7 @@ if (substr($adminBaseUrl, -1) !== '/') {
                 $hostelPageItems = ['hostel-dashboard', 'hostel-applications', 'hostel-blocks', 'hostel-allocation', 'hostel-confirmation'];
                 $isHostelActive = in_array($current_page, $hostelPageItems);
 
-                $studentCornerPageItems = ['student-chapters', 'student-enrollment', 'scholarships', 'education-verification', 'grievances'];
+                $studentCornerPageItems = ['student-chapters', 'student-enrollment', 'fee-structure', 'student-section-forms', 'scholarships', 'education-verification', 'grievances'];
                 $isStudentCornerActive = in_array($current_page, $studentCornerPageItems);
 
                 $mainPageItems = ['hero', 'notices', 'ticker', 'events', 'shots', 'departments', 'alumni', 'faculty-activities'];
@@ -277,6 +277,16 @@ if (substr($adminBaseUrl, -1) !== '/') {
                         <li class="submenu-item <?= ($current_page === 'student-enrollment') ? 'active' : '' ?>">
                             <a href="student-enrollment" class="submenu-link">
                                 <span>Enrollment Details</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item <?= ($current_page === 'fee-structure') ? 'active' : '' ?>">
+                            <a href="fee-structure.php" class="submenu-link">
+                                <span>Fee Structure</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item <?= ($current_page === 'student-section-forms') ? 'active' : '' ?>">
+                            <a href="student-section-forms.php" class="submenu-link">
+                                <span>Student Section Forms</span>
                             </a>
                         </li>
                         <li class="submenu-item <?= ($current_page === 'scholarships') ? 'active' : '' ?>">

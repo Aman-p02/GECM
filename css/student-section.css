@@ -220,6 +220,7 @@
 
 .student-dropdown-link {
     width: 100%;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -230,6 +231,7 @@
     background: transparent;
     border: none;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     font-family: 'Inter', sans-serif;
     transition: background 0.15s ease, color 0.15s ease;
@@ -294,8 +296,8 @@
 /* Pane Header */
 .pane-title-wrap {
     margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
 .pane-kicker {
@@ -412,9 +414,9 @@
 }
 
 .modern-step-card:hover .modern-step-badge {
-    background: var(--student-accent, #C2410C);
-    color: #ffffff;
-    border-color: var(--student-accent, #C2410C);
+    background: #ffffff;
+    color: var(--student-accent, #C2410C);
+    border-color: #cbd5e1;
 }
 
 .modern-step-content {
@@ -489,7 +491,7 @@
 }
 
 .theme-table tbody tr:hover {
-    background: #f8fafc;
+    background: #ffffff;
 }
 
 .theme-table tbody tr:last-child td {
@@ -549,11 +551,11 @@
 .student-act-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
+    gap: 12px;
+    padding: 10px 14px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 10px;
     color: #0f172a;
     font-family: 'Inter', sans-serif;
     font-size: 0.92rem;
@@ -561,27 +563,57 @@
     text-align: left;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.student-act-item i {
+.student-act-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     color: var(--student-accent, #C2410C);
-    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
     flex-shrink: 0;
-    transition: transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.student-act-label {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-act-arrow {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .student-act-item:hover,
 .student-act-item:focus-visible {
-    background: #fff7ed;
-    border-color: #fed7aa;
-    color: var(--student-accent, #C2410C);
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
     transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
     outline: none;
 }
 
-.student-act-item:hover i {
-    transform: translateX(2px);
+.student-act-item:hover .student-act-icon,
+.student-act-item:focus-visible .student-act-icon {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: var(--student-accent, #C2410C);
+}
+
+.student-act-item:hover .student-act-arrow,
+.student-act-item:focus-visible .student-act-arrow {
+    color: #475569;
+    transform: translateX(3px);
 }
 
 /* Student Section Team Table Card (Matching Facilities / Departments) */
@@ -668,6 +700,68 @@
     border: 1px solid #e2e8f0;
 }
 
+.student-fee-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.student-fee-table th {
+    background: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    text-align: center;
+    min-width: 108px;
+}
+
+.student-fee-table th:first-child {
+    text-align: left;
+    min-width: 210px;
+}
+
+.student-fee-table td {
+    padding: 11px 14px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.student-fee-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.student-fee-table tr.fee-subtotal-row td {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.student-fee-table tr.fee-subtotal-row:hover td {
+    background: #f8fafc;
+}
+
+.student-fee-table tr.fee-grand-total-row td {
+    background: #f0fdf4;
+    font-weight: 800;
+    color: #166534;
+    font-size: 0.96rem;
+    border-top: 1.5px solid #bbf7d0;
+    border-bottom: none;
+}
+
+.student-fee-table tr.fee-grand-total-row:hover td {
+    background: #f0fdf4;
+}
+
 @media (max-width: 768px) {
     .student-activities-grid {
         grid-template-columns: 1fr;
@@ -681,6 +775,16 @@
     .student-team-table td {
         padding: 11px 14px;
         font-size: 0.86rem;
+    }
+
+    .student-fee-table th,
+    .student-fee-table td {
+        padding: 10px 10px;
+        font-size: 0.82rem;
+    }
+
+    .student-fee-table th:first-child {
+        min-width: 170px;
     }
 }
 
@@ -865,6 +969,110 @@
 }
 
 /* Scroll Reveal Animation System */
+.student-doc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.student-doc-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px 26px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.student-doc-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
+}
+
+.student-doc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.student-doc-head-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.student-doc-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.student-doc-pills {
+    display: grid;
+    gap: 12px;
+}
+
+.student-doc-pills-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.student-doc-pills-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.student-doc-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.45;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.student-doc-pill:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
+.student-doc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: var(--student-accent, #C2410C);
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.student-doc-pill i {
+    color: var(--student-accent, #C2410C);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
 .student-reveal {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
@@ -880,16 +1088,196 @@
 }
 
 .student-service-card.student-reveal.is-revealed,
+.student-doc-card.student-reveal.is-revealed,
 .desk-card.student-reveal.is-revealed {
     transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.student-service-card.student-reveal.is-revealed:hover {
+.student-service-card.student-reveal.is-revealed:hover,
+.student-doc-card.student-reveal.is-revealed:hover {
     transform: translateY(-3px);
 }
 
 .desk-card.student-reveal.is-revealed:hover {
     transform: translateY(-2px);
+}
+
+/* Fees Payment Layout */
+.student-pay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.student-pay-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.student-pay-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-pay-row:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
+.student-pay-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.92rem;
+    color: #0f172a;
+    line-height: 1.5;
+}
+
+.student-pay-mini-icon {
+    color: #64748b;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+.student-portal-actions {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.student-portal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--student-accent, #C2410C);
+    color: #ffffff !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.student-portal-btn:hover,
+.student-portal-btn:focus-visible {
+    background: #009dff;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* Bus Concession & Inline Helper Chips */
+.student-bus-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.student-bus-step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-bus-step-card:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
+.student-bus-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.student-bus-step-text {
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1.58;
+    margin: 0;
+}
+
+.student-inline-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.76rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.student-inline-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--student-accent, #C2410C);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.student-inline-link:hover,
+.student-inline-link:focus-visible {
+    color: #009dff;
+    outline: none;
+}
+
+.student-inline-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: var(--student-accent, #C2410C);
+    color: #ffffff !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.student-inline-pdf:hover,
+.student-inline-pdf:focus-visible {
+    background: #009dff;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+@media (max-width: 960px) {
+    .student-pay-grid,
+    .student-bus-steps {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Responsive adjustments */
@@ -953,9 +1341,20 @@
     }
 
     .student-services-grid,
+    .student-doc-pills-three,
+    .student-doc-pills-two,
     .desk-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
+    }
+
+    .student-doc-card {
+        padding: 20px 18px;
+    }
+
+    .student-portal-btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .student-heading,
