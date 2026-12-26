@@ -30,20 +30,41 @@ $dicAllowedSections = [
     'DIC Cell (Custom MoUs)'
 ];
 $dicCustomSectionName = 'DIC Cell (Custom MoUs)';
-$cellDocAllowedSections = array_merge($ssipAllowedSections, $dicAllowedSections);
+$ubaAllowedSections = [
+    'UBA Cell (Official Documents)',
+    'UBA Cell (Custom Documents)'
+];
+$ubaCustomSectionName = 'UBA Cell (Custom Documents)';
+$cellDocAllowedSections = array_merge($ssipAllowedSections, $dicAllowedSections, $ubaAllowedSections);
+
+function gecmUnlinkCellDocFile(?string $oldPath, string $keepFilename = ''): void {
+    if (empty($oldPath) || preg_match('#^https?://#i', $oldPath)) {
+        return;
+    }
+    $norm = ltrim(str_replace('\\', '/', $oldPath), '/');
+    $base = basename($norm);
+    if ($base === '' || $base === $keepFilename) {
+        return;
+    }
+    $allowedDirs = [
+        'uploads/student_forms/' => __DIR__ . '/../uploads/student_forms/',
+        'uploads/cell_activities/uba/' => __DIR__ . '/../uploads/cell_activities/uba/',
+    ];
+    foreach ($allowedDirs as $prefix => $dirPath) {
+        if (strpos($norm, $prefix) === 0 && is_file($dirPath . $base)) {
+            @unlink($dirPath . $base);
+            break;
+        }
+    }
+}
 
 function processSsipDocUploadOrUrl(string $formKey, string $uploadDir, ?string $prevFilePath, bool $allowEmpty = false): array {
     $file = $_FILES['doc_file'] ?? ($_FILES['pdf_file'] ?? null);
     $hasUploadedFile = $file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK;
     $docUrl = trim((string)($_POST['doc_url'] ?? ''));
 
-    $deleteOldLocalFile = static function (?string $oldPath, string $keepFilename = '') use ($uploadDir): void {
-        if (!empty($oldPath) && !preg_match('#^https?://#i', $oldPath)) {
-            $oldBase = basename($oldPath);
-            if ($oldBase !== '' && $oldBase !== $keepFilename && is_file($uploadDir . $oldBase)) {
-                @unlink($uploadDir . $oldBase);
-            }
-        }
+    $deleteOldLocalFile = static function (?string $oldPath, string $keepFilename = ''): void {
+        gecmUnlinkCellDocFile($oldPath, $keepFilename);
     };
 
     if ($hasUploadedFile) {
@@ -99,7 +120,7 @@ function processSsipDocUploadOrUrl(string $formKey, string $uploadDir, ?string $
             'file_path' => 'uploads/student_forms/' . $safeFilename,
             'file_size' => $sizeStr,
             'original_name' => $origName,
-            'msg' => 'SSIP document uploaded successfully!'
+            'msg' => 'Document uploaded successfully!'
         ];
     }
 
@@ -383,7 +404,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: cell-activities.php?category={$category}");
         exit;
     } elseif (in_array($action, ['upload_ssip_pdf', 'remove_ssip_pdf', 'add_ssip_approval_list', 'delete_ssip_approval_list'], true)) {
-        $returnCat = (strtolower(trim((string)($_POST['return_category'] ?? 'ssip'))) === 'dic') ? 'dic' : 'ssip';
+        $rawReturnCat = strtolower(trim((string)($_POST['return_category'] ?? 'ssip')));
+        $returnCat = in_array($rawReturnCat, ['ssip', 'dic', 'uba'], true) ? $rawReturnCat : 'ssip';
         $redirectBackUrl = 'cell-activities.php?category=' . $returnCat;
 
         $submittedCsrf = (string)($_POST['csrf_token'] ?? '');
@@ -403,13 +425,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            $defaultSection = ($returnCat === 'dic') ? $dicCustomSectionName : $ssipCustomSectionName;
+            $defaultSection = ($returnCat === 'dic')
+                ? $dicCustomSectionName
+                : (($returnCat === 'uba') ? $ubaCustomSectionName : $ssipCustomSectionName);
             $targetSection = trim((string)($_POST['target_section'] ?? $defaultSection));
             if (!in_array($targetSection, $cellDocAllowedSections, true)) {
                 $targetSection = $defaultSection;
             }
 
-            $keyPrefix = ($returnCat === 'dic') ? 'dic_mou_' : 'ssip_approval_';
+            $keyPrefix = ($returnCat === 'dic') ? 'dic_mou_' : (($returnCat === 'uba') ? 'uba_doc_' : 'ssip_approval_');
             $newKey = $keyPrefix . bin2hex(random_bytes(5));
             $res = processSsipDocUploadOrUrl($newKey, $uploadDir, null, true);
             if (!$res['ok']) {
@@ -460,12 +484,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($action === 'remove_ssip_pdf' || $action === 'delete_ssip_approval_list') {
-            if (!empty($prevRow['file_path']) && !preg_match('#^https?://#i', (string)$prevRow['file_path'])) {
-                $oldBase = basename((string)$prevRow['file_path']);
-                if ($oldBase !== '' && is_file($uploadDir . $oldBase)) {
-                    @unlink($uploadDir . $oldBase);
-                }
-            }
+            gecmUnlinkCellDocFile($prevRow['file_path'] ?? null);
 
             if ($action === 'delete_ssip_approval_list') {
                 $pdo->prepare("DELETE FROM `student_section_forms` WHERE `form_key` = ?")
@@ -727,25 +746,36 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php if ($selectedCategory === 'ssip' || $selectedCategory === 'dic'):
+<?php if (in_array($selectedCategory, ['ssip', 'dic', 'uba'], true)):
     $isDicAdmin = ($selectedCategory === 'dic');
-    $allCellDocRows = $isDicAdmin ? gecmGetDicDocuments($pdo) : gecmGetSsipDocuments($pdo);
+    $isUbaAdmin = ($selectedCategory === 'uba');
+    $allCellDocRows = $isDicAdmin
+        ? gecmGetDicDocuments($pdo)
+        : ($isUbaAdmin ? gecmGetUbaDocuments($pdo) : gecmGetSsipDocuments($pdo));
     $docCardTitle = $isDicAdmin
         ? 'DIC Cell Official MoUs &amp; Documents (About DIC Tab)'
-        : 'SSIP Cell Official Documents &amp; Approval Lists (About SSIP Tab)';
+        : ($isUbaAdmin
+            ? 'UBA Official Documents (About UBA Tab)'
+            : 'SSIP Cell Official Documents &amp; Approval Lists (About SSIP Tab)');
     $docCardDesc = $isDicAdmin
         ? 'Manage MoUs and official documents displayed inside About DIC. Paste a Google Doc / Sheet / Drive link OR upload a PDF, Word, or Excel file.'
-        : 'Paste a Google Doc / Sheet / Drive link OR upload an Excel (.xlsx, .xls, .csv), Word (.doc, .docx), or PDF file. You can also add new future Approval Lists below.';
-    $docViewHref = $isDicAdmin ? '../activities/ssip-dic-activities.php?type=dic_about' : '../activities/ssip-dic-activities.php?type=ssip_about';
-    $docViewLabel = $isDicAdmin ? 'View About DIC' : 'View About SSIP';
+        : ($isUbaAdmin
+            ? 'Manage official Unnat Bharat Abhiyan PDFs or links displayed inside About UBA. Replace, clear, delete, or add new documents anytime.'
+            : 'Paste a Google Doc / Sheet / Drive link OR upload an Excel (.xlsx, .xls, .csv), Word (.doc, .docx), or PDF file. You can also add new future Approval Lists below.');
+    $docViewHref = $isDicAdmin
+        ? '../activities/ssip-dic-activities.php?type=dic_about'
+        : ($isUbaAdmin ? '../activities/wdc-uba-activities.php?type=uba_about' : '../activities/ssip-dic-activities.php?type=ssip_about');
+    $docViewLabel = $isDicAdmin ? 'View About DIC' : ($isUbaAdmin ? 'View About UBA' : 'View About SSIP');
     $addHeading = $isDicAdmin
         ? 'Add New MoU / Document (Future DIC Collaborations)'
-        : 'Add New Approval List (Future PoC / SSIP Releases)';
-    $addTitleLabel = $isDicAdmin ? 'MoU / Document Title' : 'Approval List Title';
-    $addTitlePlaceholder = $isDicAdmin ? 'e.g. MoU with Industry Partner 2026' : 'e.g. List of approved PoCs (SSIP 3.0)';
-    $addBtnLabel = $isDicAdmin ? '+ Add MoU / Document' : '+ Add Approval List';
-    $customSectionMatch = $isDicAdmin ? $dicCustomSectionName : $ssipCustomSectionName;
-    $customBadgeText = $isDicAdmin ? 'Added MoU' : 'Added Approval List';
+        : ($isUbaAdmin ? 'Add New UBA Document' : 'Add New Approval List (Future PoC / SSIP Releases)');
+    $addTitleLabel = $isDicAdmin ? 'MoU / Document Title' : ($isUbaAdmin ? 'Document Title' : 'Approval List Title');
+    $addTitlePlaceholder = $isDicAdmin
+        ? 'e.g. MoU with Industry Partner 2026'
+        : ($isUbaAdmin ? 'e.g. UBA Annual Progress Report' : 'e.g. List of approved PoCs (SSIP 3.0)');
+    $addBtnLabel = $isDicAdmin ? '+ Add MoU / Document' : ($isUbaAdmin ? '+ Add UBA Document' : '+ Add Approval List');
+    $customSectionMatch = $isDicAdmin ? $dicCustomSectionName : ($isUbaAdmin ? $ubaCustomSectionName : $ssipCustomSectionName);
+    $customBadgeText = $isDicAdmin ? 'Added MoU' : ($isUbaAdmin ? 'Added UBA Document' : 'Added Approval List');
 ?>
 <div class="admin-card" style="margin-top: 24px;">
     <div class="card-top" style="flex-wrap: wrap; gap: 14px;">

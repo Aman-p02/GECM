@@ -166,6 +166,21 @@ if (!function_exists('gecmGetDefaultDicDocuments')) {
     }
 }
 
+if (!function_exists('gecmGetDefaultUbaDocuments')) {
+    function gecmGetDefaultUbaDocuments(): array {
+        return [
+            'uba_details_pdf' => [
+                'form_key' => 'uba_details_pdf',
+                'form_title' => 'UBA Details',
+                'section_name' => 'UBA Cell (Official Documents)',
+                'file_path' => 'uploads/cell_activities/uba/UBA.pdf',
+                'file_size' => 'PDF',
+                'original_name' => 'UBA.pdf'
+            ]
+        ];
+    }
+}
+
 if (!function_exists('gecmResolveStudentFormPdf')) {
     function gecmResolveStudentFormPdf(array $formsMap, string $key, string $rootDir): ?array {
         $entry = $formsMap[$key] ?? null;
@@ -284,6 +299,23 @@ if (!function_exists('gecmEnsureStudentFormsTable')) {
                 $insDic->execute(['dic_defaults_seeded', 'DIC Defaults Seeded Marker', 'DIC Internal Marker', null, null, null]);
             }
 
+            // One-time UBA Details PDF seed (never re-inserts rows once Admin deletes them permanently)
+            $ubaMarkerStmt = $pdo->query("SELECT COUNT(*) FROM `student_section_forms` WHERE `form_key` = 'uba_defaults_seeded'");
+            if ($ubaMarkerStmt && (int)$ubaMarkerStmt->fetchColumn() === 0) {
+                $insUba = $pdo->prepare("INSERT IGNORE INTO `student_section_forms` (`form_key`, `form_title`, `section_name`, `file_path`, `file_size`, `original_name`) VALUES (?, ?, ?, ?, ?, ?)");
+                foreach (gecmGetDefaultUbaDocuments() as $uDef) {
+                    $insUba->execute([
+                        $uDef['form_key'],
+                        $uDef['form_title'],
+                        $uDef['section_name'],
+                        $uDef['file_path'] ?? null,
+                        $uDef['file_size'] ?? null,
+                        $uDef['original_name'] ?? null
+                    ]);
+                }
+                $insUba->execute(['uba_defaults_seeded', 'UBA Defaults Seeded Marker', 'UBA Internal Marker', null, null, null]);
+            }
+
             $pdo->exec("DELETE FROM `student_section_forms` WHERE `form_key` IN ('transcript_gtu_info_pdf', 'chapter_iei_mech_list_pdf', 'chapter_iei_civil_list_pdf', 'ssip_presentation_pdf')");
         } catch (Exception $e) {
             error_log('Student section forms table init error: ' . $e->getMessage());
@@ -385,6 +417,16 @@ if (!function_exists('gecmGetDicDocuments')) {
             $pdo,
             ['DIC Cell (MoUs & Documents)', 'DIC Cell (Custom MoUs)'],
             gecmGetDefaultDicDocuments()
+        );
+    }
+}
+
+if (!function_exists('gecmGetUbaDocuments')) {
+    function gecmGetUbaDocuments($pdo): array {
+        return gecmGetSectionDocuments(
+            $pdo,
+            ['UBA Cell (Official Documents)', 'UBA Cell (Custom Documents)'],
+            gecmGetDefaultUbaDocuments()
         );
     }
 }

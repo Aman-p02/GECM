@@ -47,6 +47,29 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </header>
 
+    <!-- Student Achievement Overview -->
+    <section class="act-container" style="margin-top: 16px;" aria-label="About Student Achievement">
+        <div class="ssip-about-card act-reveal">
+            <div class="ssip-about-card-head">
+                <div class="ssip-about-head-left">
+                    <span class="ssip-about-icon"><i class="fas fa-trophy" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 class="ssip-about-title">About Student Achievement</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ssip-about-prose">
+                <p>
+                    Student achievement has become a hot topic in education today, especially with increased accountability for classroom teachers. The ultimate goal for any teacher is to improve the ability level and prepare students for adulthood. Defining student achievement and factors that impact progress is critical to becoming a successful teacher.
+                </p>
+                <p>
+                    Student achievement measures the amount of academic content a student learns in a determined amount of time. Each grade level has learning goals or instructional standards that educators are required to teach. Standards are similar to a 'to-do' list that a teacher can use to guide instruction. Student achievement will increase when quality instruction is used to teach instructional standards.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- Toolbar Strip with Year Filter -->
     <div class="act-toolbar-strip act-reveal">
         <div class="act-toolbar-inner">

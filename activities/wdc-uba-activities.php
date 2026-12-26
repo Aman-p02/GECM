@@ -12,8 +12,11 @@ $extra_js = "js/activities-hub.js";
 
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/cell_activities_helper.php';
+require_once __DIR__ . '/../includes/student_forms_helper.php';
 
 $pdo = getDBConnection();
+$ubaDocsMap = gecmGetUbaDocuments($pdo);
+$rootDir = realpath(__DIR__ . '/..') ?: (__DIR__ . '/..');
 
 // Initial active tab (wdc_about, wdc, uba_about, or uba)
 $selectedType = strtolower(trim($_GET['type'] ?? 'wdc_about'));
@@ -38,12 +41,6 @@ $wdcObjectives = [
     'Provide a forum for discussion and interaction with eminent ladies.',
     'Encouraging them to participate in the activities which are meant for their development as women.'
 ];
-
-$ubaPdfRel = 'uploads/cell_activities/uba/UBA.pdf';
-$ubaPdfFull = __DIR__ . '/../' . $ubaPdfRel;
-$ubaPdfSizeLabel = is_file($ubaPdfFull)
-    ? number_format(filesize($ubaPdfFull) / 1048576, 2) . ' MB'
-    : 'PDF';
 
 // Fetch WDC and UBA activities
 $allActivities = getCombinedCellActivities(['wdc', 'uba'], $pdo);
@@ -284,16 +281,31 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <?php if (is_file($ubaPdfFull)): ?>
+                <?php if (!empty($ubaDocsMap)): ?>
                     <div class="ssip-doc-list" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f5f9;">
-                        <a href="<?= htmlspecialchars($root_path . $ubaPdfRel) ?>" target="_blank" rel="noopener noreferrer" class="ssip-doc-link">
-                            <span class="ssip-doc-icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span>
-                            <span class="ssip-doc-info">
-                                <span class="ssip-doc-title">UBA Details</span>
-                                <span class="ssip-doc-sub">Unnat Bharat Abhiyan official document (PDF, <?= htmlspecialchars($ubaPdfSizeLabel) ?>)</span>
-                            </span>
-                            <span class="ssip-doc-action">Open</span>
-                        </a>
+                        <?php foreach ($ubaDocsMap as $docKey => $docRow):
+                            $docTitle = (string)($docRow['form_title'] ?? 'UBA Details');
+                            $resolved = gecmResolveStudentDocument($ubaDocsMap, $docKey, $rootDir, $root_path);
+                            if ($resolved): ?>
+                                <a href="<?= htmlspecialchars($resolved['href']) ?>" target="_blank" rel="noopener noreferrer" class="ssip-doc-link">
+                                    <span class="ssip-doc-icon"><i class="fas <?= htmlspecialchars($resolved['icon']) ?>" aria-hidden="true"></i></span>
+                                    <span class="ssip-doc-info">
+                                        <span class="ssip-doc-title"><?= htmlspecialchars($docTitle) ?></span>
+                                        <span class="ssip-doc-sub">Unnat Bharat Abhiyan official document</span>
+                                    </span>
+                                    <span class="ssip-doc-action">Open</span>
+                                </a>
+                            <?php else: ?>
+                                <div class="ssip-doc-link is-pending" title="Upload PDF or paste document link from Admin Panel -> Cell Activities (UBA)">
+                                    <span class="ssip-doc-icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span>
+                                    <span class="ssip-doc-info">
+                                        <span class="ssip-doc-title"><?= htmlspecialchars($docTitle) ?></span>
+                                        <span class="ssip-doc-sub">Unnat Bharat Abhiyan official document</span>
+                                    </span>
+                                    <span class="ssip-doc-pending-badge">Document Pending</span>
+                                </div>
+                            <?php endif;
+                        endforeach; ?>
                     </div>
                 <?php endif; ?>
             </div>

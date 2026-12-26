@@ -47,6 +47,26 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </header>
 
+    <!-- Faculty Achievement Overview -->
+    <section class="act-container" style="margin-top: 16px;" aria-label="About Faculty Achievement">
+        <div class="ssip-about-card act-reveal">
+            <div class="ssip-about-card-head">
+                <div class="ssip-about-head-left">
+                    <span class="ssip-about-icon"><i class="fas fa-award" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 class="ssip-about-title">About Faculty Achievement</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ssip-about-prose">
+                <p>
+                    The Institute is continuing its commitment to recruiting the best faculty to foster student engagement and quality learning, to support rigorous research making contributions as eminent scholars. To attract the highest quality students and faculty requires a dedication to faculty development, to student research, and to enrich the classroom experience through active learning and community involvement.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- Toolbar Strip with Year Filter -->
     <div class="act-toolbar-strip act-reveal">
         <div class="act-toolbar-inner">
