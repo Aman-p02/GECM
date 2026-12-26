@@ -24,7 +24,102 @@ if (!function_exists('gecmGetDefaultStudentForms')) {
                 'file_size' => null,
                 'original_name' => null,
                 'updated_at' => null
+            ],
+            'institute_transfer_guj_guideline' => [
+                'form_key' => 'institute_transfer_guj_guideline',
+                'form_title' => 'Gujarat Government Institute Transfer Rule Guideline',
+                'section_name' => 'Institute Transfer',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'institute_transfer_cte_rule' => [
+                'form_key' => 'institute_transfer_cte_rule',
+                'form_title' => 'CTE Rule for Institute Transfer',
+                'section_name' => 'Institute Transfer',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'institute_transfer_notice_form' => [
+                'form_key' => 'institute_transfer_notice_form',
+                'form_title' => 'Student College Transfer Notice & Form (31/08/2023)',
+                'section_name' => 'Institute Transfer',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'gtu_online_services_circular' => [
+                'form_key' => 'gtu_online_services_circular',
+                'form_title' => 'GTU Circular for Online Services for Students',
+                'section_name' => 'GTU Certificates',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'bonafide_application_form' => [
+                'form_key' => 'bonafide_application_form',
+                'form_title' => 'Bonafide / Character Certificate Application Form',
+                'section_name' => 'Bonafide / Character Certificate',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'name_correction_first_year_form' => [
+                'form_key' => 'name_correction_first_year_form',
+                'form_title' => 'Name Correction Application (First Year / D to D)',
+                'section_name' => 'Name Correction',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'name_correction_gtu_marksheet_form' => [
+                'form_key' => 'name_correction_gtu_marksheet_form',
+                'form_title' => 'Name Correction Application (GTU Mark Sheet)',
+                'section_name' => 'Name Correction',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'transcript_hngu_manual_pdf' => [
+                'form_key' => 'transcript_hngu_manual_pdf',
+                'form_title' => 'User Manual for Document Verification',
+                'section_name' => 'Transcript',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
+            ],
+            'student_education_verification_pdf' => [
+                'form_key' => 'student_education_verification_pdf',
+                'form_title' => 'Student Education Verification Document',
+                'section_name' => 'Student Education Verification',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
             ]
+        ];
+    }
+}
+
+if (!function_exists('gecmResolveStudentFormPdf')) {
+    function gecmResolveStudentFormPdf(array $formsMap, string $key, string $rootDir): ?array {
+        $entry = $formsMap[$key] ?? null;
+        if (!$entry || empty($entry['file_path'])) return null;
+        $rel = ltrim((string)$entry['file_path'], '/');
+        $disk = rtrim($rootDir, '/\\') . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $rel);
+        if (!is_file($disk)) return null;
+        return [
+            'rel_path' => $rel,
+            'file_size' => !empty($entry['file_size']) ? (string)$entry['file_size'] : 'PDF'
         ];
     }
 }
@@ -46,10 +141,11 @@ if (!function_exists('gecmEnsureStudentFormsTable')) {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
 
             $defaults = gecmGetDefaultStudentForms();
-            $ins = $pdo->prepare("INSERT IGNORE INTO `student_section_forms` (`form_key`, `form_title`, `section_name`) VALUES (?, ?, ?)");
+            $ins = $pdo->prepare("INSERT INTO `student_section_forms` (`form_key`, `form_title`, `section_name`) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE `form_title` = VALUES(`form_title`), `section_name` = VALUES(`section_name`)");
             foreach ($defaults as $def) {
                 $ins->execute([$def['form_key'], $def['form_title'], $def['section_name']]);
             }
+            $pdo->prepare("DELETE FROM `student_section_forms` WHERE `form_key` = ?")->execute(['transcript_gtu_info_pdf']);
         } catch (Exception $e) {
             error_log('Student section forms table init error: ' . $e->getMessage());
         }

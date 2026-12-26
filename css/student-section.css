@@ -192,13 +192,20 @@
     position: absolute;
     top: calc(100% + 1px);
     right: 0;
+    left: auto;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     min-width: 280px;
+    max-width: calc(100vw - 24px);
     padding: 6px 0;
     z-index: 1000;
+}
+
+.student-more-dropdown.align-left {
+    left: 0;
+    right: auto;
 }
 
 .student-more-item.open .student-more-dropdown,
@@ -980,6 +987,8 @@
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
@@ -1113,12 +1122,14 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    flex: 1;
 }
 
 .student-pay-row {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex: 1;
     padding: 11px 14px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -1273,6 +1284,44 @@
     outline: none;
 }
 
+.student-row-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.student-row-actions .student-inline-pdf {
+    margin-left: 0;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.student-inline-pdf-pending,
+.student-row-actions .student-inline-pdf-pending {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+    background: #fff7ed;
+    color: #C2410C !important;
+    border: 1px solid #fdba74;
+    font-family: inherit;
+    cursor: not-allowed;
+}
+
+.student-inline-pdf-pending:hover,
+.student-inline-pdf-pending:focus-visible,
+.student-row-actions .student-inline-pdf-pending:hover,
+.student-row-actions .student-inline-pdf-pending:focus-visible {
+    background: #fff7ed;
+    color: #C2410C !important;
+    transform: none;
+}
+
 @media (max-width: 960px) {
     .student-pay-grid,
     .student-bus-steps {
@@ -1367,9 +1416,7 @@
     }
 
     .student-more-dropdown {
-        left: 0;
-        right: auto;
-        min-width: 250px;
+        min-width: 240px;
     }
 }
 
