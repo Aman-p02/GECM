@@ -259,7 +259,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
                         <label class="form-label" style="margin:0; font-weight:700;">Multiple Activity Photos (Gallery Slider)</label>
-                        <button type="button" id="act_clear_all_imgs" style="display:none; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">Delete All Images</button>
+                        <button type="button" id="act_clear_all_imgs" style="display:none; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">Delete All Slider Photos</button>
                     </div>
                     <div id="act_existing_gallery" style="display:none; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
                     <input type="file" name="gallery_files[]" id="act_gallery_files" class="form-control" accept="image/*" multiple>
@@ -324,9 +324,8 @@ function editActivity(data) {
     document.getElementById('act_url').value = data.external_url || '';
     document.getElementById('act_active').checked = (data.is_active == 1);
 
-    var hasAny = false;
+    var hasGallery = false;
     if (data.image_url) {
-        hasAny = true;
         var cp = document.getElementById('act_cover_preview');
         var ct = document.getElementById('act_cover_thumb');
         ct.src = (data.image_url.indexOf('http') === 0) ? data.image_url : '../' + data.image_url.replace(/^\/+/, '');
@@ -339,7 +338,7 @@ function editActivity(data) {
         } catch (e) { gal = []; }
     }
     if (Array.isArray(gal) && gal.length) {
-        hasAny = true;
+        hasGallery = true;
         var ex = document.getElementById('act_existing_gallery');
         ex.style.display = 'flex';
         gal.forEach(function(gPath) {
@@ -359,12 +358,12 @@ function editActivity(data) {
         });
     }
     var ca = document.getElementById('act_clear_all_imgs');
-    if (ca && hasAny) {
+    if (ca && hasGallery) {
         ca.style.display = 'inline-block';
         ca.onclick = function() {
             document.querySelectorAll('#act_existing_gallery input[name="keep_gallery[]"]').forEach(function(c){ c.checked = false; });
-            var ri = document.getElementById('act_remove_image');
-            if (ri) ri.checked = true;
+            var gf = document.getElementById('act_gallery_files');
+            if (gf && typeof gf._resetMultiPicker === 'function') gf._resetMultiPicker();
         };
     }
     document.getElementById('activityModal').classList.add('active');

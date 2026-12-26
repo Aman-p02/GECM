@@ -405,10 +405,10 @@ require_once __DIR__ . '/includes/header.php';
                             $decEvt = is_array($editItem['gallery_images']) ? $editItem['gallery_images'] : json_decode($editItem['gallery_images'], true);
                             if (is_array($decEvt)) $editEvtGallery = $decEvt;
                         }
-                        if (!empty($editEvtGallery) || !empty($editItem['image_url'])):
+                        if (!empty($editEvtGallery)):
                         ?>
-                            <button type="button" onclick="var f=this.closest('form'); f.querySelectorAll('input[name=\'keep_gallery[]\']').forEach(function(c){c.checked=false;}); var rc=f.querySelector('input[name=\'remove_image\']'); if(rc){rc.checked=true;} var iu=document.getElementById('edit_image_url'); if(iu){iu.value='';}" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">
-                                <i class="fas fa-trash-alt"></i> Delete All Images
+                            <button type="button" onclick="var f=this.closest('form'); f.querySelectorAll('input[name=\'keep_gallery[]\']').forEach(function(c){c.checked=false;}); var gf=f.querySelector('input[name=\'gallery_files[]\']'); if(gf && typeof gf._resetMultiPicker==='function'){gf._resetMultiPicker();}" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-trash-alt"></i> Delete All Slider Photos
                             </button>
                         <?php endif; ?>
                     </div>

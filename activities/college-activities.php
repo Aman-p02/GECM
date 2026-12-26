@@ -25,59 +25,7 @@ if ($pdo) {
     }
 }
 
-// Fallback college activities if database has few
-if (empty($collegeEvents)) {
-    $collegeEvents = [
-        [
-            'id' => 1,
-            'title' => 'State Level Hackathon: Innovation Sprint 2026',
-            'event_date' => '2026-10-15',
-            'image_url' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'A premier 36-hour non-stop innovation hackathon bringing together over 300 engineering innovators across Gujarat to build software and hardware prototypes for Smart Governance, Agritech, and HealthTech.',
-            'view_url' => '#'
-        ],
-        [
-            'id' => 2,
-            'title' => 'Annual Technical Symposium: TechFest 2025',
-            'event_date' => '2025-09-20',
-            'image_url' => 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'Flagship inter-college technical symposium featuring 50+ competitions including Roborace, Drone Obstacle Race, Circuit Debugging, Paper Presentation, and Code Clash with massive student participation.',
-            'view_url' => '#'
-        ],
-        [
-            'id' => 3,
-            'title' => 'Annual Engineering Convocation Ceremony',
-            'event_date' => '2024-08-05',
-            'image_url' => 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'Graduation ceremony celebrating the passing out batch of engineers. Meritorious rank holders and departmental toppers were awarded gold medals and degree certificates by distinguished guests.',
-            'view_url' => '#'
-        ],
-        [
-            'id' => 4,
-            'title' => 'Prarambh: Annual Cultural & Youth Festival',
-            'event_date' => '2026-03-12',
-            'image_url' => 'https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'Vibrant 3-day multi-cultural celebration showcasing musical symphonies, theater, folk dance, fine arts, photography exhibitions, and literary debate competitions across the campus.',
-            'view_url' => '#'
-        ],
-        [
-            'id' => 5,
-            'title' => 'Annual Campus Athletics & Inter-Department Sports Meet',
-            'event_date' => '2025-02-18',
-            'image_url' => 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'Annual college sports championship organized by Gymkhana committee featuring cricket, football, volleyball, badminton, table tennis, and track & field tournaments.',
-            'view_url' => '#'
-        ],
-        [
-            'id' => 6,
-            'title' => 'National Blood Donation & Mega Health Awareness Camp',
-            'event_date' => '2024-01-26',
-            'image_url' => 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-            'description' => 'Organized jointly by NSS GEC Modasa unit and Red Cross Society. Faculty members, staff, and over 250 student volunteers donated blood to support community healthcare.',
-            'view_url' => '#'
-        ]
-    ];
-}
+// No hardcoded mock fallback data; show only real records from database
 
 // Collect available years
 $availableYears = [];

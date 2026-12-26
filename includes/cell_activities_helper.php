@@ -143,48 +143,7 @@ function getCellActivitiesFallbackData() {
         'ssip' => [],
         'dic' => [],
         'rusa' => [],
-        'gymkhana' => [
-            [
-                'id' => 401,
-                'category' => 'gymkhana',
-                'title' => 'Annual Inter-Department Sports Championship 2026',
-                'activity_date' => '2026-02-14',
-                'image_url' => 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Grand annual college athletic meet and inter-branch tournaments across Cricket, Football, Volleyball, Kabaddi, Badminton, Table Tennis, and Chess with over 600 student participants.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 402,
-                'category' => 'gymkhana',
-                'title' => 'GTU Zonal Inter-College Volleyball Tournament',
-                'activity_date' => '2025-10-08',
-                'image_url' => 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'GEC Modasa proudly hosted the GTU Ahmedabad-Gandhinagar Zone Inter-College Volleyball Tournament, with 16 engineering colleges competing in high-intensity matches.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 403,
-                'category' => 'gymkhana',
-                'title' => 'International Yoga Day & Campus Health Carnival',
-                'activity_date' => '2024-06-21',
-                'image_url' => 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Mass yoga demonstration, pranayama session, and fitness wellness challenge held at campus grounds promoting mental clarity, physical fitness, and holistic lifestyle for students and faculty.',
-                'external_url' => '#'
-            ]
-        ],
+        'gymkhana' => [],
         'finishing_school' => [
             [
                 'id' => 501,
