@@ -47,6 +47,32 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </header>
 
+    <!-- Finishing School Overview -->
+    <section class="act-container" style="margin-top: 16px;" aria-label="About Finishing School">
+        <div class="ssip-about-card act-reveal">
+            <div class="ssip-about-card-head">
+                <div class="ssip-about-head-left">
+                    <span class="ssip-about-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 class="ssip-about-title">About Finishing School</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ssip-about-prose">
+                <p>
+                    Finishing School is an Employability Enhancement Initiative of the Education Department, Government of Gujarat for imparting training on Skill development for students of Higher and Technical Education to make them Industry-ready. The Knowledge Consortium of Gujarat established by the Department of Education, Government of Gujarat started Finishing School in the year of 2017.
+                </p>
+                <p>
+                    Finishing School has 4 components each of 25 hours. Component 1 &amp; 2 (Employability and Life Skill) and Component 3 &amp; 4 (Functional English and Comm.).
+                </p>
+                <p>
+                    GEC, Modasa has organized total 15 finishing school and utilized Grant of Rs. 497013/- from 2017-20. Total 495 Final and Pre Final Year student have taken training under the Finishing School from experts like Mrs. Sudha Shah, Mr. Maulik Shah, Dr. Riya Shah, Priti Zaveri, Shilpa Parmar etc.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- Toolbar Strip with Year Filter -->
     <div class="act-toolbar-strip act-reveal">
         <div class="act-toolbar-inner">
@@ -200,13 +226,19 @@ require_once __DIR__ . '/../includes/header.php';
             <?php endforeach; ?>
 
             <!-- Empty State Container -->
-            <div class="act-empty-state" id="emptyState" style="display: none;">
+            <div class="act-empty-state" id="emptyState" style="display: <?= empty($activities) ? 'block' : 'none' ?>;">
                 <i class="fas fa-calendar-times act-empty-icon"></i>
-                <h4 class="act-empty-title">No Activities Found</h4>
-                <p class="act-empty-desc">No finishing school activities match the selected year filter.</p>
-                <button type="button" class="btn btn-primary" id="emptyResetBtn" style="margin-top: 16px; padding: 8px 22px; font-size: 0.86rem; border-radius: 9999px;">
-                    <i class="fas fa-undo"></i> Show All Activities
-                </button>
+                <h4 class="act-empty-title"><?= empty($activities) ? 'No Activities Published Yet' : 'No Activities Found' ?></h4>
+                <p class="act-empty-desc">
+                    <?= empty($activities)
+                        ? 'Finishing School activities will appear here once added.'
+                        : 'No finishing school activities match the selected year filter.' ?>
+                </p>
+                <?php if (!empty($activities)): ?>
+                    <button type="button" class="btn btn-primary" id="emptyResetBtn" style="margin-top: 16px; padding: 8px 22px; font-size: 0.86rem; border-radius: 9999px;">
+                        <i class="fas fa-undo"></i> Show All Activities
+                    </button>
+                <?php endif; ?>
             </div>
         </div>
     </main>

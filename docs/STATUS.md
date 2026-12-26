@@ -171,3 +171,22 @@
 5. **Next (Phase 2 - Pending)**:
    - Add Day-wise, Month-wise, and Year-wise date breakdown filters to Super Admin analytics.
 
+---
+
+## Update: 2026-12-26 - Activities Data Sync, Deduplication & UI Consistency
+
+### Completed:
+1. **Gymkhana Activities Import (`activities/gymkhana-activities.php`, `cell_activities` category `gymkhana`)**:
+   - Fetched all 61 Gymkhana items from `https://gecmodasa.ac.in/activities/activities.php?type=Gymkhana+Activities` (`106` unique images initially downloaded).
+   - Identified and removed 2 duplicate entries (`source_id=774` duplicate of `728`, and `source_id=778` duplicate of `727`) along with `uploads/cell_activities/gymkhana/gymkhana_778_1.png`.
+   - Imported **59** unique Gymkhana activities (`53` with images totaling **105** unique MD5 images, `6` with whitespace empty media boxes) into `cell_activities` (`MISSING_FILES=0`, `REMAINING_DUPS=0`).
+   - Verified rendered `activities/gymkhana-activities.php` (`CARDS=59`, `WITH_IMG=53`, `EMPTY_DIV=6`).
+   - Cleared placeholder data (`12` DB rows + fallback arrays in `includes/cell_activities_helper.php`) for `finishing_school`, `wdc`, `uba`, and `anchor_nodal` so those pages start completely clean (`CARDS=0`).
+   - Added About Finishing School overview card to `activities/finishing-school-activities.php` and imported **14** official Finishing School activities (`23` unique MD5 images, `MISSING_FILES=0`, `REMAINING_DUPS=0`) from `gecmodasa.ac.in`.
+   - Imported Anchor Nodal activity (**1** item: *Anchor Nodal Project*, `3` unique MD5 images, `MISSING_FILES=0`, `REMAINING_DUPS=0`) into `cell_activities` (`category = 'anchor_nodal'`).
+   - Added WDC & UBA sub-navbar dropdowns (`About WDC`, `WDC Activities`, `About UBA`, `UBA Activities`) and both About sections (`Vision`, `Mission`, WDC `Objectives`, UBA overview + downloaded `uploads/cell_activities/uba/UBA.pdf`) in `activities/wdc-uba-activities.php`.
+2. **Departmental, Cell & Student Corner Refinements**:
+   - Verified department activities import (`HUB=275`), removed `77` intra-activity duplicate image refs/files (`REMAINING_DUPS=0`), and added year-wise filter, visible count, and solid View button (`departments/includes/activities-tab.php`, `departments/includes/activities.css`).
+   - Fixed activity modal layouts (`css/activities-hub.css`, `departments/includes/activities.css`) so media stays pinned at top while body text scrolls.
+   - Updated `css/grievance-portal.css` and `student-corner/hostel-admission.php` backgrounds to `#ffffff` and standardized button hover states.
+

@@ -247,8 +247,13 @@
     z-index: 3;
 }
 
-.dept-act-slider-prev { left: 10px; }
-.dept-act-slider-next { right: 10px; }
+.dept-act-slider-prev {
+    left: 10px;
+}
+
+.dept-act-slider-next {
+    right: 10px;
+}
 
 .dept-act-slider-counter {
     position: absolute;
@@ -419,6 +424,7 @@
         opacity: 0;
         transform: scale(0.98);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -649,15 +655,59 @@
 }
 
 /* Department Color Coordination */
-.dept-link-ce { color: #ea580c; background: #fff7ed; border-color: #fed7aa; }
-.dept-link-it { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
-.dept-link-me { color: #2563eb; background: #eff6ff; border-color: #bfdbfe; }
-.dept-link-civil { color: #ca8a04; background: #fefce8; border-color: #fef08a; }
-.dept-link-ee { color: #d97706; background: #fffbeb; border-color: #fde68a; }
-.dept-link-ec { color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe; }
-.dept-link-ae { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
-.dept-link-am { color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
-.dept-link-sh { color: #4f46e5; background: #eef2ff; border-color: #c7d2fe; }
+.dept-link-ce {
+    color: #ea580c;
+    background: #fff7ed;
+    border-color: #fed7aa;
+}
+
+.dept-link-it {
+    color: #15803d;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.dept-link-me {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.dept-link-civil {
+    color: #ca8a04;
+    background: #fefce8;
+    border-color: #fef08a;
+}
+
+.dept-link-ee {
+    color: #d97706;
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.dept-link-ec {
+    color: #7c3aed;
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+}
+
+.dept-link-ae {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.dept-link-am {
+    color: #0f766e;
+    background: #f0fdfa;
+    border-color: #99f6e4;
+}
+
+.dept-link-sh {
+    color: #4f46e5;
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
 
 .dept-link-ce:hover,
 .dept-link-it:hover,
