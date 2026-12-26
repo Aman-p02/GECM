@@ -77,8 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $branch_code = trim($_POST['branch_code'] ?? '');
         $deptInfo = findDepartment($branch_code, $departments);
 
-        if (!$deptInfo || empty($academic_year)) {
-            setFlashMessage('danger', 'Please select a valid Department and Academic Year.');
+        if (!$deptInfo || !preg_match('/^\d{4}-\d{2,4}$/', $academic_year)) {
+            setFlashMessage('danger', 'Please select a valid Department and enter Academic Year in YYYY-YY format (e.g. 2027-28).');
             header('Location: student-enrollment.php' . (!empty($branch_code) ? '?dept=' . urlencode($branch_code) : ''));
             exit;
         }
@@ -117,8 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
 
-        if (!$deptInfo || empty($academic_year) || $id <= 0) {
-            setFlashMessage('danger', 'Invalid record parameters.');
+        if (!$deptInfo || !preg_match('/^\d{4}-\d{2,4}$/', $academic_year) || $id <= 0) {
+            setFlashMessage('danger', 'Invalid record parameters. Please use YYYY-YY format for Academic Year (e.g. 2027-28).');
             header('Location: student-enrollment.php');
             exit;
         }
@@ -356,6 +356,30 @@ require_once __DIR__ . '/includes/header.php';
 
 </div>
 
+<?php
+$yearSuggestions = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19', '2017-18', '2016-17'];
+if ($pdo) {
+    try {
+        $stmtYrs = $pdo->query("SELECT DISTINCT academic_year FROM student_enrollments ORDER BY academic_year DESC");
+        if ($stmtYrs) {
+            foreach ($stmtYrs->fetchAll(PDO::FETCH_COLUMN) as $dbYr) {
+                if (!empty($dbYr) && !in_array($dbYr, $yearSuggestions, true)) {
+                    array_unshift($yearSuggestions, $dbYr);
+                }
+            }
+        }
+    } catch (Exception $e) {
+        // silent
+    }
+}
+rsort($yearSuggestions, SORT_NATURAL);
+?>
+<datalist id="enrollmentYearSuggestions">
+    <?php foreach ($yearSuggestions as $yrOpt): ?>
+        <option value="<?= htmlspecialchars($yrOpt) ?>">
+    <?php endforeach; ?>
+</datalist>
+
 <!-- Modal: Add Enrollment PDF -->
 <div class="modal-overlay" id="addEnrollmentModal">
     <div class="modal-dialog">
@@ -378,14 +402,20 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Academic Year <span class="required">*</span></label>
-                    <select name="academic_year" class="form-control" required>
-                        <option value="2025-26" selected>2025-26</option>
-                        <option value="2024-25">2024-25</option>
-                        <option value="2023-24">2023-24</option>
-                        <option value="2022-23">2022-23</option>
-                        <option value="2021-22">2021-22</option>
-                    </select>
+                    <label class="form-label" for="add_academic_year">Academic Year <span class="required">*</span></label>
+                    <input type="text"
+                           name="academic_year"
+                           id="add_academic_year"
+                           class="form-control"
+                           list="enrollmentYearSuggestions"
+                           placeholder="e.g. 2027-28"
+                           maxlength="20"
+                           pattern="\d{4}-\d{2,4}"
+                           title="Enter academic year like 2027-28 or 2026-27"
+                           required>
+                    <div style="font-size: 11.5px; color: #64748b; margin-top: 5px;">
+                        Type any academic year (e.g. 2027-28). New years automatically appear in the public Enrollment Details dropdown.
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -434,12 +464,18 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Academic Year <span class="required">*</span></label>
-                    <select name="academic_year" class="form-control" required>
-                        <?php foreach (['2025-26', '2024-25', '2023-24', '2022-23', '2021-22'] as $yr): ?>
-                            <option value="<?= $yr ?>" <?= ($editItem['academic_year'] === $yr) ? 'selected' : '' ?>><?= $yr ?></option>
-                        <?php endforeach; ?>
-                    </select>
+                    <label class="form-label" for="edit_academic_year">Academic Year <span class="required">*</span></label>
+                    <input type="text"
+                           name="academic_year"
+                           id="edit_academic_year"
+                           class="form-control"
+                           list="enrollmentYearSuggestions"
+                           value="<?= htmlspecialchars($editItem['academic_year']) ?>"
+                           placeholder="e.g. 2027-28"
+                           maxlength="20"
+                           pattern="\d{4}-\d{2,4}"
+                           title="Enter academic year like 2027-28 or 2026-27"
+                           required>
                 </div>
 
                 <div class="form-group">

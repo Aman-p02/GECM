@@ -2,8 +2,8 @@
    Student General Rules & Regulations Stylesheet
    100% Match with GECM Central Library & Department Design System:
    - Sticky top sub-navigation bar with #C2410C underline indicator
-   - .dept-page / .dept-container (1320px max-width, pure #ffffff background)
-   - .dept-about-hero + .dept-stats-strip on first tab
+   - .rules-page / .dept-container (1320px max-width, pure #ffffff background)
+   - .dept-about-hero on first tab
    - .lib-zones-grid, .lib-rules-grid, .dept-clean-table, .dept-reveal
    - Full mobile responsiveness (horizontal scroll nav, 1-col grids, mobile marks cards)
    ========================================================================== */
@@ -21,7 +21,7 @@
     --dept-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.dept-page {
+.rules-page {
     font-family: var(--dept-font-body);
     background-color: #ffffff;
     color: var(--dept-body);
@@ -173,7 +173,7 @@
    ========================================================================== */
 .dept-about-hero {
     padding-top: 4px;
-    margin-bottom: 48px;
+    margin-bottom: 34px;
 }
 
 .dept-kicker {
@@ -203,41 +203,8 @@
     color: var(--dept-body);
     line-height: 1.65;
     max-width: 780px;
-    margin: 0 0 36px;
+    margin: 0;
     font-weight: 400;
-}
-
-.dept-stats-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--dept-border);
-    padding-top: 28px;
-    gap: 28px;
-}
-
-.dept-stat-item {
-    display: flex;
-    flex-direction: column;
-}
-
-.dept-stat-num {
-    font-family: var(--dept-font-display);
-    font-size: 2.35rem;
-    font-weight: 700;
-    color: #111111;
-    line-height: 1;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
-}
-
-.dept-stat-label {
-    font-family: var(--dept-font-body);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dept-muted);
-    line-height: 1.4;
 }
 
 /* ==========================================================================
@@ -545,18 +512,16 @@
     color: #111111;
 }
 
-/* ==========================================================================
-   Scroll Reveal System
-   ========================================================================== */
+/* Visible by default so content never gets stuck invisible */
 .dept-reveal {
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dept-reveal.is-revealed {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
 }
 
 /* ==========================================================================
@@ -569,11 +534,6 @@
 
     .dept-main-content {
         padding: 30px 0 0;
-    }
-
-    .dept-stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
     }
 
     .lib-zones-grid {
@@ -594,10 +554,6 @@
 
     .rules-nav-text::after {
         bottom: -13px;
-    }
-
-    .dept-stat-num {
-        font-size: 1.9rem;
     }
 
     .lib-zones-grid,

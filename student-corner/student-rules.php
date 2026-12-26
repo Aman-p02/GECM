@@ -6,7 +6,7 @@ $extra_css = 'css/student-rules.css';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="dept-page" id="mainContent">
+<div class="rules-page" id="mainContent">
 
     <!-- Sticky Sub-Navigation Bar (Matching Central Library & Departments) -->
     <nav class="rules-subnav-bar" id="rulesSubNav" aria-label="Rules and Regulations Navigation">
@@ -40,7 +40,7 @@ require_once __DIR__ . '/../includes/header.php';
     <main class="dept-main-content">
         <div class="dept-container">
 
-            <!-- TAB 1: STUDY & DISCIPLINE (WITH HERO & STATS STRIP) -->
+            <!-- TAB 1: STUDY & DISCIPLINE (WITH HERO) -->
             <section class="dept-tab-pane active" id="tab-discipline" role="tabpanel">
                 <div class="dept-about-hero dept-reveal">
                     <span class="dept-kicker">STUDENT CORNER</span>
@@ -48,25 +48,6 @@ require_once __DIR__ . '/../includes/header.php';
                     <p class="dept-tagline">
                         Official institutional code of conduct, attendance criteria, Gujarat Technological University (GTU) evaluation norms, grading system, and detention rules.
                     </p>
-
-                    <div class="dept-stats-strip">
-                        <div class="dept-stat-item">
-                            <span class="dept-stat-num">75%</span>
-                            <span class="dept-stat-label">MIN MANDATORY ATTENDANCE</span>
-                        </div>
-                        <div class="dept-stat-item">
-                            <span class="dept-stat-num">70 / 30</span>
-                            <span class="dept-stat-label">THEORY EXTERNAL / MID-SEM</span>
-                        </div>
-                        <div class="dept-stat-item">
-                            <span class="dept-stat-num">50</span>
-                            <span class="dept-stat-label">PRACTICAL MARKS (20+30)</span>
-                        </div>
-                        <div class="dept-stat-item">
-                            <span class="dept-stat-num">Max 4</span>
-                            <span class="dept-stat-label">PENDING BACKLOGS (FF)</span>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="dept-section-header dept-reveal">

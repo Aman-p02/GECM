@@ -1,10 +1,18 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/upload_helper.php';
+require_once __DIR__ . '/../includes/student_forms_helper.php';
 checkAdminAuth();
 
 $pdo = getDBConnection();
 $editItem = null;
+gecmEnsureStudentFormsTable($pdo);
+
+if (empty($_SESSION['student_chapters_pdf_csrf'])) {
+    $_SESSION['student_chapters_pdf_csrf'] = bin2hex(random_bytes(32));
+}
+$chapterPdfCsrf = $_SESSION['student_chapters_pdf_csrf'];
+$chapterPdfKeys = ['chapter_iste_list_pdf'];
 
 // Self-healing database table setup
 if ($pdo) {
@@ -94,6 +102,110 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         setFlashMessage('success', 'Student Chapter updated successfully!');
         header('Location: student-chapters.php');
         exit;
+    } elseif ($action === 'upload_chapter_pdf' || $action === 'remove_chapter_pdf') {
+        $submittedCsrf = (string)($_POST['csrf_token'] ?? '');
+        if ($submittedCsrf === '' || !hash_equals($chapterPdfCsrf, $submittedCsrf)) {
+            setFlashMessage('danger', 'Invalid security token. Please refresh and try again.');
+            header('Location: student-chapters.php');
+            exit;
+        }
+
+        $formKey = trim((string)($_POST['form_key'] ?? ''));
+        if (!in_array($formKey, $chapterPdfKeys, true)) {
+            setFlashMessage('danger', 'Invalid chapter PDF selection.');
+            header('Location: student-chapters.php');
+            exit;
+        }
+
+        $uploadDir = __DIR__ . '/../uploads/student_forms/';
+
+        if ($action === 'upload_chapter_pdf') {
+            $file = $_FILES['pdf_file'] ?? null;
+            if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                setFlashMessage('danger', 'Please select a valid PDF file to upload.');
+                header('Location: student-chapters.php');
+                exit;
+            }
+
+            $origName = basename((string)($file['name'] ?? 'list.pdf'));
+            if (strtolower(pathinfo($origName, PATHINFO_EXTENSION)) !== 'pdf') {
+                setFlashMessage('danger', 'Only PDF (.pdf) files are allowed.');
+                header('Location: student-chapters.php');
+                exit;
+            }
+
+            if ((int)($file['size'] ?? 0) > 15 * 1024 * 1024) {
+                setFlashMessage('danger', 'PDF file exceeds the maximum limit of 15 MB.');
+                header('Location: student-chapters.php');
+                exit;
+            }
+
+            $fh = @fopen($file['tmp_name'], 'rb');
+            $magic = $fh ? fread($fh, 5) : '';
+            if ($fh) fclose($fh);
+            if ($magic !== '%PDF-') {
+                setFlashMessage('danger', 'Uploaded file does not have a valid PDF signature.');
+                header('Location: student-chapters.php');
+                exit;
+            }
+
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+            $htaccessPath = $uploadDir . '.htaccess';
+            if (!file_exists($htaccessPath)) {
+                file_put_contents($htaccessPath, "Options -Indexes -ExecCGI\n<FilesMatch \"\\.(php|phtml|php3|php4|php5|php7|php8|phar|cgi|pl|py|sh|exe)$\">\n    Require all denied\n</FilesMatch>\n");
+            }
+
+            $stmtPrev = $pdo->prepare("SELECT `file_path` FROM `student_section_forms` WHERE `form_key` = ?");
+            $stmtPrev->execute([$formKey]);
+            $prevRow = $stmtPrev->fetch(PDO::FETCH_ASSOC);
+
+            $safeFilename = $formKey . '_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.pdf';
+            if (!move_uploaded_file($file['tmp_name'], $uploadDir . $safeFilename)) {
+                setFlashMessage('danger', 'Could not save uploaded PDF to server.');
+                header('Location: student-chapters.php');
+                exit;
+            }
+
+            $bytes = (int)($file['size'] ?? 0);
+            $sizeStr = ($bytes >= 1048576) ? number_format($bytes / 1048576, 2) . ' MB' : max(1, (int)round($bytes / 1024)) . ' KB';
+            $relPath = 'uploads/student_forms/' . $safeFilename;
+
+            $pdo->prepare("UPDATE `student_section_forms` SET `file_path` = ?, `file_size` = ?, `original_name` = ? WHERE `form_key` = ?")
+                ->execute([$relPath, $sizeStr, $origName, $formKey]);
+
+            if ($prevRow && !empty($prevRow['file_path'])) {
+                $oldBase = basename((string)$prevRow['file_path']);
+                if ($oldBase !== '' && $oldBase !== $safeFilename && is_file($uploadDir . $oldBase)) {
+                    @unlink($uploadDir . $oldBase);
+                }
+            }
+
+            setFlashMessage('success', 'Chapter Enrolled Students List PDF uploaded successfully!');
+            header('Location: student-chapters.php');
+            exit;
+        }
+
+        if ($action === 'remove_chapter_pdf') {
+            $stmtPrev = $pdo->prepare("SELECT `file_path` FROM `student_section_forms` WHERE `form_key` = ?");
+            $stmtPrev->execute([$formKey]);
+            $prevRow = $stmtPrev->fetch(PDO::FETCH_ASSOC);
+
+            $pdo->prepare("UPDATE `student_section_forms` SET `file_path` = NULL, `file_size` = NULL, `original_name` = NULL WHERE `form_key` = ?")
+                ->execute([$formKey]);
+
+            if ($prevRow && !empty($prevRow['file_path'])) {
+                $oldBase = basename((string)$prevRow['file_path']);
+                if ($oldBase !== '' && is_file($uploadDir . $oldBase)) {
+                    @unlink($uploadDir . $oldBase);
+                }
+            }
+
+            setFlashMessage('info', 'Chapter PDF removed.');
+            header('Location: student-chapters.php');
+            exit;
+        }
     }
 }
 
@@ -246,6 +358,82 @@ require_once __DIR__ . '/includes/header.php';
                     </td>
                 </tr>
                 <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<?php
+$chapterFormsMap = gecmGetStudentFormsMap($pdo);
+?>
+<div class="admin-card" style="margin-top: 24px;">
+    <div class="card-top">
+        <div class="card-title-group">
+            <h2 class="card-title"><i class="fas fa-file-pdf" style="color: #C2410C; margin-right: 6px;"></i> Chapter Enrolled Students List (PDF)</h2>
+            <p style="font-size: 13.5px; color: #64748b; margin: 4px 0 0 0;">
+                Upload official PDF lists (e.g., List of student Enrolled for ISTE Chapter). Uploaded PDFs automatically appear on the Student Chapters page.
+            </p>
+        </div>
+        <a href="../student-corner/student-chapters" target="_blank" class="btn-secondary">
+            <i class="fas fa-external-link-alt"></i> View Student Chapters Page
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Document Title</th>
+                    <th>Chapter</th>
+                    <th>Current PDF Status</th>
+                    <th style="min-width: 320px;">Upload / Replace PDF</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($chapterPdfKeys as $cKey):
+                    $cForm = $chapterFormsMap[$cKey] ?? null;
+                    if (!$cForm) continue;
+                    $hasPdf = !empty($cForm['file_path']) && is_file(__DIR__ . '/../' . ltrim((string)$cForm['file_path'], '/'));
+                ?>
+                    <tr>
+                        <td><strong><?= htmlspecialchars($cForm['form_title']) ?></strong></td>
+                        <td><span class="badge badge-secondary"><?= htmlspecialchars($cForm['section_name']) ?></span></td>
+                        <td>
+                            <?php if ($hasPdf): ?>
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <span class="badge badge-success">Uploaded</span>
+                                    <a href="../<?= htmlspecialchars(ltrim((string)$cForm['file_path'], '/')) ?>" target="_blank" rel="noopener noreferrer" class="btn-table-action" title="View PDF">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </a>
+                                    <form method="POST" action="student-chapters.php" style="display: inline;" onsubmit="return confirm('Remove this chapter PDF?');">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($chapterPdfCsrf) ?>">
+                                        <input type="hidden" name="action" value="remove_chapter_pdf">
+                                        <input type="hidden" name="form_key" value="<?= htmlspecialchars($cKey) ?>">
+                                        <button type="submit" class="btn-table-action btn-delete" title="Remove PDF">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <?php if (!empty($cForm['original_name'])): ?>
+                                    <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;"><?= htmlspecialchars($cForm['original_name']) ?></div>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <span class="badge badge-secondary">Not Uploaded</span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <form method="POST" action="student-chapters.php" enctype="multipart/form-data" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($chapterPdfCsrf) ?>">
+                                <input type="hidden" name="action" value="upload_chapter_pdf">
+                                <input type="hidden" name="form_key" value="<?= htmlspecialchars($cKey) ?>">
+                                <input type="file" name="pdf_file" accept=".pdf,application/pdf" required class="form-control" style="flex: 1; min-width: 190px; padding: 6px 8px; font-size: 12.5px;">
+                                <button type="submit" class="btn-primary" style="padding: 8px 14px; font-size: 13px;">
+                                    <i class="fas fa-upload"></i> <?= $hasPdf ? 'Replace' : 'Upload' ?>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>

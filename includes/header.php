@@ -285,14 +285,14 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
                 <!-- Student Corner Dropdown -->
                 <li class="hdr-nav-item has-dropdown">
                     <a href="javascript:void(0);"
-                       class="hdr-nav-link <?= in_array($active_page, ['student-section', 'student_section', 'student-rules', 'enrollment-details', 'scholarships', 'education-verification', 'grievance-portal', 'hostel-admission']) ? 'active is-active' : '' ?>">
+                       class="hdr-nav-link <?= in_array($active_page, ['student-section', 'student_section', 'student-rules', 'student-chapters', 'enrollment-details', 'scholarships', 'education-verification', 'grievance-portal', 'hostel-admission']) ? 'active is-active' : '' ?>">
                         <span class="hdr-nav-text">Student Corner</span> <i class="fas fa-chevron-down hdr-arrow"></i>
                     </a>
                     <div class="hdr-dropdown">
                         <ul class="hdr-dd-list">
                             <li><a href="<?= $root_path ?>student-corner/student-section" class="hdr-dd-link <?= ($active_page === 'student-section') ? 'is-active active' : '' ?>">Student Section</a></li>
                             <li><a href="<?= $root_path ?>student-corner/student-rules" class="hdr-dd-link <?= ($active_page === 'student-rules') ? 'is-active active' : '' ?>">General Rules &amp; Regulations</a></li>
-                            <li><a href="javascript:void(0);" class="hdr-dd-link">Student Chapters &amp; Clubs</a></li>
+                            <li><a href="<?= $root_path ?>student-corner/student-chapters" class="hdr-dd-link <?= ($active_page === 'student-chapters') ? 'is-active active' : '' ?>">Student Chapters &amp; Clubs</a></li>
                             <li><a href="<?= $root_path ?>student-corner/enrollment-details" class="hdr-dd-link <?= ($active_page === 'enrollment-details') ? 'is-active active' : '' ?>">Enrollment Details</a></li>
                             <li><a href="<?= $root_path ?>student-corner/scholarships" class="hdr-dd-link <?= ($active_page === 'scholarships') ? 'is-active active' : '' ?>">Scholarships</a></li>
                             <li><a href="https://www.students.gtu.ac.in/Default.aspx" target="_blank" rel="noopener noreferrer" class="hdr-dd-link">Grade History Card</a></li>

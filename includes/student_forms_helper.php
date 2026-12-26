@@ -105,6 +105,15 @@ if (!function_exists('gecmGetDefaultStudentForms')) {
                 'file_size' => null,
                 'original_name' => null,
                 'updated_at' => null
+            ],
+            'chapter_iste_list_pdf' => [
+                'form_key' => 'chapter_iste_list_pdf',
+                'form_title' => 'List of Student Enrolled for ISTE Chapter',
+                'section_name' => 'Student Chapters (ISTE)',
+                'file_path' => null,
+                'file_size' => null,
+                'original_name' => null,
+                'updated_at' => null
             ]
         ];
     }
@@ -145,7 +154,7 @@ if (!function_exists('gecmEnsureStudentFormsTable')) {
             foreach ($defaults as $def) {
                 $ins->execute([$def['form_key'], $def['form_title'], $def['section_name']]);
             }
-            $pdo->prepare("DELETE FROM `student_section_forms` WHERE `form_key` = ?")->execute(['transcript_gtu_info_pdf']);
+            $pdo->exec("DELETE FROM `student_section_forms` WHERE `form_key` IN ('transcript_gtu_info_pdf', 'chapter_iei_mech_list_pdf', 'chapter_iei_civil_list_pdf')");
         } catch (Exception $e) {
             error_log('Student section forms table init error: ' . $e->getMessage());
         }

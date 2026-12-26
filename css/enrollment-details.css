@@ -1,160 +1,190 @@
-/**
- * GEC MODASA - Student Enrollment Summary Stylesheet
- */
+/* ==========================================================================
+   Student Enrollment Summary Stylesheet
+   Matches unified GECM theme:
+   - Pure #ffffff seamless background throughout
+   - Institutional Orange accent (#C2410C)
+   - White cards with subtle lift hover, zero bright blue/box clutter
+   - Responsive mobile-first pills, search bar & 3->2->1 column branch grid
+   ========================================================================== */
 
 :root {
-    --enr-primary: #009dff;
-    --enr-primary-dark: #0077c2;
-    --enr-primary-light: #e0f2fe;
-    --enr-navy: #0f172a;
-    --enr-slate: #1e293b;
+    --enr-accent: #C2410C;
+    --enr-accent-tint: #fff7ed;
+    --enr-accent-border: #ffedd5;
+    --enr-ink: #0f172a;
+    --enr-body: #334155;
     --enr-muted: #64748b;
     --enr-border: #e2e8f0;
-    --enr-bg-card: #ffffff;
-    --enr-bg-subtle: #f8fafc;
-    --enr-pdf-red: #e11d48;
 }
 
-/* Page Container */
 .enrollment-page {
     width: 100%;
     min-height: 80vh;
-    background: #f8fafc;
-    color: var(--enr-slate);
+    background: #ffffff;
+    color: var(--enr-body);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    padding-bottom: 60px;
+    padding-bottom: 72px;
 }
 
-/* Simple Page Header (Clean Light Theme) */
+.enrollment-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Page Hero Header (Seamless Pure White)
+   ========================================================================== */
 .enrollment-page-header {
     background: #ffffff;
-    border-bottom: 1px solid var(--enr-border);
-    padding: 24px 0;
-    margin-bottom: 28px;
+    padding: 36px 0 24px;
+    margin-bottom: 8px;
+}
+
+.enr-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--enr-accent);
+    margin-bottom: 10px;
 }
 
 .enrollment-page-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
     color: #000000;
-    margin: 0;
+    margin: 0 0 10px;
     line-height: 1.15;
     letter-spacing: -0.025em;
 }
 
-/* Quick Bar & Filters */
+.enr-lead {
+    font-size: 0.99rem;
+    line-height: 1.65;
+    color: var(--enr-muted);
+    max-width: 780px;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Modern Segmented Toolbar (Program Tabs + Year Dropdown)
+   ========================================================================== */
 .enrollment-filter-bar {
     max-width: 1320px;
     margin: 0 auto 28px;
-    padding: 0 20px;
-    position: relative;
-    z-index: 2;
+    padding: 0 32px;
+    box-sizing: border-box;
 }
 
 .enrollment-filter-card {
-    background: #ffffff;
+    background: #f8fafc;
     border: 1px solid var(--enr-border);
     border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 12px;
 }
 
-.enrollment-pills {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+.enr-segmented {
+    display: inline-flex;
+    align-items: center;
+    background: #eef2f6;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.enr-seg-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+}
+
+.enr-seg-btn:hover {
+    color: var(--enr-ink);
+}
+
+.enr-seg-btn.is-active {
+    background: #ffffff;
+    color: var(--enr-accent);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.enr-year-select-wrap {
+    position: relative;
+    display: inline-flex;
     align-items: center;
 }
 
-.enr-pill-btn {
+.enr-select-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--enr-accent);
+    font-size: 0.84rem;
+    pointer-events: none;
+}
+
+.enr-year-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 38px;
+    padding: 0 34px 0 34px;
+    border-radius: 8px;
     border: 1px solid var(--enr-border);
     background: #ffffff;
-    color: var(--enr-slate);
-    padding: 7px 16px;
-    border-radius: 999px;
+    color: var(--enr-ink);
+    font-family: inherit;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.enr-pill-btn:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: var(--enr-primary);
-}
-
-.enr-pill-btn.is-active {
-    background: var(--enr-primary);
-    color: #ffffff;
-    border-color: var(--enr-primary);
-    box-shadow: 0 2px 8px rgba(0, 157, 255, 0.35);
-}
-
-.enr-search-wrap {
-    position: relative;
-    min-width: 260px;
-}
-
-.enr-search-wrap i {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #94a3b8;
-    font-size: 0.85rem;
-}
-
-.enr-search-input {
-    width: 100%;
-    padding: 8px 14px 8px 34px;
-    border-radius: 8px;
-    border: 1px solid var(--enr-border);
-    font-size: 0.85rem;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s ease;
 }
 
-.enr-search-input:focus {
-    border-color: var(--enr-primary);
-    box-shadow: 0 0 0 3px rgba(0, 157, 255, 0.15);
+.enr-year-select:focus {
+    border-color: var(--enr-accent);
 }
 
-/* Main Content Layout */
-.enrollment-container {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 20px;
+.enr-select-chevron {
+    position: absolute;
+    right: 12px;
+    color: #64748b;
+    font-size: 0.72rem;
+    pointer-events: none;
 }
 
-/* Year Section Block */
+/* ==========================================================================
+   Academic Year Section Cards
+   ========================================================================== */
 .enrollment-year-block {
     background: #ffffff;
     border: 1px solid var(--enr-border);
-    border-radius: 14px;
-    margin-bottom: 32px;
+    border-radius: 10px;
+    margin-bottom: 24px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.enrollment-year-block:hover {
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .enrollment-year-header {
-    background: linear-gradient(to right, #f8fafc, #ffffff);
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--enr-border);
+    background: #ffffff;
+    padding: 18px 24px;
+    border-bottom: 1px solid #f1f5f9;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -167,224 +197,246 @@
     align-items: center;
     gap: 12px;
     margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--enr-navy);
+    color: var(--enr-ink);
 }
 
-.enrollment-year-title i {
-    color: var(--enr-primary);
-    font-size: 1.1rem;
+.enr-year-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--enr-accent-tint);
+    border: 1px solid var(--enr-accent-border);
+    color: var(--enr-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
 }
 
 .enrollment-year-badge {
-    background: #e0f2fe;
-    color: #0369a1;
-    font-size: 0.78rem;
+    background: var(--enr-accent-tint);
+    color: var(--enr-accent);
+    border: 1px solid var(--enr-accent-border);
+    font-size: 0.74rem;
     font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid #bae6fd;
 }
 
-/* Branch Grid */
+/* Branch Cards Grid */
 .enrollment-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    padding: 24px;
+    padding: 20px 24px 24px;
 }
 
-/* Branch PDF Card */
 .enr-branch-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid var(--enr-border);
+    border-radius: 8px;
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 14px;
     text-decoration: none;
     color: inherit;
-    transition: all 0.22s ease-in-out;
-    position: relative;
-    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.enr-branch-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: var(--enr-primary);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.enr-branch-card:hover {
-    border-color: #38bdf8;
+.enr-branch-card:not(.is-pending):hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 157, 255, 0.12);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.1);
 }
 
-.enr-branch-card:hover::before {
-    opacity: 1;
+.enr-branch-card.is-pending {
+    cursor: default;
 }
 
 .enr-card-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    margin-bottom: 12px;
 }
 
 .enr-card-icon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 8px;
-    background: #f1f5f9;
-    color: var(--enr-primary);
+    background: var(--enr-accent-tint);
+    border: 1px solid var(--enr-accent-border);
+    color: var(--enr-accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     flex-shrink: 0;
-    transition: all 0.2s ease;
-}
-
-.enr-branch-card:hover .enr-card-icon {
-    background: #e0f2fe;
-    color: var(--enr-primary-dark);
 }
 
 .enr-card-meta {
     flex: 1;
+    min-width: 0;
 }
 
 .enr-branch-name {
-    font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.96rem;
     font-weight: 700;
-    color: #1e293b;
-    line-height: 1.35;
-    margin: 0;
+    color: var(--enr-ink);
+    line-height: 1.38;
+    margin: 0 0 4px;
 }
 
-/* Action Footer of Branch Card */
+.enr-program-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--enr-muted);
+    background: #f8fafc;
+    border: 1px solid var(--enr-border);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
 .enr-card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 10px;
-    border-top: 1px dashed #f1f5f9;
-    font-size: 0.82rem;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
 }
 
-.enr-pdf-label {
+.enr-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 6px;
+    background: var(--enr-accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.18s ease;
+}
+
+.enr-branch-card:not(.is-pending):hover .enr-pdf-btn {
+    background: #009dff;
+}
+
+.enr-pdf-pending {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--enr-pdf-red);
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--enr-accent-tint);
+    border: 1px solid #fdba74;
+    color: var(--enr-accent);
+    font-size: 0.78rem;
     font-weight: 600;
 }
 
-.enr-open-icon {
-    color: #94a3b8;
-    font-size: 0.8rem;
-    transition: transform 0.2s, color 0.2s;
-}
-
-.enr-branch-card:hover .enr-open-icon {
-    color: var(--enr-primary);
-    transform: translate(2px, -2px);
-}
-
-/* Empty State */
+/* Search Empty State */
 .enr-empty-state {
+    display: none;
     background: #ffffff;
     border: 1px solid var(--enr-border);
-    border-radius: 12px;
-    padding: 60px 24px;
+    border-radius: 10px;
+    padding: 44px 20px;
     text-align: center;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     margin-bottom: 24px;
 }
 
-.enr-empty-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #94a3b8;
-    font-size: 26px;
+.enr-empty-state.is-visible {
+    display: block;
 }
 
 .enr-empty-title {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--enr-slate);
-    margin: 0 0 8px;
+    color: var(--enr-ink);
+    margin: 0 0 6px;
 }
 
 .enr-empty-text {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--enr-muted);
-    margin: 0 auto;
-    max-width: 500px;
-    line-height: 1.55;
+    margin: 0;
 }
 
-/* Institutional Note Banner */
-.enrollment-info-note {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin-top: 24px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    font-size: 0.88rem;
-    color: #1e40af;
-    line-height: 1.5;
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .enrollment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.enrollment-info-note i {
-    font-size: 1.25rem;
-    color: #2563eb;
-    margin-top: 2px;
-    flex-shrink: 0;
-}
-
-/* Responsive Breakpoints */
 @media (max-width: 768px) {
-    .enrollment-page-header {
-        padding: 18px 0;
-        margin-bottom: 20px;
+    .enrollment-page {
+        padding-bottom: 52px;
     }
 
+    .enrollment-container,
     .enrollment-filter-bar {
         padding: 0 16px;
-        margin-bottom: 20px;
+    }
+
+    .enrollment-page-header {
+        padding: 24px 0 18px;
     }
 
     .enrollment-filter-card {
         flex-direction: column;
         align-items: stretch;
+        padding: 12px;
+        gap: 10px;
     }
 
-    .enr-search-wrap {
+    .enr-segmented {
         width: 100%;
+        display: flex;
+    }
+
+    .enr-seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 9px 8px;
+        font-size: 0.84rem;
+    }
+
+    .enr-year-select-wrap,
+    .enr-year-select {
+        width: 100%;
+        height: 42px;
+    }
+
+    .enrollment-year-header {
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    .enrollment-year-title {
+        font-size: 1.04rem;
     }
 
     .enrollment-grid {
         grid-template-columns: 1fr;
-        padding: 16px;
+        padding: 14px 16px 16px;
         gap: 12px;
+    }
+
+    .enr-branch-card {
+        padding: 14px 16px;
     }
 }
