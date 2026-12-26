@@ -68,7 +68,7 @@ include_once __DIR__ . '/../includes/header.php';
                         <i class="fa-solid fa-bullseye" style="color: #e05638;"></i> Key Contributions:
                     </div>
                     <div class="dev-contributions-desc">
-                        Engineered the Global UI/UX System, Main Navigation, and responsive architecture across all 9 Engineering Departments, Academics, Administration, About &amp; Mandatory Disclosure, Library module, Hostel &amp; Mess and Activities. Built dynamic PHP/MySQL Admin CMS workflows and implemented a Cache-Aside layer with event-driven invalidation and stale fallback for high-traffic resilience.
+                        Engineered the Global UI/UX System, Main Navigation, and responsive architecture across all 9 Engineering Departments, Academics, Administration, About &amp; Mandatory Disclosure, Library module, Hostel &amp; Mess, and Activities. Led complete institutional data population and curation across the entire website, and built dynamic PHP/MySQL Admin CMS workflows with a Cache-Aside layer featuring event-driven invalidation and stale fallback for high-traffic resilience.
                     </div>
 
                     <div class="dev-tech-heading">
