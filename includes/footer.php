@@ -3,67 +3,88 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col about-col">
-                    <div class="footer-logo-container">
+                    <a href="<?= ($root_path ?? '') ?>" class="footer-logo-container">
                         <div class="footer-logo-bg">
-                            <img src="<?= $root_path ?? '' ?>logos/logo.png" alt="Logo" class="footer-logo">
+                            <img src="<?= $root_path ?? '' ?>logos/logo.png" alt="GEC Modasa Logo" class="footer-logo">
                         </div>
-                        <span class="footer-logo-text">GEC Modasa, Gujarat</span>
-                    </div>
-                    <p>Government Engineering College, Modasa aims to impart quality technical education and foster
-                        holistic development of students to meet the global challenges.</p>
-                    <div class="social-links footer-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <div class="footer-brand-text">
+                            <span class="footer-logo-text">GEC Modasa</span>
+                            <span class="footer-logo-sub">Government of Gujarat · Est. 1984</span>
+                        </div>
+                    </a>
+                    <p class="footer-about-desc">
+                        Government Engineering College, Modasa aims to impart quality technical education and foster holistic development of students to meet global engineering challenges.
+                    </p>
+                    <div class="footer-socials" aria-label="Official Social Links">
+                        <a href="#" aria-label="Facebook" title="Facebook">
+                            <img src="<?= $root_path ?? '' ?>logos/social/facebook.svg" alt="" width="36" height="36" loading="lazy">
+                        </a>
+                        <a href="#" aria-label="Twitter" title="Twitter">
+                            <img src="<?= $root_path ?? '' ?>logos/social/twitter.svg" alt="" width="36" height="36" loading="lazy">
+                        </a>
+                        <a href="#" aria-label="Instagram" title="Instagram">
+                            <img src="<?= $root_path ?? '' ?>logos/social/instagram.svg" alt="" width="36" height="36" loading="lazy">
+                        </a>
+                        <a href="#" aria-label="LinkedIn" title="LinkedIn">
+                            <img src="<?= $root_path ?? '' ?>logos/social/linkedin.svg" alt="" width="36" height="36" loading="lazy">
+                        </a>
+                        <a href="#" aria-label="YouTube" title="YouTube">
+                            <img src="<?= $root_path ?? '' ?>logos/social/youtube.svg" alt="" width="36" height="36" loading="lazy">
+                        </a>
                     </div>
                 </div>
+
                 <div class="footer-col links-col">
-                    <h3>Quick Links</h3>
+                    <h3>Institute</h3>
                     <ul>
-                        <li><a href="<?= ($root_path ?? '') ?>about/overview"><i class="fas fa-angle-right"></i> About GECM</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>administration/principal"><i class="fas fa-angle-right"></i> Principal Profile</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>administration/council-of-heads"><i class="fas fa-angle-right"></i> Council of Heads</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>about/facilities"><i class="fas fa-angle-right"></i> Facilities</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>about/mandatory-disclosure"><i class="fas fa-angle-right"></i> Mandatory Disclosures</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>administration/committees?c=anti-ragging"><i class="fas fa-angle-right"></i> Anti-Ragging Committee</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>academics/admission"><i class="fas fa-angle-right"></i> Admissions</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>academics/courses"><i class="fas fa-angle-right"></i> Courses &amp; Intake</a></li>
-                        <li><a href="<?= ($root_path ?? '') ?>contact"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>about/overview">About GECM</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>administration/principal">Principal Profile</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>administration/council-of-heads">Council of Heads</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>about/facilities">Facilities</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>contact">Contact Us</a></li>
                     </ul>
                 </div>
+
+                <div class="footer-col links-col">
+                    <h3>Academics &amp; Portal</h3>
+                    <ul>
+                        <li><a href="<?= ($root_path ?? '') ?>academics/admission">Admissions</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>academics/courses">Courses &amp; Intake</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>about/mandatory-disclosure">Mandatory Disclosures</a></li>
+                        <li><a href="<?= ($root_path ?? '') ?>administration/committees?c=anti-ragging">Anti-Ragging Committee</a></li>
+                        <li><a href="<?= $root_path ?? '' ?>developers/">Developers Team</a></li>
+                    </ul>
+                </div>
+
                 <div class="footer-col contact-col">
-                    <h3>Contact Us</h3>
+                    <h3>Campus &amp; Location</h3>
                     <ul class="contact-list">
                         <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Shamlaji Road, Modasa,<br>Dist. Aravalli, Gujarat - 383315</span>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>Shamlaji Road, Modasa, Dist. Aravalli, Gujarat - 383315</span>
                         </li>
                         <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+91 2774 242631</span>
+                            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                            <a href="tel:+912774242631">+91 2774 242631</a>
                         </li>
                         <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>gec-modasa-dte@gujarat.gov.in</span>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:gec-modasa-dte@gujarat.gov.in">gec-modasa-dte@gujarat.gov.in</a>
                         </li>
                     </ul>
-                </div>
-                <div class="footer-col dev-col">
-                    <h3>Developers Team</h3>
-                    <ul>
-                        <li><a href="<?= $root_path ?? '' ?>developers/"><i class="fas fa-angle-right"></i> View Developers</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col map-col">
-                    <h3>Location</h3>
-                    <div class="map-container">
-                        <iframe
-                            src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                            width="100%" height="150" style="border:0; border-radius: 8px;" allowfullscreen=""
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            title="Government Engineering College Modasa Map"></iframe>
+                    <div class="footer-map-card">
+                        <div class="map-container">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                                width="100%" height="132" style="border:0; display:block;" allowfullscreen=""
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="Government Engineering College Modasa Map"></iframe>
+                        </div>
+                        <a href="https://maps.google.com/?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315"
+                           target="_blank" rel="noopener noreferrer" class="footer-map-link">
+                            <span>View Campus on Google Maps</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -72,9 +93,10 @@ $footerVisitorStats = function_exists('getSiteVisitorSummary') ? getSiteVisitorS
 $totalUniqueVisitors = (int)($footerVisitorStats['total_unique_visitors'] ?? 0);
 ?>
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> Government Engineering College, Modasa. All Rights Reserved. Designed for GEC Modasa.</p>
+                <p>&copy; <?php echo date('Y'); ?> Government Engineering College, Modasa. All Rights Reserved.</p>
                 <div class="footer-visitor-stat" title="Total unique devices visited">
-                    <span class="visitor-stat-label">Unique Visitors:</span>
+                    <span class="visitor-stat-dot" aria-hidden="true"></span>
+                    <span class="visitor-stat-label">Unique Visitors</span>
                     <span class="visitor-stat-value"><?php echo number_format($totalUniqueVisitors); ?></span>
                 </div>
             </div>
