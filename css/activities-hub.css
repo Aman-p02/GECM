@@ -425,8 +425,31 @@
 }
 
 .act-card-media.act-card-media--empty {
-    background: #ffffff;
-    border-bottom: none;
+    background-color: #f8fafc;
+    background-image:
+        radial-gradient(rgba(194, 65, 12, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #fffaf5 0%, #f8fafc 100%);
+    background-size: 16px 16px, 100% 100%;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.act-card-media.act-card-media--empty::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 68px;
+    height: 68px;
+    background: url("../logos/logo.png") center / contain no-repeat;
+    opacity: 0.14;
+    filter: grayscale(100%) contrast(1.05);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.act-card:hover .act-card-media.act-card-media--empty::after {
+    opacity: 0.22;
+    transform: scale(1.04);
 }
 
 .act-card-media img {

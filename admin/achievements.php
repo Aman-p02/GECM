@@ -115,7 +115,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Handle Multiple Gallery Images
         $galleryList = handleMultipleImageUpload('gallery_files', 'cell_activities');
-        $gallery_images = !empty($galleryList) ? json_encode(array_values(array_unique($galleryList))) : null;
+        $galleryList = array_values(array_unique(array_filter(array_map('trim', $galleryList))));
+        if ($photo_url === '' && !empty($galleryList)) {
+            $photo_url = $galleryList[0];
+        }
+        $gallery_images = !empty($galleryList) ? json_encode($galleryList) : null;
 
         try {
             $stmt = $pdo->prepare("
@@ -167,16 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmtOld = $pdo->prepare("SELECT * FROM cell_activities WHERE id = ?");
         $stmtOld->execute([$id]);
         $existing = $stmtOld->fetch(PDO::FETCH_ASSOC);
-
-        $photo_url = $existing['image_url'] ?? '';
-        if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
-            $uploadResult = handleImageUpload('image_file', 'cell_activities');
-            if ($uploadResult['success']) {
-                $photo_url = $uploadResult['path'];
-            }
-        } elseif (!empty($_POST['image_url'])) {
-            $photo_url = trim($_POST['image_url']);
-        }
+        $oldCover = trim((string)($existing['image_url'] ?? ''));
 
         // Existing gallery images
         $existingGallery = [];
@@ -187,17 +182,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        $removeCover = isset($_POST['remove_image']) && $_POST['remove_image'] === '1';
+        $submittedUrl = trim($_POST['image_url'] ?? '');
+        $coverCleared = $removeCover || ($oldCover !== '' && $submittedUrl === '');
+
         // Retain selected existing images
         $keptGallery = $_POST['keep_gallery'] ?? [];
+        if (!is_array($keptGallery)) $keptGallery = [];
         $finalGallery = array_values(array_intersect($existingGallery, $keptGallery));
+        if ($coverCleared && $oldCover !== '') {
+            $finalGallery = array_values(array_filter($finalGallery, function ($g) use ($oldCover) {
+                return trim((string)$g) !== $oldCover;
+            }));
+        }
 
         // Add newly uploaded gallery images
         $newUploaded = handleMultipleImageUpload('gallery_files', 'cell_activities');
         foreach ($newUploaded as $nu) {
             $finalGallery[] = $nu;
         }
+        $finalGallery = array_values(array_unique(array_filter(array_map('trim', $finalGallery))));
+        $gallery_images = !empty($finalGallery) ? json_encode($finalGallery) : null;
 
-        $gallery_images = !empty($finalGallery) ? json_encode(array_values(array_unique($finalGallery))) : null;
+        $photo_url = $oldCover;
+        if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+            $uploadResult = handleImageUpload('image_file', 'cell_activities');
+            if ($uploadResult['success']) {
+                $photo_url = $uploadResult['path'];
+            }
+        } elseif ($coverCleared) {
+            $photo_url = !empty($finalGallery) ? $finalGallery[0] : '';
+        } elseif ($submittedUrl !== '') {
+            $photo_url = $submittedUrl;
+        } else {
+            $photo_url = !empty($finalGallery) ? $finalGallery[0] : '';
+        }
 
         try {
             $stmtCheck = $pdo->prepare("SELECT id FROM cell_activities WHERE id = ?");
@@ -212,6 +231,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     WHERE id = ?
                 ");
                 $stmt->execute([$category, $title, $activity_date, $photo_url, $gallery_images, $description, $external_url, $display_order, $is_active, $patent_category, $patent_status, $faculty_name, $department, $pub_year, $id]);
+
+                $oldFiles = array_values(array_unique(array_filter(array_merge([$oldCover], $existingGallery))));
+                $newFiles = array_values(array_unique(array_filter(array_merge([$photo_url], $finalGallery))));
+                $removedFiles = array_diff($oldFiles, $newFiles);
+                foreach ($removedFiles as $rf) {
+                    if (strpos($rf, 'uploads/') === 0) {
+                        $refStmt = $pdo->prepare("SELECT COUNT(*) FROM cell_activities WHERE id != ? AND (image_url = ? OR gallery_images LIKE ?)");
+                        $refStmt->execute([$id, $rf, '%' . $rf . '%']);
+                        if ((int)$refStmt->fetchColumn() === 0) {
+                            gecmSafeDeleteUpload($rf);
+                        }
+                    }
+                }
             } else {
                 $stmt = $pdo->prepare("
                     INSERT INTO cell_activities 
@@ -794,7 +826,7 @@ require_once __DIR__ . '/includes/header.php';
                                 $isActive = !isset($row['is_active']) || $row['is_active'] == 1;
                                 $photoSrc = !empty($row['image_url']) 
                                     ? ((strpos($row['image_url'], 'http') === 0) ? htmlspecialchars($row['image_url']) : htmlspecialchars('../' . ltrim($row['image_url'], '/'))) 
-                                    : 'https://via.placeholder.com/80x50?text=Accolade';
+                                    : '';
                             ?>
                                 <tr data-status="<?= $isActive ? 'active' : 'inactive' ?>">
                                     <td style="font-weight: 600; color: #C2410C; font-size: 13px; white-space: nowrap;">
@@ -808,7 +840,11 @@ require_once __DIR__ . '/includes/header.php';
                                     </td>
                                     <td>
                                         <div style="position: relative; display: inline-block;">
-                                            <img src="<?= $photoSrc ?>" alt="Cover" style="width: 60px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;" onerror="this.src='https://via.placeholder.com/60x42?text=Achievement';">
+                                            <?php if ($photoSrc !== ''): ?>
+                                                <img src="<?= $photoSrc ?>" alt="Cover" style="width: 60px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;" onerror="this.style.display='none'">
+                                            <?php else: ?>
+                                                <div style="width: 60px; height: 42px; background: #f8fafc url('../logos/logo.png') center/22px no-repeat; border-radius: 4px; border: 1px solid #e2e8f0; opacity: 0.55;" title="No image"></div>
+                                            <?php endif; ?>
                                             <?php 
                                                 $gal = !empty($row['gallery_images']) ? (is_array($row['gallery_images']) ? $row['gallery_images'] : json_decode($row['gallery_images'], true)) : [];
                                                 $extraCount = is_array($gal) ? count($gal) : 0;
@@ -1022,7 +1058,7 @@ require_once __DIR__ . '/includes/header.php';
                         <label style="display:block; font-weight:600; margin-bottom:6px;">Primary Cover Image</label>
                         <input type="file" name="image_file" class="form-control" accept="image/*" style="width:100%; padding:6px 12px; border-radius:6px; border:1px solid #d1d5db;">
                         <small style="color: #64748b; display: block; margin-top: 4px;">Or enter primary image URL:</small>
-                        <input type="text" name="image_url" class="form-control" placeholder="images/hero_campus_1.jpg" style="width:100%; padding:7px 12px; border-radius:6px; border:1px solid #d1d5db; margin-top: 4px;">
+                        <input type="text" name="image_url" class="form-control" placeholder="Optional image URL / path" style="width:100%; padding:7px 12px; border-radius:6px; border:1px solid #d1d5db; margin-top: 4px;">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px;">
@@ -1139,35 +1175,48 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="form-group" style="margin-bottom: 16px;">
-                        <label style="display:block; font-weight:600; margin-bottom:6px;">Change Primary Cover Image</label>
+                        <label style="display:block; font-weight:600; margin-bottom:6px;">Primary Cover Image</label>
                         <?php if (!empty($editItem['image_url'])): ?>
-                            <div style="margin-bottom: 8px;">
-                                <img src="<?= (strpos($editItem['image_url'], 'http') === 0) ? htmlspecialchars($editItem['image_url']) : htmlspecialchars('../' . ltrim($editItem['image_url'], '/')) ?>" alt="Current Cover" style="width: 80px; height: 50px; border-radius: 4px; object-fit: cover; border: 1px solid #ddd;">
-                                <span style="font-size:12px; color:#64748b; margin-left:8px;">Current Primary Image</span>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                                    <img src="<?= (strpos($editItem['image_url'], 'http') === 0) ? htmlspecialchars($editItem['image_url']) : htmlspecialchars('../' . ltrim($editItem['image_url'], '/')) ?>" alt="Current Cover" style="width: 72px; height: 46px; border-radius: 4px; object-fit: cover; border: 1px solid #ddd; flex-shrink:0;">
+                                    <span style="font-size:12px; color:#64748b;">Current Cover Image</span>
+                                </div>
+                                <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#dc2626; cursor:pointer; margin:0; flex-shrink:0;">
+                                    <input type="checkbox" name="remove_image" id="achRemoveCoverChk" value="1" onchange="if(this.checked){ var inp = document.getElementById('achEditImageUrl'); if(inp) inp.value=''; }">
+                                    <span>Delete Cover Image</span>
+                                </label>
                             </div>
                         <?php endif; ?>
                         <input type="file" name="image_file" class="form-control" accept="image/*" style="width:100%; padding:6px 12px; border-radius:6px; border:1px solid #d1d5db;">
-                        <input type="text" name="image_url" class="form-control" value="<?= htmlspecialchars($editItem['image_url'] ?? '') ?>" placeholder="Image URL / path" style="width:100%; padding:7px 12px; border-radius:6px; border:1px solid #d1d5db; margin-top: 4px;">
+                        <input type="text" name="image_url" id="achEditImageUrl" class="form-control" value="<?= htmlspecialchars($editItem['image_url'] ?? '') ?>" placeholder="Image URL / path (clear to remove)" style="width:100%; padding:7px 12px; border-radius:6px; border:1px solid #d1d5db; margin-top: 4px;">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px;">
-                        <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:#0f172a; margin-bottom:4px;">
-                            <i class="far fa-images" style="color:#C2410C;"></i> Event Gallery Photos (For Auto Slider)
-                        </label>
-                        <?php 
-                        $existingGallery = [];
-                        if (!empty($editItem['gallery_images'])) {
-                            $dec = is_array($editItem['gallery_images']) ? $editItem['gallery_images'] : json_decode($editItem['gallery_images'], true);
-                            if (is_array($dec)) $existingGallery = $dec;
-                        }
-                        if (!empty($existingGallery)): 
-                        ?>
-                            <p style="font-size:12px; color:#334155; margin:0 0 6px; font-weight:600;">Currently Saved Photos (Uncheck to remove):</p>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+                            <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:#0f172a; margin:0;">
+                                <i class="far fa-images" style="color:#C2410C;"></i> Event Gallery Photos (For Auto Slider)
+                            </label>
+                            <?php 
+                            $existingGallery = [];
+                            if (!empty($editItem['gallery_images'])) {
+                                $dec = is_array($editItem['gallery_images']) ? $editItem['gallery_images'] : json_decode($editItem['gallery_images'], true);
+                                if (is_array($dec)) $existingGallery = $dec;
+                            }
+                            if (!empty($existingGallery) || !empty($editItem['image_url'])):
+                            ?>
+                                <button type="button" onclick="var f=this.closest('form'); f.querySelectorAll('input[name=\'keep_gallery[]\']').forEach(function(c){c.checked=false;}); var rc=document.getElementById('achRemoveCoverChk'); if(rc){rc.checked=true;} var iu=document.getElementById('achEditImageUrl'); if(iu){iu.value='';}" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">
+                                    <i class="fas fa-trash-alt"></i> Delete All Images
+                                </button>
+                            <?php endif; ?>
+                        </div>
+                        <?php if (!empty($existingGallery)): ?>
+                            <p style="font-size:12px; color:#334155; margin:4px 0 6px; font-weight:600;">Currently Saved Photos (Uncheck to delete):</p>
                             <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                                 <?php foreach ($existingGallery as $gUrl): 
                                     $src = (strpos($gUrl, 'http') === 0) ? htmlspecialchars($gUrl) : htmlspecialchars('../' . ltrim($gUrl, '/'));
                                 ?>
-                                    <label style="display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer;">
+                                    <label style="display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; background:#fff; padding:4px; border:1px solid #e2e8f0; border-radius:6px;">
                                         <img src="<?= $src ?>" style="width:65px; height:45px; object-fit:cover; border-radius:4px; border:1px solid #cbd5e1;">
                                         <span style="font-size:11px; display:inline-flex; align-items:center; gap:3px;">
                                             <input type="checkbox" name="keep_gallery[]" value="<?= htmlspecialchars($gUrl) ?>" checked> Keep

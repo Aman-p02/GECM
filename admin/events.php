@@ -22,42 +22,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
 
-        // Process uploaded image
-        $upload = handleImageUpload('event_image', 'events', null, $_POST['image_url'] ?? null);
-        if (!$upload['success']) {
-            setFlashMessage('danger', $upload['error']);
-            header('Location: events.php');
-            exit;
+        // Process uploaded image (optional)
+        $image_url = '';
+        $hasFileUpload = isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK;
+        $hasTextUrl = !empty($_POST['image_url']) && trim($_POST['image_url']) !== '';
+        if ($hasFileUpload || $hasTextUrl) {
+            $upload = handleImageUpload('event_image', 'events', null, $_POST['image_url'] ?? null);
+            if (!$upload['success']) {
+                setFlashMessage('danger', $upload['error']);
+                header('Location: events.php');
+                exit;
+            }
+            $image_url = $upload['path'];
         }
 
-        $image_url = $upload['path'];
+        $galleryData = gecmCollectGalleryImages(null, [], 'gallery_files', 'events');
+        if ($image_url === '' && !empty($galleryData['list'])) {
+            $image_url = $galleryData['list'][0];
+        }
+        $gallery_images = $galleryData['json'];
 
-        if (!empty($title) && !empty($image_url)) {
-            $stmt = $pdo->prepare("INSERT INTO events (title, description, image_url, event_date, view_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$title, $description, $image_url, $event_date, $view_url, $display_order, $is_active]);
+        if (!empty($title)) {
+            $stmt = $pdo->prepare("INSERT INTO events (title, description, image_url, gallery_images, event_date, view_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$title, $description, $image_url, $gallery_images, $event_date, $view_url, $display_order, $is_active]);
             gecmCacheInvalidate('homepage_bundle');
             setFlashMessage('success', 'Event added successfully!');
             header('Location: events.php');
             exit;
         } else {
-            setFlashMessage('danger', 'Event title and image are required.');
+            setFlashMessage('danger', 'Event title is required.');
         }
     } elseif ($action === 'delete') {
         $id = (int)($_POST['id'] ?? 0);
         if ($id > 0) {
             try {
-                $imgStmt = $pdo->prepare("SELECT image_url FROM events WHERE id = ?");
+                $imgStmt = $pdo->prepare("SELECT image_url, gallery_images FROM events WHERE id = ?");
                 $imgStmt->execute([$id]);
-                $imagePath = $imgStmt->fetchColumn();
+                $evRow = $imgStmt->fetch(PDO::FETCH_ASSOC);
 
                 $stmt = $pdo->prepare("DELETE FROM events WHERE id = ?");
                 $stmt->execute([$id]);
 
-                if ($imagePath && strpos($imagePath, 'uploads/') === 0) {
-                    $physicalFile = __DIR__ . '/../../' . $imagePath;
-                    if (file_exists($physicalFile)) {
-                        @unlink($physicalFile);
-                    }
+                if ($evRow) {
+                    $gal = !empty($evRow['gallery_images']) ? json_decode((string)$evRow['gallery_images'], true) : [];
+                    $filesToClean = array_merge([(string)($evRow['image_url'] ?? '')], is_array($gal) ? $gal : []);
+                    gecmCleanupUnusedActivityUploads($pdo, 'events', $filesToClean, [], $id);
                 }
 
                 gecmCacheInvalidate('homepage_bundle');
@@ -79,19 +88,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
 
-        // Process uploaded image or retain existing file
-        $upload = handleImageUpload('event_image', 'events', $existingImage, $_POST['image_url'] ?? null);
-        if (!$upload['success']) {
-            setFlashMessage('danger', $upload['error']);
-            header('Location: events.php?edit=' . $id);
-            exit;
+        $oldStmt = $pdo->prepare("SELECT image_url, gallery_images FROM events WHERE id = ?");
+        $oldStmt->execute([$id]);
+        $oldRow = $oldStmt->fetch(PDO::FETCH_ASSOC);
+        $oldCover = trim((string)($oldRow['image_url'] ?? $existingImage));
+
+        $removeImage = isset($_POST['remove_image']) && $_POST['remove_image'] === '1';
+        $hasFileUpload = isset($_FILES['event_image']) && $_FILES['event_image']['error'] === UPLOAD_ERR_OK;
+        $submittedUrl = trim($_POST['image_url'] ?? '');
+        $coverCleared = $removeImage || ($oldCover !== '' && $submittedUrl === '');
+
+        $galleryData = gecmCollectGalleryImages(
+            $oldRow['gallery_images'] ?? null,
+            $_POST['keep_gallery'] ?? [],
+            'gallery_files',
+            'events',
+            '',
+            $coverCleared ? $oldCover : ''
+        );
+        $gallery_images = $galleryData['json'];
+
+        if ($hasFileUpload) {
+            $upload = handleImageUpload('event_image', 'events', $existingImage, null);
+            if (!$upload['success']) {
+                setFlashMessage('danger', $upload['error']);
+                header('Location: events.php?edit=' . $id);
+                exit;
+            }
+            $image_url = $upload['path'];
+        } elseif ($coverCleared) {
+            $image_url = !empty($galleryData['list']) ? $galleryData['list'][0] : '';
+        } elseif ($submittedUrl !== '') {
+            $image_url = $submittedUrl;
+        } else {
+            $image_url = !empty($galleryData['list']) ? $galleryData['list'][0] : '';
         }
 
-        $image_url = $upload['path'];
-
-        if (!empty($title) && !empty($image_url) && $id > 0) {
-            $stmt = $pdo->prepare("UPDATE events SET title = ?, description = ?, image_url = ?, event_date = ?, view_url = ?, display_order = ?, is_active = ? WHERE id = ?");
-            $stmt->execute([$title, $description, $image_url, $event_date, $view_url, $display_order, $is_active, $id]);
+        if (!empty($title) && $id > 0) {
+            $stmt = $pdo->prepare("UPDATE events SET title = ?, description = ?, image_url = ?, gallery_images = ?, event_date = ?, view_url = ?, display_order = ?, is_active = ? WHERE id = ?");
+            $stmt->execute([$title, $description, $image_url, $gallery_images, $event_date, $view_url, $display_order, $is_active, $id]);
+            gecmCleanupUnusedActivityUploads($pdo, 'events', array_merge([$oldCover], $galleryData['oldList']), array_merge([$image_url], $galleryData['list']), $id);
             gecmCacheInvalidate('homepage_bundle');
             setFlashMessage('success', 'Event updated successfully!');
             header('Location: events.php');
@@ -109,21 +145,20 @@ if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
     if ($id > 0) {
         try {
-            // 1. Fetch image path to delete file from storage if local
-            $imgStmt = $pdo->prepare("SELECT image_url FROM events WHERE id = ?");
+            // 1. Fetch image paths to delete unused files from storage if local
+            $imgStmt = $pdo->prepare("SELECT image_url, gallery_images FROM events WHERE id = ?");
             $imgStmt->execute([$id]);
-            $imagePath = $imgStmt->fetchColumn();
+            $evRow = $imgStmt->fetch(PDO::FETCH_ASSOC);
 
             // 2. Delete event record directly from database
             $stmt = $pdo->prepare("DELETE FROM events WHERE id = ?");
             $stmt->execute([$id]);
 
-            // 3. Remove physical file from uploads folder if local
-            if ($imagePath && strpos($imagePath, 'uploads/') === 0) {
-                $physicalFile = __DIR__ . '/../../' . $imagePath;
-                if (file_exists($physicalFile)) {
-                    @unlink($physicalFile);
-                }
+            // 3. Remove physical files from uploads folder if local
+            if ($evRow) {
+                $gal = !empty($evRow['gallery_images']) ? json_decode((string)$evRow['gallery_images'], true) : [];
+                $filesToClean = array_merge([(string)($evRow['image_url'] ?? '')], is_array($gal) ? $gal : []);
+                gecmCleanupUnusedActivityUploads($pdo, 'events', $filesToClean, [], $id);
             }
 
             gecmCacheInvalidate('homepage_bundle');
@@ -214,7 +249,11 @@ require_once __DIR__ . '/includes/header.php';
                         <i class="far fa-calendar-alt" style="margin-right: 4px;"></i><?= !empty($row['event_date']) ? date('d M Y', strtotime($row['event_date'])) : '-' ?>
                     </td>
                     <td>
-                        <img src="<?= htmlspecialchars(getAdminImageSrc($row['image_url'])) ?>" alt="Event Cover" style="width: 60px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;" onerror="this.src='https://via.placeholder.com/60x42?text=Event';">
+                        <?php if (!empty($row['image_url'])): ?>
+                            <img src="<?= htmlspecialchars(getAdminImageSrc($row['image_url'])) ?>" alt="Event Cover" style="width: 60px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;" onerror="this.style.display='none'">
+                        <?php else: ?>
+                            <div style="width: 60px; height: 42px; background: #f8fafc url('../logos/logo.png') center/22px no-repeat; border-radius: 4px; border: 1px solid #e2e8f0; opacity: 0.55;" title="No image"></div>
+                        <?php endif; ?>
                     </td>
                     <td style="font-weight: 600; color: #1a263d;">
                         <?= htmlspecialchars($row['title']) ?>
@@ -274,12 +313,19 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="event_image">Upload Event Cover from PC <span class="required">*</span></label>
-                    <input type="file" name="event_image" id="event_image" class="form-control" accept="image/*" required>
+                    <label class="form-label" for="event_image">Upload Event Cover from PC (optional)</label>
+                    <input type="file" name="event_image" id="event_image" class="form-control" accept="image/*">
                     <small style="color: #777; font-size: 12px; display: block; margin-top: 4px;">
                         Choose image file (WEBP, JPG, PNG) from your PC, or specify URL below:
                     </small>
-                    <input type="text" name="image_url" id="image_url" class="form-control" placeholder="Or enter image URL (optional fallback)" style="margin-top: 6px;">
+                    <input type="text" name="image_url" id="image_url" class="form-control" placeholder="Or enter image URL (optional)" style="margin-top: 6px;">
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
+                    <label class="form-label" style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <i class="far fa-images" style="color:#C2410C;"></i> Multiple Event Photos (Optional Gallery Slider)
+                    </label>
+                    <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple>
                 </div>
 
                 <input type="hidden" name="display_order" value="0">
@@ -331,13 +377,55 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-group">
                     <label class="form-label">Current Event Cover</label>
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
-                        <img src="<?= htmlspecialchars(getAdminImageSrc($editItem['image_url'])) ?>" alt="Current Cover" style="width: 80px; height: 50px; border-radius: 4px; object-fit: cover; border: 1px solid #ddd;">
-                        <span style="font-size: 12px; color: #64748b;"><?= htmlspecialchars($editItem['image_url']) ?></span>
-                    </div>
+                    <?php if (!empty($editItem['image_url'])): ?>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                                <img src="<?= htmlspecialchars(getAdminImageSrc($editItem['image_url'])) ?>" alt="Current Cover" style="width: 80px; height: 50px; border-radius: 4px; object-fit: cover; border: 1px solid #ddd; flex-shrink: 0;">
+                                <span style="font-size: 12px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><?= htmlspecialchars($editItem['image_url']) ?></span>
+                            </div>
+                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #dc2626; cursor: pointer; flex-shrink: 0; margin: 0;">
+                                <input type="checkbox" name="remove_image" value="1" onchange="if(this.checked){document.getElementById('edit_image_url').value='';}">
+                                <span>Delete Cover Image</span>
+                            </label>
+                        </div>
+                    <?php endif; ?>
                     <label class="form-label" for="edit_event_image">Upload New Image from PC (optional)</label>
                     <input type="file" name="event_image" id="edit_event_image" class="form-control" accept="image/*">
-                    <input type="text" name="image_url" id="edit_image_url" class="form-control" value="<?= htmlspecialchars($editItem['image_url']) ?>" placeholder="Or image URL" style="margin-top: 6px;">
+                    <input type="text" name="image_url" id="edit_image_url" class="form-control" value="<?= htmlspecialchars($editItem['image_url']) ?>" placeholder="Or image URL (clear to remove)" style="margin-top: 6px;">
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                        <label class="form-label" style="display:flex; align-items:center; gap:8px; margin:0;">
+                            <i class="far fa-images" style="color:#C2410C;"></i> Event Gallery Photos (For Auto Slider)
+                        </label>
+                        <?php
+                        $editEvtGallery = [];
+                        if (!empty($editItem['gallery_images'])) {
+                            $decEvt = is_array($editItem['gallery_images']) ? $editItem['gallery_images'] : json_decode($editItem['gallery_images'], true);
+                            if (is_array($decEvt)) $editEvtGallery = $decEvt;
+                        }
+                        if (!empty($editEvtGallery) || !empty($editItem['image_url'])):
+                        ?>
+                            <button type="button" onclick="var f=this.closest('form'); f.querySelectorAll('input[name=\'keep_gallery[]\']').forEach(function(c){c.checked=false;}); var rc=f.querySelector('input[name=\'remove_image\']'); if(rc){rc.checked=true;} var iu=document.getElementById('edit_image_url'); if(iu){iu.value='';}" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-trash-alt"></i> Delete All Images
+                            </button>
+                        <?php endif; ?>
+                    </div>
+                    <?php if (!empty($editEvtGallery)): ?>
+                        <p style="font-size:12px; color:#475569; margin:0 0 8px;">Existing Gallery Photos (Uncheck to delete):</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                            <?php foreach ($editEvtGallery as $gPath): ?>
+                                <label style="display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; background:#fff; padding:4px; border:1px solid #e2e8f0; border-radius:6px;">
+                                    <img src="<?= htmlspecialchars(getAdminImageSrc($gPath)) ?>" alt="Gallery Photo" style="width:64px; height:44px; object-fit:cover; border-radius:4px;">
+                                    <span style="font-size:11px; color:#475569;">
+                                        <input type="checkbox" name="keep_gallery[]" value="<?= htmlspecialchars($gPath) ?>" checked> Keep
+                                    </span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                    <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple>
                 </div>
 
                 <input type="hidden" name="display_order" value="<?= (int)($editItem['display_order'] ?? 0) ?>">

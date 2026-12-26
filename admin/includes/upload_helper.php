@@ -115,6 +115,22 @@ function handleImageUpload($fileOrKey, $subfolder = 'general', $existingPath = n
 }
 
 /**
+ * Safely delete a locally uploaded file under uploads/ if it exists.
+ */
+function gecmSafeDeleteUpload($relativePath) {
+    $path = trim((string)$relativePath);
+    if ($path === '' || strpos($path, 'uploads/') !== 0 || strpos($path, '..') !== false) {
+        return false;
+    }
+    $uploadsRoot = realpath(__DIR__ . '/../../uploads');
+    $fullPath = realpath(__DIR__ . '/../../' . $path);
+    if ($uploadsRoot && $fullPath && strpos($fullPath, $uploadsRoot . DIRECTORY_SEPARATOR) === 0 && is_file($fullPath)) {
+        return @unlink($fullPath);
+    }
+    return false;
+}
+
+/**
  * Handle Multiple Images Upload (e.g. for activity photo galleries/sliders)
  */
 function handleMultipleImageUpload($filesKey, $subfolder = 'cell_activities') {
@@ -156,6 +172,72 @@ function handleMultipleImageUpload($filesKey, $subfolder = 'cell_activities') {
     }
 
     return $uploadedPaths;
+}
+
+/**
+ * Parse, retain, merge new multi-uploads & URLs for activity gallery_images.
+ */
+function gecmCollectGalleryImages($existingJsonOrArray, $keepList, $filesKey, $subfolder, $extraUrlsText = '', $excludePath = '') {
+    $oldList = [];
+    if (!empty($existingJsonOrArray)) {
+        $decoded = is_array($existingJsonOrArray) ? $existingJsonOrArray : json_decode((string)$existingJsonOrArray, true);
+        if (is_array($decoded)) {
+            $oldList = array_values(array_unique(array_filter(array_map('trim', $decoded))));
+        }
+    }
+
+    $kept = is_array($keepList) ? $keepList : [];
+    if (!empty($oldList)) {
+        $kept = array_values(array_intersect($oldList, $kept));
+    }
+    $excludeClean = trim((string)$excludePath);
+    if ($excludeClean !== '') {
+        $kept = array_values(array_filter($kept, function ($g) use ($excludeClean) {
+            return trim((string)$g) !== $excludeClean;
+        }));
+    }
+
+    $newUploads = handleMultipleImageUpload($filesKey, $subfolder);
+    $all = array_merge($kept, $newUploads);
+
+    if (trim((string)$extraUrlsText) !== '') {
+        $lines = preg_split('/[\r\n]+/', (string)$extraUrlsText);
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line !== '') {
+                $all[] = $line;
+            }
+        }
+    }
+
+    $finalList = array_values(array_unique(array_filter(array_map('trim', $all))));
+    return [
+        'oldList' => $oldList,
+        'list'    => $finalList,
+        'json'    => !empty($finalList) ? json_encode($finalList, JSON_UNESCAPED_SLASHES) : null
+    ];
+}
+
+/**
+ * Delete locally uploaded activity files that were removed and are not referenced by any other row.
+ */
+function gecmCleanupUnusedActivityUploads($pdo, $table, $oldFiles, $newFiles, $excludeId) {
+    $allowedTables = ['cell_activities', 'department_activities', 'events'];
+    if (!$pdo || !in_array($table, $allowedTables, true)) {
+        return;
+    }
+    $oldClean = array_values(array_unique(array_filter(array_map('trim', (array)$oldFiles))));
+    $newClean = array_values(array_unique(array_filter(array_map('trim', (array)$newFiles))));
+    $removed = array_diff($oldClean, $newClean);
+    foreach ($removed as $rf) {
+        if (strpos($rf, 'uploads/') === 0) {
+            $refStmt = $pdo->prepare("SELECT COUNT(*) FROM `{$table}` WHERE id != ? AND (image_url = ? OR gallery_images LIKE ?)");
+            $refStmt->execute([(int)$excludeId, $rf, '%' . $rf . '%']);
+            if ((int)$refStmt->fetchColumn() === 0) {
+                gecmSafeDeleteUpload($rf);
+            }
+        }
+    }
 }
 
 function getAdminImageSrc($path) {

@@ -42,8 +42,106 @@
 }
 
 .activity-card-media.activity-card-media--empty {
-    background: #ffffff;
-    border-bottom: none;
+    background-color: #f8fafc;
+    background-image:
+        radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px),
+        linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    background-size: 16px 16px, 100% 100%;
+    border-bottom: 1px solid var(--dept-border, #e5e7eb);
+}
+
+.activity-card-media.activity-card-media--empty::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 64px;
+    height: 64px;
+    background: url("../../logos/logo.png") center / contain no-repeat;
+    opacity: 0.14;
+    filter: grayscale(100%) contrast(1.05);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.activity-card:hover .activity-card-media.activity-card-media--empty::after {
+    opacity: 0.22;
+    transform: scale(1.04);
+}
+
+.activity-card-photo-count {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+}
+
+.dept-act-slider {
+    position: relative;
+    margin-bottom: 20px;
+    background: var(--dept-bg-subtle, #f8fafc);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--dept-border, #e5e7eb);
+}
+
+.dept-act-slide {
+    display: none;
+    text-align: center;
+}
+
+.dept-act-slide.is-active {
+    display: block;
+}
+
+.dept-act-slide img {
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.dept-act-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.dept-act-slider-prev { left: 10px; }
+.dept-act-slider-next { right: 10px; }
+
+.dept-act-slider-counter {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    z-index: 3;
 }
 
 .activity-card-media img {

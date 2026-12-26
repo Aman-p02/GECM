@@ -3,8 +3,10 @@ $page_title = "College Activities & Flagship Events | Government Engineering Col
 $active_page = "college_activities";
 $root_path = "../";
 $extra_css = "css/activities-hub.css";
+$extra_js = "js/activities-hub.js";
 
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/cell_activities_helper.php';
 $pdo = getDBConnection();
 
 $selectedYear = trim($_GET['year'] ?? 'ALL');
@@ -142,18 +144,23 @@ require_once __DIR__ . '/../includes/header.php';
             <?php foreach ($collegeEvents as $event):
                 $evYear = !empty($event['event_date']) ? date('Y', strtotime($event['event_date'])) : '2026';
                 $eventDate = !empty($event['event_date']) ? date('M d, Y', strtotime($event['event_date'])) : 'Annual Flagship';
-                $photoSrc = !empty($event['image_url']) 
-                    ? ((strpos($event['image_url'], 'http') === 0) ? htmlspecialchars($event['image_url']) : htmlspecialchars($root_path . $event['image_url'])) 
-                    : '';
+                $images = getActivityImages($event, $root_path);
+                $photoSrc = !empty($images[0]) ? $images[0] : '';
                 $modalId = 'eventModal_' . $event['id'];
+                $sliderId = 'collegeSlider_' . $event['id'];
             ?>
                 <article class="act-card dept-card-college act-reveal" data-year="<?= htmlspecialchars($evYear) ?>">
                     <?php if ($photoSrc !== ''): ?>
-                        <div class="act-card-media">
-                            <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($event['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('act-card-media--empty'); this.remove();">
+                        <div class="act-card-media" style="cursor: pointer;" onclick="openActModal('<?= $modalId ?>')">
+                            <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($event['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('act-card-media--empty'); this.remove();">
+                            <?php if (count($images) > 1): ?>
+                                <span class="act-card-photo-count" title="<?= count($images) ?> Photos">
+                                    <i class="far fa-images"></i> <?= count($images) ?>
+                                </span>
+                            <?php endif; ?>
                         </div>
                     <?php else: ?>
-                        <div class="act-card-media act-card-media--empty" aria-hidden="true"></div>
+                        <div class="act-card-media act-card-media--empty" style="cursor: pointer;" onclick="openActModal('<?= $modalId ?>')" aria-hidden="true"></div>
                     <?php endif; ?>
 
                     <div class="act-card-body">
@@ -185,10 +192,36 @@ require_once __DIR__ . '/../includes/header.php';
                 <!-- Full Detail Modal -->
                 <div class="act-modal-backdrop dept-modal-college" id="<?= $modalId ?>" role="dialog" aria-modal="true" aria-labelledby="<?= $modalId ?>_title">
                     <div class="act-modal-dialog">
-                        <?php if (!empty($event['image_url'])): ?>
-                            <div class="act-modal-media">
-                                <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($event['title']) ?>">
-                            </div>
+                        <?php if (!empty($images)): ?>
+                            <?php if (count($images) === 1): ?>
+                                <div class="act-modal-media">
+                                    <img src="<?= htmlspecialchars($images[0]) ?>" alt="<?= htmlspecialchars($event['title']) ?>">
+                                </div>
+                            <?php else: ?>
+                                <div class="act-modal-slider-wrap" id="<?= $sliderId ?>" data-slider-id="<?= $sliderId ?>" data-slide-count="<?= count($images) ?>">
+                                    <div class="act-modal-slider">
+                                        <?php foreach ($images as $idx => $imgUrl): ?>
+                                            <div class="act-modal-slide <?= ($idx === 0) ? 'is-active' : '' ?>" data-slide-index="<?= $idx ?>">
+                                                <img src="<?= htmlspecialchars($imgUrl) ?>" alt="<?= htmlspecialchars($event['title']) ?> - Photo <?= $idx + 1 ?>" loading="lazy">
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                    <button type="button" class="act-slider-arrow act-slider-prev" onclick="prevActSlide('<?= $sliderId ?>')" aria-label="Previous Photo">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button type="button" class="act-slider-arrow act-slider-next" onclick="nextActSlide('<?= $sliderId ?>')" aria-label="Next Photo">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                    <div class="act-slider-counter" id="counter_<?= $sliderId ?>">
+                                        1 / <?= count($images) ?>
+                                    </div>
+                                    <div class="act-slider-dots">
+                                        <?php foreach ($images as $idx => $imgUrl): ?>
+                                            <button type="button" class="act-slider-dot <?= ($idx === 0) ? 'is-active' : '' ?>" onclick="goToActSlide('<?= $sliderId ?>', <?= $idx ?>)" aria-label="Go to photo <?= $idx + 1 ?>"></button>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                         <?php endif; ?>
 
                         <div class="act-modal-header">
@@ -410,67 +443,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
-
-// Modal helpers with complete background scroll lock
-function lockScroll() {
-    document.documentElement.classList.add("act-modal-open");
-    document.body.classList.add("act-modal-open");
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-}
-
-function unlockScroll() {
-    document.documentElement.classList.remove("act-modal-open");
-    document.body.classList.remove("act-modal-open");
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
-}
-
-window.openActModal = function(modalId) {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.classList.add("is-active");
-    lockScroll();
-};
-
-window.closeActModal = function(modalId) {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.classList.remove("is-active");
-    unlockScroll();
-
-    // Clean URL query param if present
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("event")) {
-        url.searchParams.delete("event");
-        window.history.replaceState({}, '', url.pathname + (url.search ? url.search : ''));
-    }
-};
-
-document.addEventListener("click", (e) => {
-    if (e.target.classList.contains("act-modal-backdrop")) {
-        e.target.classList.remove("is-active");
-        unlockScroll();
-    }
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        document.querySelectorAll(".act-modal-backdrop.is-active").forEach(m => {
-            m.classList.remove("is-active");
-        });
-        unlockScroll();
-    }
-});
-
-// Prevent background touch scrolling on mobile when backdrop is touched
-document.addEventListener("touchmove", (e) => {
-    if (document.body.classList.contains("act-modal-open")) {
-        if (!e.target.closest(".act-modal-dialog")) {
-            e.preventDefault();
-        }
-    }
-}, { passive: false });
 </script>
 
 <?php

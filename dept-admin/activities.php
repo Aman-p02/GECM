@@ -60,8 +60,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Activity title is required.';
     } else {
         $deptSubdir = 'dept_activities/' . strtolower($deptCode);
-        $upload = handleImageUpload('image_file', $deptSubdir, null, $_POST['current_image'] ?? null);
-        $image_url = $upload['success'] ? $upload['path'] : ($_POST['current_image'] ?? null);
+        $currentImg = trim($_POST['current_image'] ?? '');
+        $removeImg = isset($_POST['remove_image']) && $_POST['remove_image'] === '1';
+
+        $oldRow = null;
+        if ($submitId > 0) {
+            $oldStmt = $pdo->prepare("SELECT image_url, gallery_images FROM department_activities WHERE id = ? AND dept_code = ?");
+            $oldStmt->execute([$submitId, $deptCode]);
+            $oldRow = $oldStmt->fetch(PDO::FETCH_ASSOC);
+            if ($currentImg === '' && !empty($oldRow['image_url'])) {
+                $currentImg = trim((string)$oldRow['image_url']);
+            }
+        }
+
+        $galleryData = gecmCollectGalleryImages(
+            $oldRow['gallery_images'] ?? null,
+            $_POST['keep_gallery'] ?? [],
+            'gallery_files',
+            $deptSubdir,
+            '',
+            $removeImg ? $currentImg : ''
+        );
+        $gallery_images = $galleryData['json'];
+
+        if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
+            $upload = handleImageUpload('image_file', $deptSubdir, $currentImg, null);
+            $image_url = $upload['success'] ? $upload['path'] : $currentImg;
+        } elseif ($removeImg) {
+            $image_url = !empty($galleryData['list']) ? $galleryData['list'][0] : null;
+        } else {
+            $image_url = ($currentImg !== '') ? $currentImg : (!empty($galleryData['list']) ? $galleryData['list'][0] : null);
+        }
 
         try {
             if ($submitId > 0) {
@@ -69,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     title = ?, 
                     activity_date = ?, 
                     image_url = ?, 
+                    gallery_images = ?, 
                     short_description = ?, 
                     description = ?, 
                     external_url = ?, 
@@ -76,12 +106,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     is_active = ?, 
                     updated_at = NOW() 
                     WHERE id = ? AND dept_code = ?");
-                $stmt->execute([$title, $activity_date, $image_url, $short_description, $description, $external_url, $display_order, $is_active, $submitId, $deptCode]);
+                $stmt->execute([$title, $activity_date, $image_url, $gallery_images, $short_description, $description, $external_url, $display_order, $is_active, $submitId, $deptCode]);
+                gecmCleanupUnusedActivityUploads($pdo, 'department_activities', array_merge([$currentImg], $galleryData['oldList']), array_merge([(string)$image_url], $galleryData['list']), $submitId);
                 gecmCacheInvalidate('dept_activities_');
                 setDeptFlash('success', 'Activity updated successfully.');
             } else {
-                $stmt = $pdo->prepare("INSERT INTO department_activities (dept_code, title, activity_date, image_url, short_description, description, external_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$deptCode, $title, $activity_date, $image_url, $short_description, $description, $external_url, $display_order, $is_active]);
+                $stmt = $pdo->prepare("INSERT INTO department_activities (dept_code, title, activity_date, image_url, gallery_images, short_description, description, external_url, display_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$deptCode, $title, $activity_date, $image_url, $gallery_images, $short_description, $description, $external_url, $display_order, $is_active]);
                 gecmCacheInvalidate('dept_activities_');
                 setDeptFlash('success', 'New activity published successfully.');
             }
@@ -210,13 +241,28 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label" for="act_img">Event Photograph</label>
+                        <label class="form-label" for="act_img">Cover Photograph (Optional)</label>
+                        <div id="act_cover_preview" style="display:none; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                            <img id="act_cover_thumb" src="" alt="Cover" style="width:60px; height:42px; object-fit:cover; border-radius:4px;">
+                            <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:#dc2626; cursor:pointer; margin:0;">
+                                <input type="checkbox" name="remove_image" id="act_remove_image" value="1"> Delete Cover
+                            </label>
+                        </div>
                         <input type="file" name="image_file" id="act_img" class="form-control" accept="image/*">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="act_url">Registration / Details URL</label>
                         <input type="url" name="external_url" id="act_url" class="form-control" placeholder="https://...">
                     </div>
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                        <label class="form-label" style="margin:0; font-weight:700;">Multiple Activity Photos (Gallery Slider)</label>
+                        <button type="button" id="act_clear_all_imgs" style="display:none; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">Delete All Images</button>
+                    </div>
+                    <div id="act_existing_gallery" style="display:none; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+                    <input type="file" name="gallery_files[]" id="act_gallery_files" class="form-control" accept="image/*" multiple>
                 </div>
 
                 <div class="form-group">
@@ -236,6 +282,19 @@ require_once __DIR__ . '/includes/header.php';
 </div>
 
 <script>
+function resetDeptGalleryPickerUI() {
+    var gf = document.getElementById('act_gallery_files');
+    if (gf && typeof gf._resetMultiPicker === 'function') gf._resetMultiPicker();
+    var ex = document.getElementById('act_existing_gallery');
+    if (ex) { ex.innerHTML = ''; ex.style.display = 'none'; }
+    var cp = document.getElementById('act_cover_preview');
+    if (cp) cp.style.display = 'none';
+    var ri = document.getElementById('act_remove_image');
+    if (ri) ri.checked = false;
+    var ca = document.getElementById('act_clear_all_imgs');
+    if (ca) ca.style.display = 'none';
+}
+
 function openActivityModal() {
     document.getElementById('activityModalTitle').textContent = 'Post New Activity';
     document.getElementById('actSubmitBtn').textContent = 'Publish Activity';
@@ -248,10 +307,12 @@ function openActivityModal() {
     document.getElementById('act_img').value = '';
     document.getElementById('act_url').value = '';
     document.getElementById('act_active').checked = true;
+    resetDeptGalleryPickerUI();
     document.getElementById('activityModal').classList.add('active');
 }
 
 function editActivity(data) {
+    resetDeptGalleryPickerUI();
     document.getElementById('activityModalTitle').textContent = 'Edit Activity';
     document.getElementById('actSubmitBtn').textContent = 'Update Activity';
     document.getElementById('act_record_id').value = data.id || '0';
@@ -262,6 +323,50 @@ function editActivity(data) {
     document.getElementById('act_desc').value = data.description || '';
     document.getElementById('act_url').value = data.external_url || '';
     document.getElementById('act_active').checked = (data.is_active == 1);
+
+    var hasAny = false;
+    if (data.image_url) {
+        hasAny = true;
+        var cp = document.getElementById('act_cover_preview');
+        var ct = document.getElementById('act_cover_thumb');
+        ct.src = (data.image_url.indexOf('http') === 0) ? data.image_url : '../' + data.image_url.replace(/^\/+/, '');
+        cp.style.display = 'flex';
+    }
+    var gal = [];
+    if (data.gallery_images) {
+        try {
+            gal = Array.isArray(data.gallery_images) ? data.gallery_images : JSON.parse(data.gallery_images);
+        } catch (e) { gal = []; }
+    }
+    if (Array.isArray(gal) && gal.length) {
+        hasAny = true;
+        var ex = document.getElementById('act_existing_gallery');
+        ex.style.display = 'flex';
+        gal.forEach(function(gPath) {
+            var lbl = document.createElement('label');
+            lbl.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; background:#fff; padding:4px; border:1px solid #e2e8f0; border-radius:6px;';
+            var img = document.createElement('img');
+            img.src = (gPath.indexOf('http') === 0) ? gPath : '../' + gPath.replace(/^\/+/, '');
+            img.style.cssText = 'width:60px; height:42px; object-fit:cover; border-radius:4px;';
+            var sp = document.createElement('span');
+            sp.style.cssText = 'font-size:11px; color:#475569;';
+            var cb = document.createElement('input');
+            cb.type = 'checkbox'; cb.name = 'keep_gallery[]'; cb.value = gPath; cb.checked = true;
+            sp.appendChild(cb);
+            sp.appendChild(document.createTextNode(' Keep'));
+            lbl.appendChild(img); lbl.appendChild(sp);
+            ex.appendChild(lbl);
+        });
+    }
+    var ca = document.getElementById('act_clear_all_imgs');
+    if (ca && hasAny) {
+        ca.style.display = 'inline-block';
+        ca.onclick = function() {
+            document.querySelectorAll('#act_existing_gallery input[name="keep_gallery[]"]').forEach(function(c){ c.checked = false; });
+            var ri = document.getElementById('act_remove_image');
+            if (ri) ri.checked = true;
+        };
+    }
     document.getElementById('activityModal').classList.add('active');
 }
 

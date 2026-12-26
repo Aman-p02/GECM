@@ -21,6 +21,9 @@ if (!isset($pdo) || !$pdo) {
 if (!function_exists('gecmFetchDeptTabCached')) {
     require_once __DIR__ . '/../../includes/cache_helper.php';
 }
+if (!function_exists('getActivityImages')) {
+    require_once __DIR__ . '/../../includes/cell_activities_helper.php';
+}
 
 $deptCode = $deptCode ?? 'CE';
 $deptName = $deptName ?? 'Department';
@@ -57,16 +60,23 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
             <!-- Editorial Activities Grid -->
             <div class="dept-activities-grid">
                 <?php foreach ($deptActivities as $act):
-                    $photoSrc = !empty($act['image_url']) ? $root_path . $act['image_url'] : '';
+                    $images = getActivityImages($act, $root_path);
+                    $photoSrc = !empty($images[0]) ? $images[0] : '';
                     $modalId = 'actModal_' . $act['id'];
+                    $sliderId = 'deptTabSlider_' . $act['id'];
                 ?>
                     <article class="activity-card">
                         <?php if ($photoSrc !== ''): ?>
-                            <div class="activity-card-media">
+                            <div class="activity-card-media" style="cursor: pointer;" onclick="openActivityModal('<?= $modalId ?>')">
                                 <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('activity-card-media--empty'); this.remove();">
+                                <?php if (count($images) > 1): ?>
+                                    <span class="activity-card-photo-count" title="<?= count($images) ?> Photos">
+                                        <i class="far fa-images"></i> <?= count($images) ?>
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         <?php else: ?>
-                            <div class="activity-card-media activity-card-media--empty" aria-hidden="true"></div>
+                            <div class="activity-card-media activity-card-media--empty" style="cursor: pointer;" onclick="openActivityModal('<?= $modalId ?>')" aria-hidden="true"></div>
                         <?php endif; ?>
 
                         <div class="activity-card-body">
@@ -104,10 +114,29 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
                                 <button type="button" class="activity-modal-close" onclick="closeActivityModal('<?= $modalId ?>')" aria-label="Close dialog">&times;</button>
                             </div>
                             <div class="activity-modal-body">
-                                <?php if (!empty($act['image_url'])): ?>
-                                    <div style="margin-bottom: 20px; text-align: center; background: var(--dept-bg-subtle, #f8fafc); border-radius: 6px; overflow: hidden; border: 1px solid var(--dept-border, #e5e7eb);">
-                                        <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" style="max-width: 100%; max-height: 420px; object-fit: contain; display: block; margin: 0 auto;">
-                                    </div>
+                                <?php if (!empty($images)): ?>
+                                    <?php if (count($images) === 1): ?>
+                                        <div style="margin-bottom: 20px; text-align: center; background: var(--dept-bg-subtle, #f8fafc); border-radius: 6px; overflow: hidden; border: 1px solid var(--dept-border, #e5e7eb);">
+                                            <img src="<?= htmlspecialchars($images[0]) ?>" alt="<?= htmlspecialchars($act['title']) ?>" style="max-width: 100%; max-height: 420px; object-fit: contain; display: block; margin: 0 auto;">
+                                        </div>
+                                    <?php else: ?>
+                                        <div class="dept-act-slider" id="<?= $sliderId ?>" data-slide-idx="0">
+                                            <div class="dept-act-slider-track">
+                                                <?php foreach ($images as $idx => $imgUrl): ?>
+                                                    <div class="dept-act-slide <?= ($idx === 0) ? 'is-active' : '' ?>">
+                                                        <img src="<?= htmlspecialchars($imgUrl) ?>" alt="<?= htmlspecialchars($act['title']) ?> - Photo <?= $idx + 1 ?>" loading="lazy">
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <button type="button" class="dept-act-slider-arrow dept-act-slider-prev" onclick="moveDeptActSlide('<?= $sliderId ?>', -1)" aria-label="Previous Photo">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <button type="button" class="dept-act-slider-arrow dept-act-slider-next" onclick="moveDeptActSlide('<?= $sliderId ?>', 1)" aria-label="Next Photo">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                            <div class="dept-act-slider-counter">1 / <?= count($images) ?></div>
+                                        </div>
+                                    <?php endif; ?>
                                 <?php endif; ?>
 
                                 <?php if (!empty($act['activity_date'])): ?>
@@ -138,6 +167,18 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
 
 <!-- Modal Helper Scripts for Activities -->
 <script>
+    function moveDeptActSlide(sliderId, delta) {
+        var wrap = document.getElementById(sliderId);
+        if (!wrap) return;
+        var slides = wrap.querySelectorAll('.dept-act-slide');
+        if (slides.length <= 1) return;
+        var cur = parseInt(wrap.getAttribute('data-slide-idx') || '0', 10);
+        var next = (cur + delta + slides.length) % slides.length;
+        wrap.setAttribute('data-slide-idx', String(next));
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === next); });
+        var counter = wrap.querySelector('.dept-act-slider-counter');
+        if (counter) counter.textContent = (next + 1) + ' / ' + slides.length;
+    }
     function openActivityModal(modalId) {
         var modal = document.getElementById(modalId);
         if (modal) {

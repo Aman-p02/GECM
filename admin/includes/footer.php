@@ -9,5 +9,6 @@
 
 <!-- Admin Scripts -->
 <script src="js/admin.js"></script>
+<script src="js/multi-photo-picker.js?v=<?= @filemtime(__DIR__ . '/../js/multi-photo-picker.js') ?: '1' ?>"></script>
 </body>
 </html>

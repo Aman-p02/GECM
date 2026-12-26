@@ -72,14 +72,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        // Handle Multiple Gallery Images (and auto-promote first if no single cover selected)
+        $galleryData = gecmCollectGalleryImages(null, [], 'gallery_files', 'activities');
+        if ($photo_url === '' && !empty($galleryData['list'])) {
+            $photo_url = $galleryData['list'][0];
+        }
+        $gallery_images = $galleryData['json'];
+
         try {
             $stmt = $pdo->prepare("
                 INSERT INTO department_activities 
-                (dept_code, title, activity_date, image_url, description, external_url, display_order, is_active)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                (dept_code, title, activity_date, image_url, gallery_images, description, external_url, display_order, is_active)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ");
             $stmt->execute([
-                $deptCode, $title, $activity_date, $photo_url, $description, $external_url, $display_order, $is_active
+                $deptCode, $title, $activity_date, $photo_url, $gallery_images, $description, $external_url, $display_order, $is_active
             ]);
             gecmCacheInvalidate('dept_activities_');
             setFlashMessage('success', "Activity '$title' added successfully for $deptName!");
@@ -105,6 +112,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        $oldStmt = $pdo->prepare("SELECT image_url, gallery_images FROM department_activities WHERE id = ? AND dept_code = ?");
+        $oldStmt->execute([$id, $deptCode]);
+        $oldRow = $oldStmt->fetch(PDO::FETCH_ASSOC);
+        if ($existing_photo === '' && !empty($oldRow['image_url'])) {
+            $existing_photo = trim((string)$oldRow['image_url']);
+        }
+
+        $removeImage = isset($_POST['remove_image']) && $_POST['remove_image'] === '1';
+        $galleryData = gecmCollectGalleryImages(
+            $oldRow['gallery_images'] ?? null,
+            $_POST['keep_gallery'] ?? [],
+            'gallery_files',
+            'activities',
+            '',
+            $removeImage ? $existing_photo : ''
+        );
+        $gallery_images = $galleryData['json'];
+
         $photo_url = $existing_photo;
         if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
             $uploadResult = handleImageUpload('image_file', 'activities');
@@ -115,17 +140,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: dept-activities.php?dept=' . $deptCode);
                 exit;
             }
+        } elseif ($removeImage) {
+            $photo_url = !empty($galleryData['list']) ? $galleryData['list'][0] : null;
+        } elseif ($photo_url === '' && !empty($galleryData['list'])) {
+            $photo_url = $galleryData['list'][0];
         }
 
         try {
             $stmt = $pdo->prepare("
                 UPDATE department_activities 
-                SET title = ?, activity_date = ?, image_url = ?, description = ?, external_url = ?, display_order = ?, is_active = ?
+                SET title = ?, activity_date = ?, image_url = ?, gallery_images = ?, description = ?, external_url = ?, display_order = ?, is_active = ?
                 WHERE id = ? AND dept_code = ?
             ");
             $stmt->execute([
-                $title, $activity_date, $photo_url, $description, $external_url, $display_order, $is_active, $id, $deptCode
+                $title, $activity_date, $photo_url, $gallery_images, $description, $external_url, $display_order, $is_active, $id, $deptCode
             ]);
+            gecmCleanupUnusedActivityUploads($pdo, 'department_activities', array_merge([$existing_photo], $galleryData['oldList']), array_merge([(string)$photo_url], $galleryData['list']), $id);
             gecmCacheInvalidate('dept_activities_');
             setFlashMessage('success', 'Activity updated successfully!');
         } catch (Exception $e) {
@@ -147,7 +177,7 @@ if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
     if ($id > 0) {
         try {
-            $imgStmt = $pdo->prepare("SELECT image_url, dept_code FROM department_activities WHERE id = ?");
+            $imgStmt = $pdo->prepare("SELECT image_url, gallery_images, dept_code FROM department_activities WHERE id = ?");
             $imgStmt->execute([$id]);
             $row = $imgStmt->fetch(PDO::FETCH_ASSOC);
             if ($row) {
@@ -155,12 +185,9 @@ if (isset($_GET['delete'])) {
                 $stmt = $pdo->prepare("DELETE FROM department_activities WHERE id = ?");
                 $stmt->execute([$id]);
 
-                if (!empty($row['image_url']) && strpos($row['image_url'], 'uploads/') === 0) {
-                    $phys = __DIR__ . '/../' . $row['image_url'];
-                    if (file_exists($phys)) {
-                        @unlink($phys);
-                    }
-                }
+                $gal = !empty($row['gallery_images']) ? json_decode((string)$row['gallery_images'], true) : [];
+                $filesToClean = array_merge([(string)($row['image_url'] ?? '')], is_array($gal) ? $gal : []);
+                gecmCleanupUnusedActivityUploads($pdo, 'department_activities', $filesToClean, [], $id);
                 gecmCacheInvalidate('dept_activities_');
                 setFlashMessage('success', 'Activity deleted successfully.');
                 header('Location: dept-activities.php?dept=' . urlencode($targetDept));
@@ -361,9 +388,16 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="add_image">Activity Photo / Banner</label>
+                    <label class="form-label" for="add_image">Primary Cover Photo (Optional)</label>
                     <input type="file" name="image_file" id="add_image" class="form-control" accept="image/*">
                     <small style="color: #64748b; font-size: 11px;">Recommended size: 800x500px JPG/PNG/WebP</small>
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
+                    <label class="form-label" style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <i class="far fa-images" style="color:#C2410C;"></i> Multiple Activity Photos (Gallery Slider)
+                    </label>
+                    <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple>
                 </div>
 
                 <div class="form-group">
@@ -420,12 +454,50 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-group">
                     <label class="form-label">Activity Photo / Banner</label>
-                    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px;">
-                        <?php if (!empty($editItem['image_url'])): ?>
-                            <img src="../<?= htmlspecialchars($editItem['image_url']) ?>" style="width: 60px; height: 45px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1;" onerror="this.src='../images/slider/default.jpg'">
+                    <?php if (!empty($editItem['image_url'])): ?>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            <img src="../<?= htmlspecialchars($editItem['image_url']) ?>" style="width: 68px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'">
+                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #dc2626; cursor: pointer; margin: 0;">
+                                <input type="checkbox" name="remove_image" id="deptRemoveCoverChk" value="1">
+                                <span>Delete Current Image</span>
+                            </label>
+                        </div>
+                    <?php endif; ?>
+                    <input type="file" name="image_file" class="form-control" accept="image/*" style="width: 100%;">
+                </div>
+
+                <div class="form-group" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                        <label class="form-label" style="display:flex; align-items:center; gap:8px; margin:0;">
+                            <i class="far fa-images" style="color:#C2410C;"></i> Multiple Activity Photos (Gallery Slider)
+                        </label>
+                        <?php
+                        $deptEditGal = [];
+                        if (!empty($editItem['gallery_images'])) {
+                            $decD = is_array($editItem['gallery_images']) ? $editItem['gallery_images'] : json_decode($editItem['gallery_images'], true);
+                            if (is_array($decD)) $deptEditGal = $decD;
+                        }
+                        if (!empty($deptEditGal) || !empty($editItem['image_url'])):
+                        ?>
+                            <button type="button" onclick="var f=this.closest('form'); f.querySelectorAll('input[name=\'keep_gallery[]\']').forEach(function(c){c.checked=false;}); var rc=document.getElementById('deptRemoveCoverChk'); if(rc){rc.checked=true;}" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer;">
+                                <i class="fas fa-trash-alt"></i> Delete All Images
+                            </button>
                         <?php endif; ?>
-                        <input type="file" name="image_file" class="form-control" accept="image/*" style="flex: 1;">
                     </div>
+                    <?php if (!empty($deptEditGal)): ?>
+                        <p style="font-size:12px; color:#475569; margin:0 0 8px;">Existing Gallery Photos (Uncheck to delete):</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                            <?php foreach ($deptEditGal as $gPath): ?>
+                                <label style="display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; background:#fff; padding:4px; border:1px solid #e2e8f0; border-radius:6px;">
+                                    <img src="../<?= htmlspecialchars(ltrim($gPath, '/')) ?>" alt="Gallery Photo" style="width:64px; height:44px; object-fit:cover; border-radius:4px;">
+                                    <span style="font-size:11px; color:#475569;">
+                                        <input type="checkbox" name="keep_gallery[]" value="<?= htmlspecialchars($gPath) ?>" checked> Keep
+                                    </span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                    <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple>
                 </div>
 
                 <div class="form-group">

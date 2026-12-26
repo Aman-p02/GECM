@@ -36,5 +36,6 @@
         });
     })();
     </script>
+    <script src="../admin/js/multi-photo-picker.js?v=<?= @filemtime(__DIR__ . '/../../admin/js/multi-photo-picker.js') ?: '1' ?>"></script>
 </body>
 </html>
