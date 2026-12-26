@@ -138,7 +138,7 @@ require_once __DIR__ . '/../includes/header.php';
                 $deptTitle = $deptFilterList[$code] ?? $code;
                 $actYear = !empty($act['activity_date']) ? date('Y', strtotime($act['activity_date'])) : '2026';
                 $actDateFormatted = !empty($act['activity_date']) ? date('M d, Y', strtotime($act['activity_date'])) : 'Recent';
-                $photoSrc = !empty($act['image_url']) ? htmlspecialchars($root_path . $act['image_url']) : ($root_path . 'images/hero_campus_1.jpg');
+                $photoSrc = !empty($act['image_url']) ? htmlspecialchars($root_path . $act['image_url']) : '';
                 $modalId = 'actModal_' . $act['id'];
                 $badgeClass = 'badge-' . strtolower($code);
                 $rawDesc = !empty($act['short_description']) ? $act['short_description'] : (!empty($act['description']) ? $act['description'] : '');
@@ -148,9 +148,13 @@ require_once __DIR__ . '/../includes/header.php';
                          data-dept="<?= htmlspecialchars($code) ?>"
                          data-year="<?= htmlspecialchars($actYear) ?>">
                     
-                    <div class="act-card-media">
-                        <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.src='<?= $root_path ?>images/hero_campus_1.jpg'">
-                    </div>
+                    <?php if ($photoSrc !== ''): ?>
+                        <div class="act-card-media">
+                            <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('act-card-media--empty'); this.remove();">
+                        </div>
+                    <?php else: ?>
+                        <div class="act-card-media act-card-media--empty" aria-hidden="true"></div>
+                    <?php endif; ?>
 
                     <div class="act-card-body">
                         <div class="act-card-date">

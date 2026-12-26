@@ -1335,3 +1335,30 @@ h4 {
         font-size: 13.5px;
     }
 }
+
+/* ==========================================================================
+   Global Slow-Appear Scroll Reveal System (Sitewide)
+   Uses :where() for zero specificity so component hover transforms stay intact.
+   ========================================================================== */
+:where(.gecm-reveal) {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+:where(.gecm-reveal.is-revealed) {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.gecm-reveal) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

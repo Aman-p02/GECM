@@ -1,86 +1,190 @@
 /* ==========================================================================
    Student Scholarships & Committee Stylesheet - GEC Modasa
-   Strictly aligned with GECM Design System:
-   - Primary: #0c3b6d (Deep Navy)
-   - Accent: #0284c7 (Ocean Blue)
-   - Accent Warm: #C2410C (Institutional Orange)
-   - Fonts: Inter, sans-serif
+   Unified GECM Theme:
+   - Pure #ffffff background throughout
+   - Institutional Orange accent (#C2410C)
+   - White cards with subtle elevation on hover
+   - Full mobile responsiveness (stacked committee cards <= 680px, 3->2->1 portal grid)
    ========================================================================== */
 
+:root {
+    --sch-accent: #C2410C;
+    --sch-accent-tint: #fff7ed;
+    --sch-accent-border: #ffedd5;
+    --sch-ink: #0f172a;
+    --sch-body: #334155;
+    --sch-muted: #64748b;
+    --sch-border: #e2e8f0;
+}
+
 .sch-page {
-    background-color: #fbfcfd;
-    color: #1f2937;
-    padding: 0 0 70px 0;
+    background-color: #ffffff;
+    color: var(--sch-body);
+    padding: 0 0 80px 0;
     min-height: 80vh;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* ==========================================================================
-   Hero Section
-   ========================================================================== */
-.sch-hero {
-    padding: 34px 0 24px;
-    border-bottom: 1px solid #eef2f6;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+.sch-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    box-sizing: border-box;
 }
 
-.sch-hero-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 36px;
+/* ==========================================================================
+   Seamless Hero Section
+   ========================================================================== */
+.sch-hero {
+    padding: 36px 0 26px;
+    background: #ffffff;
+    border-bottom: none;
 }
 
 .sch-kicker {
     display: inline-block;
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #C2410C;
+    color: var(--sch-accent);
     margin-bottom: 10px;
 }
 
 .sch-heading {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
     color: #000000;
     line-height: 1.15;
     letter-spacing: -0.025em;
-    margin: 0 0 10px 0;
+    margin: 0 0 14px 0;
 }
 
 .sch-lead {
-    font-size: 0.96rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.7;
     color: #475569;
-    max-width: 1100px;
+    max-width: 780px;
+    margin: 0 0 26px 0;
+}
+
+/* Scannable Schemes Overview Cards */
+.sch-schemes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.sch-scheme-box {
+    background: #ffffff;
+    border: 1px solid var(--sch-border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sch-scheme-box:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.09);
+}
+
+.sch-scheme-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sch-scheme-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--sch-accent-tint);
+    border: 1px solid var(--sch-accent-border);
+    color: var(--sch-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sch-scheme-box:hover .sch-scheme-icon {
+    background: var(--sch-accent);
+    border-color: var(--sch-accent);
+    color: #ffffff;
+    transform: scale(1.04);
+}
+
+.sch-scheme-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--sch-ink);
     margin: 0;
 }
 
-/* ==========================================================================
-   Main Content Container
-   ========================================================================== */
-.sch-main-content {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 30px 36px 0;
+.sch-scheme-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-/* Card Wrapper */
+.sch-scheme-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid var(--sch-border);
+    color: var(--sch-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.sch-scheme-tag:hover {
+    background: var(--sch-accent-tint);
+    border-color: var(--sch-accent-border);
+    color: var(--sch-accent);
+    transform: translateY(-1px);
+}
+
+.sch-scheme-note {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--sch-muted);
+}
+
+/* ==========================================================================
+   Committee Table Card
+   ========================================================================== */
 .sch-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    margin-bottom: 34px;
+    border: 1px solid var(--sch-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    margin-bottom: 42px;
     overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sch-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.08);
 }
 
 .sch-card-header {
     padding: 20px 24px;
     background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #f1f5f9;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -88,171 +192,430 @@
     gap: 12px;
 }
 
-.sch-card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0;
+.sch-card-head-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+    min-width: 0;
 }
 
-.sch-card-title i {
-    color: #0284c7;
+.sch-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--sch-accent-tint);
+    border: 1px solid var(--sch-accent-border);
+    color: var(--sch-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Committee Table (Matches Image 3)
-   ========================================================================== */
+.sch-card-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sch-accent);
+    margin-bottom: 2px;
+}
+
+.sch-card-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--sch-ink);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.sch-count-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--sch-accent-tint);
+    border: 1px solid var(--sch-accent-border);
+    color: var(--sch-accent);
+    white-space: nowrap;
+}
+
 .sch-table-wrapper {
     width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
 }
 
 .sch-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     text-align: left;
 }
 
 .sch-table thead th {
     background: #f8fafc;
-    color: #334155;
+    color: var(--sch-ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-weight: 700;
-    font-size: 0.88rem;
-    padding: 14px 20px;
-    border-bottom: 1.5px solid #cbd5e1;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--sch-border);
     white-space: nowrap;
 }
 
 .sch-table tbody td {
-    padding: 13px 20px;
-    border-bottom: 1px solid #e2e8f0;
-    color: #1e293b;
+    padding: 14px 22px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--sch-body);
     vertical-align: middle;
+    transition: background-color 0.2s ease;
 }
 
-.sch-table tbody tr:hover {
-    background-color: #f8fafc;
+.sch-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-/* Group Sub-Header Row */
+.sch-table tbody tr:not(.sch-group-row):hover td {
+    background-color: #fffaf5;
+}
+
+.sch-table tbody tr:not(.sch-group-row):hover .sch-faculty-name {
+    color: var(--sch-accent);
+}
+
+.sch-table tbody tr:not(.sch-group-row):hover .sch-cabin-badge {
+    background: var(--sch-accent-tint);
+    border-color: var(--sch-accent-border);
+    color: var(--sch-accent);
+}
+
 .sch-group-row td {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--sch-accent-tint);
+    color: var(--sch-accent);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-weight: 700;
-    font-size: 0.88rem;
-    padding: 11px 20px;
-    text-align: center;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #cbd5e1;
-    letter-spacing: 0.01em;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-top: 1px solid var(--sch-accent-border);
+    border-bottom: 1px solid var(--sch-accent-border);
 }
 
 .sch-faculty-name {
     font-weight: 600;
-    color: #0f172a;
-    line-height: 1.4;
+    color: var(--sch-ink);
+    line-height: 1.45;
+    transition: color 0.2s ease;
 }
 
 .sch-role-text {
-    color: #334155;
-    line-height: 1.45;
+    color: var(--sch-body);
+    line-height: 1.55;
 }
 
 .sch-cabin-badge {
     font-weight: 600;
-    color: #0284c7;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
+    color: var(--sch-ink);
+    background: #f8fafc;
+    border: 1px solid var(--sch-border);
     padding: 4px 10px;
     border-radius: 6px;
     display: inline-block;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Mobile Committee Cards (Shown <= 680px) */
+.sch-mobile-list {
+    display: none;
+    flex-direction: column;
+    padding: 14px;
+    gap: 12px;
+}
+
+.sch-mobile-group {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sch-accent);
+    background: var(--sch-accent-tint);
+    border: 1px solid var(--sch-accent-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 6px;
+}
+
+.sch-mobile-card {
+    background: #ffffff;
+    border: 1px solid var(--sch-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.sch-mobile-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    background-color: #fffaf5;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.09);
+}
+
+.sch-mobile-card:hover .sch-faculty-name {
+    color: var(--sch-accent);
+}
+
+.sch-mobile-card:hover .sch-cabin-badge {
+    background: var(--sch-accent-tint);
+    border-color: var(--sch-accent-border);
+    color: var(--sch-accent);
+}
+
+.sch-mobile-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 /* ==========================================================================
-   Guidelines Section & Portal Buttons (Matches Image 4)
+   Guidelines Section & Portal Cards Grid
    ========================================================================== */
-.sch-guidelines-section {
-    margin-top: 10px;
+.sch-section-head {
+    margin-bottom: 22px;
 }
 
-.sch-guidelines-heading {
-    font-size: 1.25rem;
+.sch-section-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
     font-weight: 700;
-    color: #0f172a;
-    text-align: center;
-    margin: 0 0 24px 0;
-    letter-spacing: -0.01em;
+    color: var(--sch-ink);
+    margin: 0;
+    letter-spacing: -0.02em;
 }
 
-.sch-portal-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 900px;
-    margin: 0 auto;
+.sch-portals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .sch-portal-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 24px;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border: 1px solid var(--sch-border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
     text-decoration: none;
-    transition: all 0.2s ease-in-out;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sch-portal-card:hover {
-    border-color: #0284c7;
-    background: #f0f9ff;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
+}
+
+.sch-portal-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sch-portal-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--sch-accent-tint);
+    border: 1px solid var(--sch-accent-border);
+    color: var(--sch-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.sch-portal-card:hover .sch-portal-icon {
+    background: var(--sch-accent);
+    border-color: var(--sch-accent);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.sch-portal-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sch-muted);
+    margin-bottom: 2px;
 }
 
 .sch-portal-title {
-    font-size: 1.05rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.04rem;
     font-weight: 700;
-    color: #0284c7;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    color: var(--sch-ink);
+    margin: 0;
+    line-height: 1.3;
 }
 
-.sch-portal-card:hover .sch-portal-title {
-    color: #0369a1;
+.sch-portal-footer {
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sch-portal-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    background: var(--sch-accent);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.18s ease;
+}
+
+.sch-portal-card:hover .sch-portal-action {
+    background: #009dff;
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Scroll Reveal (Slow Appear Animation System)
    ========================================================================== */
-@media (max-width: 768px) {
-    .sch-hero-inner,
-    .sch-main-content {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
+.sch-page.sch-anim-ready .sch-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
 
-    .sch-table thead th,
-    .sch-table tbody td {
-        padding: 11px 14px;
-        font-size: 0.88rem;
-    }
+.sch-page.sch-anim-ready .sch-table tbody tr.sch-reveal {
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
+.sch-page.sch-anim-ready .sch-reveal.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+/* Preserve snappy hover transitions once cards have revealed */
+.sch-page.sch-anim-ready .sch-scheme-box.sch-reveal.is-revealed,
+.sch-page.sch-anim-ready .sch-portal-card.sch-reveal.is-revealed,
+.sch-page.sch-anim-ready .sch-mobile-card.sch-reveal.is-revealed {
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sch-page.sch-anim-ready .sch-scheme-box.sch-reveal.is-revealed:hover {
+    transform: translateY(-3px);
+}
+
+.sch-page.sch-anim-ready .sch-portal-card.sch-reveal.is-revealed:hover {
+    transform: translateY(-2px);
+}
+
+.sch-page.sch-anim-ready .sch-mobile-card.sch-reveal.is-revealed:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sch-page.sch-anim-ready .sch-reveal,
+    .sch-page.sch-anim-ready .sch-reveal.is-revealed,
+    .sch-scheme-box,
+    .sch-scheme-tag,
+    .sch-card,
+    .sch-mobile-card,
     .sch-portal-card {
-        padding: 14px 18px;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 991px) {
+    .sch-schemes-grid,
+    .sch-portals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sch-portal-title {
-        font-size: 0.98rem;
+    .sch-table thead th {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 768px) {
+    .sch-page {
+        padding-bottom: 56px;
+    }
+
+    .sch-container {
+        padding: 0 16px;
+    }
+
+    .sch-hero {
+        padding: 24px 0 18px;
+    }
+
+    .sch-lead {
+        font-size: 0.94rem;
+        margin-bottom: 20px;
+    }
+
+    .sch-schemes-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .sch-scheme-box {
+        padding: 16px 18px;
+    }
+
+    .sch-card-header {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 680px) {
+    .sch-table-wrapper {
+        display: none;
+    }
+
+    .sch-mobile-list {
+        display: flex;
+    }
+
+    .sch-portals-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }

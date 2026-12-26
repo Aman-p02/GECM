@@ -595,10 +595,10 @@
     padding: 38px 44px;
     background: #ffffff;
     border: 1px solid var(--dept-border);
-    border-left: 4px solid var(--dept-accent);
     border-radius: 6px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
     margin-bottom: 36px;
+    transition: var(--dept-transition);
 }
 
 .dept-vision-quote-mark {
@@ -624,6 +624,20 @@
     border: 1px solid var(--dept-border);
     border-radius: 6px;
     padding: 36px;
+    transition: var(--dept-transition);
+}
+
+.dept-charter-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.dept-vision-hero-card:hover,
+.dept-charter-card.dept-vision-hero-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
 }
 
 .dept-charter-card h3 {
@@ -641,13 +655,21 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 8px;
 }
 
 .dept-mission-item {
     display: flex;
     align-items: flex-start;
     gap: 16px;
+    padding: 8px 12px;
+    margin: 0 -12px;
+    border-radius: 6px;
+    transition: var(--dept-transition);
+}
+
+.dept-mission-item:hover {
+    background-color: var(--dept-bg-subtle);
 }
 
 .dept-mission-index {
@@ -658,6 +680,11 @@
     line-height: 1;
     flex-shrink: 0;
     width: 26px;
+    transition: var(--dept-transition);
+}
+
+.dept-mission-item:hover .dept-mission-index {
+    transform: translateX(2px);
 }
 
 .dept-mission-text {
@@ -678,6 +705,13 @@
     border-radius: 6px;
     padding: 28px;
     background: #ffffff;
+    transition: var(--dept-transition);
+}
+
+.dept-obj-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
 }
 
 .dept-obj-card h4 {
@@ -705,17 +739,30 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 6px;
 }
 
 .dept-obj-list li {
     font-size: 0.94rem;
     line-height: 1.7;
     color: var(--dept-body);
+    padding: 6px 10px;
+    margin: 0 -10px;
+    border-radius: 6px;
+    transition: var(--dept-transition);
+}
+
+.dept-obj-list li:hover {
+    background-color: var(--dept-bg-subtle);
 }
 
 .dept-obj-list li strong {
     color: #111111;
+    transition: color 0.2s ease;
+}
+
+.dept-obj-list li:hover strong {
+    color: var(--dept-accent);
 }
 
 /* Laboratory facilities cards */

@@ -6,11 +6,124 @@
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/upload_helper.php';
 require_once __DIR__ . '/../includes/cell_activities_helper.php';
+require_once __DIR__ . '/../includes/student_forms_helper.php';
 checkAdminAuth();
 
 $pdo = getDBConnection();
 if ($pdo) {
     initCellActivitiesTable($pdo);
+    gecmEnsureStudentFormsTable($pdo);
+}
+
+if (empty($_SESSION['ssip_pdf_csrf'])) {
+    $_SESSION['ssip_pdf_csrf'] = bin2hex(random_bytes(32));
+}
+$ssipPdfCsrf = $_SESSION['ssip_pdf_csrf'];
+$ssipAllowedSections = [
+    'SSIP Cell (How to Apply)',
+    'SSIP Cell (Approved Lists)',
+    'SSIP Cell (Custom Approval Lists)'
+];
+$ssipCustomSectionName = 'SSIP Cell (Custom Approval Lists)';
+$dicAllowedSections = [
+    'DIC Cell (MoUs & Documents)',
+    'DIC Cell (Custom MoUs)'
+];
+$dicCustomSectionName = 'DIC Cell (Custom MoUs)';
+$cellDocAllowedSections = array_merge($ssipAllowedSections, $dicAllowedSections);
+
+function processSsipDocUploadOrUrl(string $formKey, string $uploadDir, ?string $prevFilePath, bool $allowEmpty = false): array {
+    $file = $_FILES['doc_file'] ?? ($_FILES['pdf_file'] ?? null);
+    $hasUploadedFile = $file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK;
+    $docUrl = trim((string)($_POST['doc_url'] ?? ''));
+
+    $deleteOldLocalFile = static function (?string $oldPath, string $keepFilename = '') use ($uploadDir): void {
+        if (!empty($oldPath) && !preg_match('#^https?://#i', $oldPath)) {
+            $oldBase = basename($oldPath);
+            if ($oldBase !== '' && $oldBase !== $keepFilename && is_file($uploadDir . $oldBase)) {
+                @unlink($uploadDir . $oldBase);
+            }
+        }
+    };
+
+    if ($hasUploadedFile) {
+        $origName = basename((string)($file['name'] ?? 'document'));
+        $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+        $allowedExts = ['pdf', 'xlsx', 'xls', 'csv', 'docx', 'doc', 'pptx', 'ppt'];
+        if (!in_array($ext, $allowedExts, true)) {
+            return ['ok' => false, 'error' => 'Allowed file types: PDF, Excel (.xlsx, .xls, .csv), Word (.docx, .doc), PowerPoint (.pptx, .ppt).'];
+        }
+        if ((int)($file['size'] ?? 0) > 15 * 1024 * 1024) {
+            return ['ok' => false, 'error' => 'Uploaded file exceeds the maximum limit of 15 MB.'];
+        }
+
+        $fh = @fopen($file['tmp_name'], 'rb');
+        $head = $fh ? fread($fh, 2048) : '';
+        if ($fh) fclose($fh);
+
+        $sigValid = false;
+        if ($ext === 'pdf') {
+            $sigValid = (substr($head, 0, 5) === '%PDF-');
+        } elseif (in_array($ext, ['xlsx', 'docx', 'pptx'], true)) {
+            $sigValid = (substr($head, 0, 4) === "PK\x03\x04" || substr($head, 0, 4) === "PK\x05\x06");
+        } elseif (in_array($ext, ['xls', 'doc', 'ppt'], true)) {
+            $sigValid = (substr($head, 0, 8) === "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1") || ($ext === 'doc' && substr($head, 0, 5) === "{\\rtf");
+        } elseif ($ext === 'csv') {
+            $sigValid = ($head !== '' && strpos($head, "\0") === false && stripos($head, '<?php') === false);
+        }
+
+        if (!$sigValid) {
+            return ['ok' => false, 'error' => 'Uploaded file content does not match the selected document format.'];
+        }
+
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        $htaccessPath = $uploadDir . '.htaccess';
+        if (!file_exists($htaccessPath)) {
+            file_put_contents($htaccessPath, "Options -Indexes -ExecCGI\n<FilesMatch \"\\.(php|phtml|php3|php4|php5|php7|php8|phar|cgi|pl|py|sh|exe)$\">\n    Require all denied\n</FilesMatch>\n");
+        }
+
+        $safeFilename = $formKey . '_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $uploadDir . $safeFilename)) {
+            return ['ok' => false, 'error' => 'Could not save uploaded file to server.'];
+        }
+
+        $bytes = (int)($file['size'] ?? 0);
+        $sizeStr = ($bytes >= 1048576) ? number_format($bytes / 1048576, 2) . ' MB' : max(1, (int)round($bytes / 1024)) . ' KB';
+        $deleteOldLocalFile($prevFilePath, $safeFilename);
+
+        return [
+            'ok' => true,
+            'empty' => false,
+            'file_path' => 'uploads/student_forms/' . $safeFilename,
+            'file_size' => $sizeStr,
+            'original_name' => $origName,
+            'msg' => 'SSIP document uploaded successfully!'
+        ];
+    }
+
+    if ($docUrl !== '') {
+        $scheme = strtolower((string)parse_url($docUrl, PHP_URL_SCHEME));
+        if (!in_array($scheme, ['http', 'https'], true) || !filter_var($docUrl, FILTER_VALIDATE_URL) || strlen($docUrl) > 500) {
+            return ['ok' => false, 'error' => 'Please enter a valid http/https Google Doc, Sheet, or Drive URL (max 500 chars).'];
+        }
+        $deleteOldLocalFile($prevFilePath);
+        return [
+            'ok' => true,
+            'empty' => false,
+            'file_path' => $docUrl,
+            'file_size' => 'LINK',
+            'original_name' => 'Google Doc / External Link',
+            'msg' => 'SSIP document link saved successfully!'
+        ];
+    }
+
+    if ($allowEmpty) {
+        return ['ok' => true, 'empty' => true, 'file_path' => null, 'file_size' => null, 'original_name' => null, 'msg' => 'Approval list created.'];
+    }
+
+    return ['ok' => false, 'error' => 'Please upload an Excel/Word/PDF file OR paste a Google Doc/Drive link.'];
 }
 
 $categories = [
@@ -224,6 +337,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header("Location: cell-activities.php?category={$category}");
         exit;
+    } elseif (in_array($action, ['upload_ssip_pdf', 'remove_ssip_pdf', 'add_ssip_approval_list', 'delete_ssip_approval_list'], true)) {
+        $returnCat = (strtolower(trim((string)($_POST['return_category'] ?? 'ssip'))) === 'dic') ? 'dic' : 'ssip';
+        $redirectBackUrl = 'cell-activities.php?category=' . $returnCat;
+
+        $submittedCsrf = (string)($_POST['csrf_token'] ?? '');
+        if ($submittedCsrf === '' || !hash_equals($ssipPdfCsrf, $submittedCsrf)) {
+            setFlashMessage('danger', 'Invalid security token. Please refresh and try again.');
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
+
+        $uploadDir = __DIR__ . '/../uploads/student_forms/';
+
+        if ($action === 'add_ssip_approval_list') {
+            $listTitle = trim((string)($_POST['list_title'] ?? ''));
+            if ($listTitle === '' || strlen($listTitle) > 255) {
+                setFlashMessage('danger', 'Please enter a valid Document / List Title (max 255 chars).');
+                header('Location: ' . $redirectBackUrl);
+                exit;
+            }
+
+            $defaultSection = ($returnCat === 'dic') ? $dicCustomSectionName : $ssipCustomSectionName;
+            $targetSection = trim((string)($_POST['target_section'] ?? $defaultSection));
+            if (!in_array($targetSection, $cellDocAllowedSections, true)) {
+                $targetSection = $defaultSection;
+            }
+
+            $keyPrefix = ($returnCat === 'dic') ? 'dic_mou_' : 'ssip_approval_';
+            $newKey = $keyPrefix . bin2hex(random_bytes(5));
+            $res = processSsipDocUploadOrUrl($newKey, $uploadDir, null, true);
+            if (!$res['ok']) {
+                setFlashMessage('danger', $res['error']);
+                header('Location: ' . $redirectBackUrl);
+                exit;
+            }
+
+            $ins = $pdo->prepare("INSERT INTO `student_section_forms` (`form_key`, `form_title`, `section_name`, `file_path`, `file_size`, `original_name`) VALUES (?, ?, ?, ?, ?, ?)");
+            $ins->execute([$newKey, $listTitle, $targetSection, $res['file_path'], $res['file_size'], $res['original_name']]);
+
+            setFlashMessage('success', "Document '{$listTitle}' added successfully!");
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
+
+        $formKey = trim((string)($_POST['form_key'] ?? ''));
+        if ($formKey === '' || !preg_match('/^[a-z0-9_]{3,80}$/', $formKey)) {
+            setFlashMessage('danger', 'Invalid document selection.');
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
+
+        $stmtPrev = $pdo->prepare("SELECT `file_path`, `section_name` FROM `student_section_forms` WHERE `form_key` = ?");
+        $stmtPrev->execute([$formKey]);
+        $prevRow = $stmtPrev->fetch(PDO::FETCH_ASSOC);
+
+        if (!$prevRow || !in_array($prevRow['section_name'], $cellDocAllowedSections, true)) {
+            setFlashMessage('danger', 'Document record not found.');
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
+
+        if ($action === 'upload_ssip_pdf') {
+            $res = processSsipDocUploadOrUrl($formKey, $uploadDir, $prevRow['file_path'] ?? null, false);
+            if (!$res['ok']) {
+                setFlashMessage('danger', $res['error']);
+                header('Location: ' . $redirectBackUrl);
+                exit;
+            }
+
+            $pdo->prepare("UPDATE `student_section_forms` SET `file_path` = ?, `file_size` = ?, `original_name` = ? WHERE `form_key` = ?")
+                ->execute([$res['file_path'], $res['file_size'], $res['original_name'], $formKey]);
+
+            setFlashMessage('success', $res['msg']);
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
+
+        if ($action === 'remove_ssip_pdf' || $action === 'delete_ssip_approval_list') {
+            if (!empty($prevRow['file_path']) && !preg_match('#^https?://#i', (string)$prevRow['file_path'])) {
+                $oldBase = basename((string)$prevRow['file_path']);
+                if ($oldBase !== '' && is_file($uploadDir . $oldBase)) {
+                    @unlink($uploadDir . $oldBase);
+                }
+            }
+
+            if ($action === 'delete_ssip_approval_list') {
+                $pdo->prepare("DELETE FROM `student_section_forms` WHERE `form_key` = ?")
+                    ->execute([$formKey]);
+                setFlashMessage('info', 'Document permanently deleted.');
+            } else {
+                $pdo->prepare("UPDATE `student_section_forms` SET `file_path` = NULL, `file_size` = NULL, `original_name` = NULL WHERE `form_key` = ?")
+                    ->execute([$formKey]);
+                setFlashMessage('info', 'Attached file / link cleared.');
+            }
+            header('Location: ' . $redirectBackUrl);
+            exit;
+        }
     }
 }
 
@@ -467,6 +677,162 @@ require_once __DIR__ . '/includes/header.php';
         </table>
     </div>
 </div>
+
+<?php if ($selectedCategory === 'ssip' || $selectedCategory === 'dic'):
+    $isDicAdmin = ($selectedCategory === 'dic');
+    $allCellDocRows = $isDicAdmin ? gecmGetDicDocuments($pdo) : gecmGetSsipDocuments($pdo);
+    $docCardTitle = $isDicAdmin
+        ? 'DIC Cell Official MoUs &amp; Documents (About DIC Tab)'
+        : 'SSIP Cell Official Documents &amp; Approval Lists (About SSIP Tab)';
+    $docCardDesc = $isDicAdmin
+        ? 'Manage MoUs and official documents displayed inside About DIC. Paste a Google Doc / Sheet / Drive link OR upload a PDF, Word, or Excel file.'
+        : 'Paste a Google Doc / Sheet / Drive link OR upload an Excel (.xlsx, .xls, .csv), Word (.doc, .docx), or PDF file. You can also add new future Approval Lists below.';
+    $docViewHref = $isDicAdmin ? '../activities/ssip-dic-activities.php?type=dic_about' : '../activities/ssip-dic-activities.php?type=ssip_about';
+    $docViewLabel = $isDicAdmin ? 'View About DIC' : 'View About SSIP';
+    $addHeading = $isDicAdmin
+        ? 'Add New MoU / Document (Future DIC Collaborations)'
+        : 'Add New Approval List (Future PoC / SSIP Releases)';
+    $addTitleLabel = $isDicAdmin ? 'MoU / Document Title' : 'Approval List Title';
+    $addTitlePlaceholder = $isDicAdmin ? 'e.g. MoU with Industry Partner 2026' : 'e.g. List of approved PoCs (SSIP 3.0)';
+    $addBtnLabel = $isDicAdmin ? '+ Add MoU / Document' : '+ Add Approval List';
+    $customSectionMatch = $isDicAdmin ? $dicCustomSectionName : $ssipCustomSectionName;
+    $customBadgeText = $isDicAdmin ? 'Added MoU' : 'Added Approval List';
+?>
+<div class="admin-card" style="margin-top: 24px;">
+    <div class="card-top" style="flex-wrap: wrap; gap: 14px;">
+        <div class="card-title-group">
+            <h2 class="card-title"><?= $docCardTitle ?></h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin: 4px 0 0;">
+                <?= htmlspecialchars($docCardDesc) ?>
+            </p>
+        </div>
+        <div style="margin-left: auto;">
+            <a href="<?= htmlspecialchars($docViewHref) ?>" target="_blank" class="btn btn-secondary" style="font-size: 0.86rem; padding: 7px 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <i class="fas fa-external-link-alt"></i> <?= htmlspecialchars($docViewLabel) ?>
+            </a>
+        </div>
+    </div>
+
+    <!-- Add Future Document / Approval List Form -->
+    <form method="POST" action="cell-activities.php?category=<?= htmlspecialchars($selectedCategory) ?>" enctype="multipart/form-data" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; margin: 16px 0 20px;">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($ssipPdfCsrf) ?>">
+        <input type="hidden" name="action" value="add_ssip_approval_list">
+        <input type="hidden" name="return_category" value="<?= htmlspecialchars($selectedCategory) ?>">
+        <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 10px;">
+            <i class="fas fa-plus-circle" style="color: #C2410C; margin-right: 6px;"></i> <?= htmlspecialchars($addHeading) ?>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end;">
+            <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;"><?= htmlspecialchars($addTitleLabel) ?> <span style="color: #dc2626;">*</span></label>
+                <input type="text" name="list_title" required maxlength="255" placeholder="<?= htmlspecialchars($addTitlePlaceholder) ?>" class="form-control" style="padding: 7px 10px; font-size: 13px;">
+            </div>
+            <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Google Doc / Sheet / Drive URL (Optional)</label>
+                <input type="url" name="doc_url" placeholder="https://docs.google.com/..." class="form-control" style="padding: 7px 10px; font-size: 13px;">
+            </div>
+            <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">OR Upload Excel / Word / PDF (Optional)</label>
+                <input type="file" name="doc_file" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.ppt,.pptx" class="form-control" style="padding: 6px 8px; font-size: 12.5px;">
+            </div>
+            <div>
+                <button type="submit" class="btn-add-new" style="width: 100%; padding: 8px 14px; font-size: 13px;">
+                    <?= htmlspecialchars($addBtnLabel) ?>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Document Title</th>
+                    <th>Section</th>
+                    <th>Current Status</th>
+                    <th style="min-width: 340px;">Google Doc / Drive Link OR Upload Excel / Doc / PDF</th>
+                    <th style="width: 110px; text-align: center;">Delete Row</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($allCellDocRows)): ?>
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 28px; color: #94a3b8;">
+                            No documents added yet. Use the form above to add a new item.
+                        </td>
+                    </tr>
+                <?php endif; ?>
+                <?php foreach ($allCellDocRows as $sKey => $sForm):
+                    $isCustom = ($sForm['section_name'] === $customSectionMatch);
+                    $rawPath = trim((string)($sForm['file_path'] ?? ''));
+                    $isExternalUrl = $rawPath !== '' && preg_match('#^https?://#i', $rawPath) && filter_var($rawPath, FILTER_VALIDATE_URL);
+                    $hasLocalFile = !$isExternalUrl && $rawPath !== '' && is_file(__DIR__ . '/../' . ltrim($rawPath, '/'));
+                    $hasDoc = $isExternalUrl || $hasLocalFile;
+                    $viewHref = $isExternalUrl ? $rawPath : ('../' . ltrim($rawPath, '/'));
+                ?>
+                    <tr>
+                        <td>
+                            <strong><?= htmlspecialchars($sForm['form_title']) ?></strong>
+                        </td>
+                        <td><span class="badge <?= $isCustom ? 'badge-primary' : 'badge-secondary' ?>"><?= $isCustom ? $customBadgeText : htmlspecialchars($sForm['section_name']) ?></span></td>
+                        <td>
+                            <?php if ($hasDoc): ?>
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <span class="badge badge-success"><?= $isExternalUrl ? 'Link Saved' : 'File Uploaded' ?></span>
+                                    <a href="<?= htmlspecialchars($viewHref) ?>" target="_blank" rel="noopener noreferrer" class="btn-table-action" title="Open Document">
+                                        <i class="fas <?= $isExternalUrl ? 'fa-external-link-alt' : 'fa-file-alt' ?>"></i>
+                                    </a>
+                                    <form method="POST" action="cell-activities.php?category=<?= htmlspecialchars($selectedCategory) ?>" style="display: inline;" onsubmit="return confirm('Clear only the uploaded file/link (keeps this row)?');">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($ssipPdfCsrf) ?>">
+                                        <input type="hidden" name="action" value="remove_ssip_pdf">
+                                        <input type="hidden" name="return_category" value="<?= htmlspecialchars($selectedCategory) ?>">
+                                        <input type="hidden" name="form_key" value="<?= htmlspecialchars($sKey) ?>">
+                                        <button type="submit" class="btn-table-action btn-delete" title="Clear Attached File / Link">
+                                            <i class="fas fa-unlink"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <?php if ($isExternalUrl): ?>
+                                    <div style="font-size: 11.5px; color: #64748b; margin-top: 4px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="<?= htmlspecialchars($rawPath) ?>"><?= htmlspecialchars($rawPath) ?></div>
+                                <?php elseif (!empty($sForm['original_name'])): ?>
+                                    <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;"><?= htmlspecialchars($sForm['original_name']) ?></div>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <span class="badge badge-secondary">Not Added</span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <form method="POST" action="cell-activities.php?category=<?= htmlspecialchars($selectedCategory) ?>" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 6px;">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($ssipPdfCsrf) ?>">
+                                <input type="hidden" name="action" value="upload_ssip_pdf">
+                                <input type="hidden" name="return_category" value="<?= htmlspecialchars($selectedCategory) ?>">
+                                <input type="hidden" name="form_key" value="<?= htmlspecialchars($sKey) ?>">
+                                <input type="url" name="doc_url" value="<?= $isExternalUrl ? htmlspecialchars($rawPath) : '' ?>" placeholder="Paste Google Doc / Sheet / Drive URL (https://...)" class="form-control" style="padding: 6px 10px; font-size: 12.5px;">
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <input type="file" name="doc_file" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.ppt,.pptx" class="form-control" style="flex: 1; min-width: 190px; padding: 5px 8px; font-size: 12px;">
+                                    <button type="submit" class="btn-primary" style="padding: 7px 14px; font-size: 13px; white-space: nowrap;">
+                                        <i class="fas fa-save"></i> <?= $hasDoc ? 'Update' : 'Save' ?>
+                                    </button>
+                                </div>
+                            </form>
+                        </td>
+                        <td style="text-align: center;">
+                            <form method="POST" action="cell-activities.php?category=<?= htmlspecialchars($selectedCategory) ?>" onsubmit="return confirm('Permanently delete this entire item from Admin & Website?');">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($ssipPdfCsrf) ?>">
+                                <input type="hidden" name="action" value="delete_ssip_approval_list">
+                                <input type="hidden" name="return_category" value="<?= htmlspecialchars($selectedCategory) ?>">
+                                <input type="hidden" name="form_key" value="<?= htmlspecialchars($sKey) ?>">
+                                <button type="submit" class="btn-action btn-delete" title="Permanently Delete Row">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<?php endif; ?>
 
 <!-- ==========================================================================
      MODAL WINDOW STYLES (CRITICAL OVERLAY & DIALOG FIX)

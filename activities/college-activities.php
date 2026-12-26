@@ -144,13 +144,17 @@ require_once __DIR__ . '/../includes/header.php';
                 $eventDate = !empty($event['event_date']) ? date('M d, Y', strtotime($event['event_date'])) : 'Annual Flagship';
                 $photoSrc = !empty($event['image_url']) 
                     ? ((strpos($event['image_url'], 'http') === 0) ? htmlspecialchars($event['image_url']) : htmlspecialchars($root_path . $event['image_url'])) 
-                    : ($root_path . 'images/hero_campus_1.jpg');
+                    : '';
                 $modalId = 'eventModal_' . $event['id'];
             ?>
                 <article class="act-card dept-card-college act-reveal" data-year="<?= htmlspecialchars($evYear) ?>">
-                    <div class="act-card-media">
-                        <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($event['title']) ?>" loading="lazy" onerror="this.src='<?= $root_path ?>images/hero_campus_1.jpg'">
-                    </div>
+                    <?php if ($photoSrc !== ''): ?>
+                        <div class="act-card-media">
+                            <img src="<?= $photoSrc ?>" alt="<?= htmlspecialchars($event['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('act-card-media--empty'); this.remove();">
+                        </div>
+                    <?php else: ?>
+                        <div class="act-card-media act-card-media--empty" aria-hidden="true"></div>
+                    <?php endif; ?>
 
                     <div class="act-card-body">
                         <div class="act-card-date">

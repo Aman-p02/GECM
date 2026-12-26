@@ -57,14 +57,16 @@ $deptActivities = gecmFetchDeptTabCached('dept_activities', $deptCode, $pdo ?? n
             <!-- Editorial Activities Grid -->
             <div class="dept-activities-grid">
                 <?php foreach ($deptActivities as $act):
-                    $photoSrc = !empty($act['image_url']) ? $root_path . $act['image_url'] : $root_path . 'images/hero_campus_1.jpg';
+                    $photoSrc = !empty($act['image_url']) ? $root_path . $act['image_url'] : '';
                     $modalId = 'actModal_' . $act['id'];
                 ?>
                     <article class="activity-card">
-                        <?php if (!empty($act['image_url'])): ?>
+                        <?php if ($photoSrc !== ''): ?>
                             <div class="activity-card-media">
-                                <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.src='<?= $root_path ?>images/hero_campus_1.jpg'">
+                                <img src="<?= htmlspecialchars($photoSrc) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('activity-card-media--empty'); this.remove();">
                             </div>
+                        <?php else: ?>
+                            <div class="activity-card-media activity-card-media--empty" aria-hidden="true"></div>
                         <?php endif; ?>
 
                         <div class="activity-card-body">

@@ -140,132 +140,9 @@ function seedCellActivitiesIfEmpty($pdo) {
  */
 function getCellActivitiesFallbackData() {
     return [
-        'ssip' => [
-            [
-                'id' => 101,
-                'category' => 'ssip',
-                'title' => 'SSIP 2.0 State-Level Innovation & Ideation Bootcamp',
-                'activity_date' => '2026-09-18',
-                'image_url' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'A premier 2-day intensive innovation bootcamp guiding over 150 student innovators across North Gujarat through design thinking, business model canvas, and proof-of-concept development under the Student Startup & Innovation Policy (SSIP 2.0).',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 102,
-                'category' => 'ssip',
-                'title' => 'Prototype Grant Sanction & Mentorship Sprint',
-                'activity_date' => '2025-11-10',
-                'image_url' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Sanction of prototype funding and milestone grants to 14 multidisciplinary student startup projects evaluated by an expert industry scrutiny committee, enabling patent-ready hardware and software builds.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 103,
-                'category' => 'ssip',
-                'title' => 'IPR & Patent Drafting Awareness Workshop',
-                'activity_date' => '2024-08-22',
-                'image_url' => 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Comprehensive capacity-building workshop on Intellectual Property Rights (IPR), prior-art patent searching techniques, and provisional patent drafting procedures for engineering innovators.',
-                'external_url' => '#'
-            ]
-        ],
-        'dic' => [
-            [
-                'id' => 201,
-                'category' => 'dic',
-                'title' => 'Design Thinking & Rapid Prototyping Challenge',
-                'activity_date' => '2026-08-25',
-                'image_url' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Design Innovation Centre (DIC) Modasa Spoke conducted a 36-hour design sprint focused on smart automation, assistive devices, and frugal engineering solutions for regional agrarian and industrial challenges.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 202,
-                'category' => 'dic',
-                'title' => 'Hands-on Workshop on 3D Printing & Additive Fabrication',
-                'activity_date' => '2025-07-14',
-                'image_url' => 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Intensive technical training on 3D CAD modeling, slicing algorithms, and additive fabrication utilizing high-precision DIC 3D printers, CNC milling units, and rapid prototype fabrication tools.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 203,
-                'category' => 'dic',
-                'title' => 'Industrial Problem Identification & Solution Exhibition',
-                'activity_date' => '2024-09-05',
-                'image_url' => 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Exhibition showcasing student design prototypes addressing real manufacturing challenges faced by ceramic, textile, and agricultural processing enterprises in Sabarkantha and Aravalli districts.',
-                'external_url' => '#'
-            ]
-        ],
-        'rusa' => [
-            [
-                'id' => 301,
-                'category' => 'rusa',
-                'title' => 'Smart Classrooms & Digital Infrastructure Upgrade under RUSA',
-                'activity_date' => '2026-06-10',
-                'image_url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Modernization of institutional classrooms and seminar halls with interactive smart flat panels, acoustic audio systems, and high-speed campus networking funded under RUSA Component 9 grants.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 302,
-                'category' => 'rusa',
-                'title' => 'Advanced Research Instrumentation & Lab Modernization',
-                'activity_date' => '2025-04-22',
-                'image_url' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'Commissioning of precision testing instruments, high-temperature furnace units, and advanced computational workstations supported by RUSA institutional development funding.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 303,
-                'category' => 'rusa',
-                'title' => 'Faculty Quality Improvement & Research Capacity Building FDP',
-                'activity_date' => '2024-11-18',
-                'image_url' => 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'A state-level Faculty Development Programme aimed at enhancing research publication quality, sponsored project drafting, and emerging technology pedagogical methods.',
-                'external_url' => '#'
-            ]
-        ],
+        'ssip' => [],
+        'dic' => [],
+        'rusa' => [],
         'gymkhana' => [
             [
                 'id' => 401,
@@ -861,10 +738,6 @@ function getActivityImages($activity, $root_path = '') {
                 }
             }
         }
-    }
-
-    if (empty($images)) {
-        $images[] = $root_path . 'images/hero_campus_1.jpg';
     }
 
     return $images;

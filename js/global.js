@@ -491,4 +491,170 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    // Global Slow-Appear Scroll Reveal System (Applies sitewide across all public pages)
+    function initGlobalScrollReveal() {
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+        const hasDeptScript = Boolean(document.querySelector('script[src*="department.js"]'));
+        const skipClosestSelector = [
+            "header.site-header",
+            ".hdr-nav",
+            ".hdr-dropdown",
+            ".dept-subnav-bar",
+            ".md-subnav-bar",
+            ".fac-subnav-bar",
+            ".chapters-nav-bar",
+            ".rules-subnav-bar",
+            ".modal",
+            '[role="dialog"]',
+            '[aria-modal="true"]',
+            ".act-modal-overlay",
+            ".chapters-lightbox",
+            ".home-modal-overlay",
+            ".back-to-top-btn",
+            ".govt-hero",
+            ".news-ticker-container",
+            ".custom-select-menu"
+        ].join(", ");
+
+        const revealSelectors = [
+            '[class*="-hero"]:not(.govt-hero) > [class*="container"]',
+            '[class*="-hero-banner"] > [class*="container"]',
+            '[class*="-hero-inner"]',
+            '[class*="-about-hero"] > [class*="grid"]',
+            ".events-hub-header",
+            ".notice-board",
+            ".recent-events-card",
+            ".latest-shots-card",
+            ".dept-header",
+            ".dept-wrapper",
+            ".alumni-header",
+            ".alumni-wrapper",
+            '[class*="-section-header"]',
+            ".section-header",
+            ".dept-story-body",
+            ".dept-stats-strip",
+            ".about-metrics-strip",
+            ".pr-metrics-grid > *",
+            ".hostel-stats-grid > *",
+            ".rti-lead-box",
+            ".hostel-panel",
+            ".dept-table-wrap",
+            ".coh-table-wrap",
+            ".theme-table-wrap",
+            '[class*="-table-wrap"]',
+            '[class*="-card"]',
+            ".about-affil-item",
+            ".vm-mission-item",
+            ".rti-objective-item",
+            ".contact-item",
+            ".dev-info-item",
+            ".pr-pub-item",
+            ".pr-qual-row",
+            ".dept-mission-item",
+            ".dept-obj-list > li",
+            ".footer .footer-col",
+            ".footer-bottom"
+        ].join(", ");
+
+        function cleanupReveal(el) {
+            if (!el.classList.contains("gecm-reveal")) return;
+            el.classList.remove("gecm-reveal", "is-revealed");
+            el.dataset.gecmDone = "1";
+        }
+
+        function markRevealed(el, delay) {
+            setTimeout(() => {
+                if (!el.classList.contains("gecm-reveal")) return;
+                el.classList.add("is-revealed");
+                let cleaned = false;
+                const onEnd = (ev) => {
+                    if (ev.target === el && ev.propertyName === "opacity") {
+                        cleaned = true;
+                        el.removeEventListener("transitionend", onEnd);
+                        cleanupReveal(el);
+                    }
+                };
+                el.addEventListener("transitionend", onEnd);
+                setTimeout(() => {
+                    if (!cleaned) {
+                        el.removeEventListener("transitionend", onEnd);
+                        cleanupReveal(el);
+                    }
+                }, 1150);
+            }, delay);
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            let batchIdx = 0;
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const target = entry.target;
+                const delay = Math.min(batchIdx * 60, 300);
+                batchIdx += 1;
+                markRevealed(target, delay);
+                obs.unobserve(target);
+            });
+        }, {
+            root: null,
+            rootMargin: "0px 0px -24px 0px",
+            threshold: 0.02
+        });
+
+        function shouldSkip(el) {
+            if (!el || el.dataset.gecmDone === "1" || el.classList.contains("gecm-reveal")) return true;
+            if (el.classList.contains("act-reveal") || el.classList.contains("sch-reveal") || el.classList.contains("student-reveal")) return true;
+            if (el.closest(".act-reveal, .sch-reveal, .student-reveal")) return true;
+            if (hasDeptScript && el.classList.contains("dept-reveal")) return true;
+            if (el.closest(skipClosestSelector)) return true;
+            if (el.closest(".dept-tab-pane:not(.active), .fac-tab-pane:not(.is-active)")) return true;
+            const style = window.getComputedStyle(el);
+            if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return true;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) return true;
+            return false;
+        }
+
+        function scanRevealTargets(root = document) {
+            if (!root || !root.querySelectorAll) return;
+            const candidates = Array.from(root.querySelectorAll(revealSelectors));
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            let initialIdx = 0;
+
+            candidates.forEach(el => {
+                if (shouldSkip(el)) return;
+                const rect = el.getBoundingClientRect();
+                el.classList.add("gecm-reveal");
+
+                if (rect.top < vh - 16 && rect.bottom > 0) {
+                    const delay = Math.min(40 + initialIdx * 55, 340);
+                    initialIdx += 1;
+                    requestAnimationFrame(() => markRevealed(el, delay));
+                } else {
+                    observer.observe(el);
+                }
+            });
+        }
+
+        scanRevealTargets(document);
+
+        // Re-scan when tab panes switch across department/facilities/rules/chapters/disclosure/principal pages
+        document.addEventListener("click", (e) => {
+            const tabTrigger = e.target.closest("[data-tab], [data-tab-target], .dept-subnav-link, .rules-nav-link, .chapters-nav-link, .fac-subnav-link, .md-subnav-link, .pr-tab-btn");
+            if (!tabTrigger) return;
+            setTimeout(() => {
+                requestAnimationFrame(() => scanRevealTargets(document));
+            }, 60);
+        });
+
+        window.addEventListener("hashchange", () => {
+            setTimeout(() => {
+                requestAnimationFrame(() => scanRevealTargets(document));
+            }, 80);
+        });
+    }
+
+    initGlobalScrollReveal();
 });

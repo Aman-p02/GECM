@@ -51,18 +51,10 @@ if (!in_array($activeTab, $validTabs)) {
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="act-hub-page" id="mainContent">
+<div class="act-hub-page has-fac-top-nav" id="mainContent">
 
-    <!-- Page Hero Banner -->
-    <header class="act-hero">
-        <div class="act-hero-inner act-reveal">
-            <span class="act-kicker">ACADEMIC &amp; RESEARCH LEADERSHIP</span>
-            <h1 class="act-heading" style="margin-bottom: 0;">Faculty Activities</h1>
-        </div>
-    </header>
-
-    <!-- Sub-Navigation Bar (Matches Department Sub-Navbar Style) -->
-    <nav class="fac-subnav-bar act-reveal" id="facSubNav" aria-label="Faculty Activities Navigation">
+    <!-- Sub-Navigation Bar (Placed above Faculty Activities hero) -->
+    <nav class="fac-subnav-bar" id="facSubNav" aria-label="Faculty Activities Navigation">
         <div class="fac-subnav-container">
             <div class="fac-subnav-wrap">
                 <ul class="fac-subnav-list" role="tablist">
@@ -103,6 +95,14 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </nav>
+
+    <!-- Page Hero Banner -->
+    <header class="act-hero">
+        <div class="act-hero-inner act-reveal">
+            <span class="act-kicker">ACADEMIC &amp; RESEARCH LEADERSHIP</span>
+            <h1 class="act-heading" style="margin-bottom: 0;">Faculty Activities</h1>
+        </div>
+    </header>
 
     <!-- Tab Contents Container -->
     <main class="act-container" style="max-width: 1320px; margin: 0 auto; padding: 0 24px;">
@@ -277,7 +277,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // =========================================================================
     const revealSelectors = [
         '.fac-table-card',
-        '.fac-subnav-bar',
         '.act-hero-inner'
     ];
 

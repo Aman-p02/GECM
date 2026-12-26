@@ -85,19 +85,23 @@ require_once __DIR__ . '/../includes/header.php';
                 $evYear = !empty($act['activity_date']) ? date('Y', strtotime($act['activity_date'])) : '2026';
                 $eventDate = !empty($act['activity_date']) ? date('M d, Y', strtotime($act['activity_date'])) : 'Official Training';
                 $images = getActivityImages($act, $root_path);
-                $primaryPhoto = !empty($images[0]) ? $images[0] : ($root_path . 'images/hero_campus_1.jpg');
+                $primaryPhoto = !empty($images[0]) ? $images[0] : '';
                 $modalId = 'actModal_' . $act['id'];
                 $sliderId = 'slider_' . $act['id'];
             ?>
                 <article class="act-card act-reveal" data-year="<?= htmlspecialchars($evYear) ?>">
-                    <div class="act-card-media" style="cursor: pointer;" onclick="openActModal('<?= $modalId ?>')">
-                        <img src="<?= htmlspecialchars($primaryPhoto) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.src='<?= $root_path ?>images/hero_campus_1.jpg'">
-                        <?php if (count($images) > 1): ?>
-                            <span class="act-card-photo-count" title="<?= count($images) ?> Photos">
-                                <i class="far fa-images"></i> <?= count($images) ?>
-                            </span>
-                        <?php endif; ?>
-                    </div>
+                    <?php if ($primaryPhoto !== ''): ?>
+                        <div class="act-card-media" style="cursor: pointer;" onclick="openActModal('<?= $modalId ?>')">
+                            <img src="<?= htmlspecialchars($primaryPhoto) ?>" alt="<?= htmlspecialchars($act['title']) ?>" loading="lazy" onerror="this.parentElement.classList.add('act-card-media--empty'); this.remove();">
+                            <?php if (count($images) > 1): ?>
+                                <span class="act-card-photo-count" title="<?= count($images) ?> Photos">
+                                    <i class="far fa-images"></i> <?= count($images) ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                    <?php else: ?>
+                        <div class="act-card-media act-card-media--empty" style="cursor: pointer;" onclick="openActModal('<?= $modalId ?>')" aria-hidden="true"></div>
+                    <?php endif; ?>
 
                     <div class="act-card-body">
                         <div class="act-card-date">

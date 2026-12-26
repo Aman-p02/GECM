@@ -49,7 +49,7 @@
 .act-hero {
     background: #ffffff;
     border-bottom: none;
-    padding: 56px 0 18px;
+    padding: 40px 0 16px;
     position: relative;
 }
 
@@ -62,26 +62,26 @@
 .act-kicker {
     display: inline-block;
     font-family: var(--act-font-display);
-    font-size: 0.80rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #C2410C;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .act-heading {
     font-family: var(--act-font-display);
-    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     font-weight: 800;
-    color: #111111;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    margin: 0 0 16px;
+    color: #000000;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
 }
 
 .act-lead {
-    font-size: 1.08rem;
+    font-size: 1rem;
     color: #475569;
     line-height: 1.68;
     max-width: 860px;
@@ -422,6 +422,11 @@
     background: #f1f5f9;
     overflow: hidden;
     border-bottom: 1px solid #e2e8f0;
+}
+
+.act-card-media.act-card-media--empty {
+    background: #ffffff;
+    border-bottom: none;
 }
 
 .act-card-media img {
@@ -1461,8 +1466,12 @@ body.act-modal-open {
     border-top: 1px solid #e2e8f0;
     border-bottom: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    margin-top: 24px;
-    margin-bottom: 32px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.act-hub-page.has-fac-top-nav .act-hero {
+    padding: 36px 0 28px;
 }
 
 .fac-subnav-container {
@@ -1635,13 +1644,17 @@ body.act-modal-open {
 /* Mobile responsive refinements: Premium Card-Based Layout */
 @media (max-width: 768px) {
     .fac-subnav-bar {
-        margin-top: 10px;
-        margin-bottom: 20px;
+        margin-top: 0;
+        margin-bottom: 0;
         padding: 8px 0;
         top: 0;
         border-top: none;
         border-bottom: 1px solid #eef2f6;
         background: #ffffff;
+    }
+
+    .act-hub-page.has-fac-top-nav .act-hero {
+        padding: 20px 0 16px;
     }
 
     .fac-subnav-container {
@@ -1806,5 +1819,383 @@ body.act-modal-open {
         border: 1px solid #e2e8f0;
         border-radius: 12px;
         padding: 36px 16px;
+    }
+}
+
+/* ==========================================================================
+   SSIP SUB-NAVBAR DROPDOWN & ABOUT GECM-SSIP-CELL VIEW
+   ========================================================================== */
+.act-subnav-dropdown {
+    position: relative;
+}
+
+.act-subnav-arrow {
+    font-size: 0.66rem;
+    opacity: 0.72;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.act-subnav-dropdown.is-open .act-subnav-arrow {
+    transform: rotate(180deg);
+}
+
+.act-subnav-menu {
+    position: fixed;
+    z-index: 99999;
+    min-width: 230px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.act-subnav-menu.is-open {
+    display: flex;
+}
+
+.act-subnav-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.act-subnav-menu-link i {
+    font-size: 0.84rem;
+    color: #C2410C;
+    width: 16px;
+    text-align: center;
+}
+
+.act-subnav-menu-link:hover,
+.act-subnav-menu-link.is-active {
+    background: #fff7ed;
+    color: #C2410C;
+    font-weight: 600;
+}
+
+/* About GECM-SSIP-Cell Layout */
+.ssip-about-section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.ssip-about-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ssip-about-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.08);
+}
+
+.ssip-about-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ssip-about-head-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ssip-about-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    color: #C2410C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.ssip-about-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C2410C;
+    margin-bottom: 2px;
+}
+
+.ssip-about-title {
+    font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.ssip-grant-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    color: #C2410C;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ssip-about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ssip-about-prose p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: #334155;
+}
+
+.ssip-pillars-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.ssip-pillar-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ssip-pillar-chip i {
+    color: #C2410C;
+    font-size: 0.82rem;
+}
+
+.ssip-pillar-chip:hover {
+    background: #fff7ed;
+    border-color: #ffedd5;
+    color: #C2410C;
+}
+
+/* Goals Grid */
+.ssip-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ssip-goal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ssip-goal-item:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.08);
+}
+
+.ssip-goal-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    color: #C2410C;
+    font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.84rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.ssip-goal-text {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: #334155;
+}
+
+/* Apply & Approved Lists Grid */
+.ssip-docs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ssip-doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ssip-doc-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ssip-doc-link:hover:not(.is-pending) {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.08);
+}
+
+.ssip-doc-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    color: #C2410C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.ssip-doc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ssip-doc-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.ssip-doc-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+.ssip-doc-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #C2410C;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease;
+}
+
+.ssip-doc-link:hover:not(.is-pending) .ssip-doc-action {
+    background: #009dff;
+}
+
+.ssip-doc-link.is-pending {
+    background: #f8fafc;
+}
+
+.ssip-doc-pending-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+    .ssip-docs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ssip-about-card {
+        padding: 18px 16px;
+    }
+
+    .ssip-goals-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ssip-doc-link {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .ssip-doc-action,
+    .ssip-doc-pending-badge {
+        margin-left: 50px;
     }
 }
