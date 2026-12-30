@@ -2,17 +2,91 @@
 /**
  * GEC MODASA - ADMIN AUTH & SESSION HELPER
  */
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../../includes/auth_security.php';
+gecmStartSecureSession();
 ob_start();
 
 require_once __DIR__ . '/../../includes/db.php';
 require_once __DIR__ . '/../../includes/cache_helper.php';
 
-function checkAdminAuth() {
+function gecmAdminCsrfToken(): string {
+    return gecmCsrfToken('admin');
+}
+
+function gecmVerifyAdminCsrf(?string $token): bool {
+    return gecmVerifyCsrfToken($token, 'admin');
+}
+
+function gecmHostelAdminAllowedScripts(): array {
+    return [
+        'hostel-dashboard.php',
+        'hostel-applications.php',
+        'hostel-blocks.php',
+        'hostel-allocation.php',
+        'hostel-confirmation.php',
+        'logout.php',
+    ];
+}
+
+function gecmClearAdminSessionAndRedirect(string $msg = 'Please login to continue'): void {
+    unset(
+        $_SESSION['admin_logged_in'],
+        $_SESSION['admin_id'],
+        $_SESSION['admin_username'],
+        $_SESSION['admin_email'],
+        $_SESSION['admin_role']
+    );
+    header('Location: login?msg=' . urlencode($msg));
+    exit;
+}
+
+function checkAdminAuth(array $allowedRoles = []) {
     if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
-        header('Location: login?msg=Please+login+to+continue');
+        gecmClearAdminSessionAndRedirect('Please login to continue');
+    }
+
+    $adminId = (int)($_SESSION['admin_id'] ?? 0);
+    if ($adminId <= 0) {
+        gecmClearAdminSessionAndRedirect('Session invalid. Please sign in again.');
+    }
+
+    // Re-verify account status and role against MySQL when database is available
+    $pdo = getDBConnection();
+    if ($pdo) {
+        try {
+            $stmt = $pdo->prepare("SELECT id, username, email, role, is_active FROM admins WHERE id = ? LIMIT 1");
+            $stmt->execute([$adminId]);
+            $dbAdmin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$dbAdmin || empty($dbAdmin['is_active'])) {
+                gecmClearAdminSessionAndRedirect('Session expired or account inactive.');
+            }
+
+            $_SESSION['admin_username'] = $dbAdmin['username'];
+            $_SESSION['admin_email']    = $dbAdmin['email'];
+            $_SESSION['admin_role']     = $dbAdmin['role'];
+        } catch (Exception $e) {
+            error_log('Admin auth verification error: ' . $e->getMessage());
+            gecmClearAdminSessionAndRedirect('Unable to verify session. Please sign in again.');
+        }
+    } else {
+        gecmClearAdminSessionAndRedirect('Service temporarily unavailable. Please try again.');
+    }
+
+    $currentRole = (string)($_SESSION['admin_role'] ?? '');
+    $currentScript = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+
+    // Strictly isolate hostel_admin sessions to Hostel Administration scripts
+    if ($currentRole === 'hostel_admin' && !in_array($currentScript, gecmHostelAdminAllowedScripts(), true)) {
+        setFlashMessage('danger', 'Access denied: Hostel Admin accounts can only access Hostel Administration.');
+        header('Location: hostel-dashboard.php');
+        exit;
+    }
+
+    if (!empty($allowedRoles) && !in_array($currentRole, $allowedRoles, true)) {
+        setFlashMessage('danger', 'Access denied: insufficient permissions for this page.');
+        $fallbackTarget = ($currentRole === 'hostel_admin') ? 'hostel-dashboard.php' : 'dashboard';
+        header('Location: ' . $fallbackTarget);
         exit;
     }
 
@@ -36,9 +110,9 @@ function checkAdminAuth() {
 
 function getLoggedInAdmin() {
     return [
-        'id'       => $_SESSION['admin_id'] ?? 1,
-        'username' => $_SESSION['admin_username'] ?? 'admin',
-        'role'     => $_SESSION['admin_role'] ?? 'super_admin'
+        'id'       => (int)($_SESSION['admin_id'] ?? 0),
+        'username' => (string)($_SESSION['admin_username'] ?? ''),
+        'role'     => (string)($_SESSION['admin_role'] ?? ''),
     ];
 }
 

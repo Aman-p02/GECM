@@ -2,7 +2,8 @@
 /**
  * Department Admin Login Portal
  */
-session_start();
+require_once __DIR__ . '/../includes/auth_security.php';
+gecmStartSecureSession();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
 
@@ -14,12 +15,17 @@ if (isset($_SESSION['dept_admin_id'])) {
 
 $error = '';
 $flash = getDeptFlash();
+$rateLimitScope = 'dept_admin_login';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim($_POST['identifier'] ?? '');
     $password = $_POST['password'] ?? '';
+    $rateStatus = gecmCheckLoginRateLimit($rateLimitScope);
 
-    if (empty($identifier) || empty($password)) {
+    if (!$rateStatus['allowed']) {
+        $waitMins = max(1, (int)ceil($rateStatus['retry_after'] / 60));
+        $error = 'Too many failed login attempts. Please wait ' . $waitMins . ' minute(s) and try again.';
+    } elseif (empty($identifier) || empty($password)) {
         $error = 'Please enter both Username/Email and Password.';
     } else {
         $pdo = getDBConnection();
@@ -32,8 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $deptAdmin = $stmt->fetch(PDO::FETCH_ASSOC);
 
                 if (!$deptAdmin) {
+                    gecmRecordLoginFailure($rateLimitScope);
                     $error = 'No Department Admin account found with this username or email.';
                 } elseif (!password_verify($password, $deptAdmin['password_hash'])) {
+                    gecmRecordLoginFailure($rateLimitScope);
                     $error = 'Invalid password. Please check and try again.';
                 } elseif ($deptAdmin['status'] === 'pending') {
                     $error = 'Your registration request is still PENDING approval from the Super Admin. Please wait or contact college admin.';
@@ -42,6 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } elseif (empty($deptAdmin['is_active'])) {
                     $error = 'Your account has been deactivated. Please contact Super Admin.';
                 } else {
+                    gecmClearLoginFailures($rateLimitScope);
+                    gecmRegenerateSession();
+
                     // Approved & active
                     $_SESSION['dept_admin_id'] = $deptAdmin['id'];
                     $_SESSION['dept_admin_username'] = $deptAdmin['username'];
@@ -52,7 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
             } catch (Exception $e) {
-                $error = 'Login error: ' . $e->getMessage();
+                error_log('Dept admin login error: ' . $e->getMessage());
+                $error = 'Unable to sign in right now. Please try again.';
             }
         }
     }

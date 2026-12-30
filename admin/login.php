@@ -2,9 +2,8 @@
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../includes/auth_security.php';
+gecmStartSecureSession();
 
 if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {
     if (($_SESSION['admin_role'] ?? '') === 'hostel_admin') {
@@ -19,75 +18,91 @@ require_once __DIR__ . '/../includes/db.php';
 
 $error = '';
 if (isset($_GET['msg'])) {
-    $error = htmlspecialchars($_GET['msg']);
+    $error = trim((string)$_GET['msg']);
 }
 
 $selectedRole = 'super_admin';
+$rateLimitScope = 'admin_login';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $selectedRole = trim($_POST['admin_role'] ?? 'super_admin');
-    $username = trim($_POST['username'] ?? '');
-    $password = trim($_POST['password'] ?? '');
+    $rawRole = trim((string)($_POST['admin_role'] ?? 'super_admin'));
+    $selectedRole = in_array($rawRole, ['super_admin', 'hostel_admin'], true) ? $rawRole : 'super_admin';
+    $identifier = trim((string)($_POST['username'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
+    $csrfToken = (string)($_POST['csrf_token'] ?? '');
 
-    if (empty($username) || empty($password)) {
-        $error = 'Please enter both username and password.';
+    $rateStatus = gecmCheckLoginRateLimit($rateLimitScope);
+    if (!gecmVerifyCsrfToken($csrfToken, 'admin_login')) {
+        $error = 'Invalid security token. Please refresh and try again.';
+    } elseif (!$rateStatus['allowed']) {
+        $waitMins = max(1, (int)ceil($rateStatus['retry_after'] / 60));
+        $error = 'Too many failed login attempts. Please wait ' . $waitMins . ' minute(s) and try again.';
+    } elseif ($identifier === '' || trim($password) === '') {
+        $error = 'Please enter both username/email and password.';
     } else {
-        // 1. Direct Hardcoded fallback for Hostel Admin
-        if ($username === 'hostel' && $password === '123') {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_id'] = 2;
-            $_SESSION['admin_username'] = 'hostel';
-            $_SESSION['admin_email'] = 'hostel@gecmodasa.ac.in';
-            $_SESSION['admin_role'] = 'hostel_admin';
-
-            header('Location: hostel-dashboard.php');
-            exit;
-        }
-
-        // 2. Direct Hardcoded fallback for Super Admin
-        if ($username === 'admin' && ($password === 'admin123' || $password === 'password123')) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_id'] = 1;
-            $_SESSION['admin_username'] = 'admin';
-            $_SESSION['admin_email'] = 'admin@gecmodasa.ac.in';
-            $_SESSION['admin_role'] = 'super_admin';
-
-            header('Location: dashboard.php');
-            exit;
-        }
-
-        // 3. Database authentication
         $pdo = getDBConnection();
-        if ($pdo) {
-            try {
-                $stmt = $pdo->prepare("SELECT * FROM admins WHERE username = ? AND is_active = 1 LIMIT 1");
-                $stmt->execute([$username]);
-                $admin = $stmt->fetch();
-
-                if ($admin && password_verify($password, $admin['password_hash'])) {
-                    $_SESSION['admin_logged_in'] = true;
-                    $_SESSION['admin_id'] = $admin['id'];
-                    $_SESSION['admin_username'] = $admin['username'];
-                    $_SESSION['admin_email'] = $admin['email'];
-                    $_SESSION['admin_role'] = $admin['role'];
-
-                    if ($admin['role'] === 'hostel_admin') {
-                        header('Location: hostel-dashboard.php');
-                    } else {
-                        header('Location: dashboard.php');
-                    }
-                    exit;
-                } else {
-                    $error = 'Invalid username or password.';
-                }
-            } catch (Exception $e) {
-                $error = 'Database error: ' . $e->getMessage();
-            }
+        if (!$pdo) {
+            $error = 'Service temporarily unavailable. Please try again later.';
         } else {
-            $error = 'Could not connect to database.';
+            try {
+                $stmt = $pdo->prepare(
+                    "SELECT id, username, email, password_hash, role, is_active FROM admins WHERE (username = ? OR email = ?) LIMIT 1"
+                );
+                $stmt->execute([$identifier, $identifier]);
+                $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                $isValidAccount = $admin
+                    && !empty($admin['is_active'])
+                    && !empty($admin['password_hash'])
+                    && password_verify($password, (string)$admin['password_hash']);
+
+                if (!$isValidAccount) {
+                    gecmRecordLoginFailure($rateLimitScope);
+                    $error = 'Invalid username/email or password.';
+                } else {
+                    $dbRole = (string)($admin['role'] ?? 'super_admin');
+                    $isHostelSelected = ($selectedRole === 'hostel_admin');
+                    $isHostelUser = ($dbRole === 'hostel_admin');
+
+                    if ($isHostelSelected !== $isHostelUser) {
+                        gecmRecordLoginFailure($rateLimitScope);
+                        $error = 'Please select the matching portal role for your account.';
+                    } else {
+                        gecmClearLoginFailures($rateLimitScope);
+
+                        if (gecmPasswordNeedsUpgrade((string)$admin['password_hash'])) {
+                            try {
+                                $rehashStmt = $pdo->prepare("UPDATE admins SET password_hash = ? WHERE id = ?");
+                                $rehashStmt->execute([gecmHashPassword($password), (int)$admin['id']]);
+                            } catch (Throwable $rehashErr) {
+                                error_log('Admin password rehash skipped: ' . $rehashErr->getMessage());
+                            }
+                        }
+
+                        gecmRegenerateSession();
+                        $_SESSION['admin_logged_in'] = true;
+                        $_SESSION['admin_id']        = (int)$admin['id'];
+                        $_SESSION['admin_username']  = (string)$admin['username'];
+                        $_SESSION['admin_email']     = (string)$admin['email'];
+                        $_SESSION['admin_role']      = $dbRole;
+
+                        if ($dbRole === 'hostel_admin') {
+                            header('Location: hostel-dashboard.php');
+                        } else {
+                            header('Location: dashboard.php');
+                        }
+                        exit;
+                    }
+                }
+            } catch (Throwable $e) {
+                error_log('Admin login error: ' . $e->getMessage());
+                $error = 'Unable to sign in right now. Please try again.';
+            }
         }
     }
 }
+
+$loginCsrfToken = gecmCsrfToken('admin_login');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -527,11 +542,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if (!empty($error)): ?>
                 <div class="login-alert" id="loginAlert">
                     <i class="fas fa-exclamation-circle"></i>
-                    <span><?= $error ?></span>
+                    <span><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endif; ?>
 
             <form method="POST" action="login.php" id="loginForm" autocomplete="off">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($loginCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
                 <div class="form-field">
                     <label class="form-label">Select Portal Role</label>
                     <div class="role-selector-wrap">
@@ -652,15 +668,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         function onRoleChange(role) {
             const userField = document.getElementById('username');
             if (role === 'hostel_admin') {
-                userField.placeholder = "Enter username (e.g. hostel)";
-                if (!userField.value || userField.value === 'admin') {
-                    userField.value = 'hostel';
-                }
+                userField.placeholder = "Enter hostel admin username or email";
             } else {
-                userField.placeholder = "Enter username (e.g. admin)";
-                if (userField.value === 'hostel') {
-                    userField.value = 'admin';
-                }
+                userField.placeholder = "Enter admin username or email";
             }
         }
 
