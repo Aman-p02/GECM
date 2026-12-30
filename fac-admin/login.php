@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Faculty Login : GEC Modasa</title>
     <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="css/fac-admin.css">
+    <link rel="stylesheet" href="css/fac-admin.css?v=<?= @filemtime(__DIR__ . '/css/fac-admin.css') ?: '1' ?>">
 </head>
 <body class="fac-auth-body">
 

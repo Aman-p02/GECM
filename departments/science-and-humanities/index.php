@@ -16,9 +16,9 @@ $deptName = 'Science & Humanities';
 include_once __DIR__ . '/../../includes/header.php';
 include_once __DIR__ . '/../includes/department-seo.php';
 ?>
-<link rel="stylesheet" href="../includes/faculty.css">
+<link rel="stylesheet" href="../includes/faculty.css?v=<?= @filemtime(__DIR__ . '/../includes/faculty.css') ?: '1' ?>">
 <link rel="stylesheet" href="../includes/activities.css?v=<?= @filemtime(__DIR__ . '/../includes/activities.css') ?: '1' ?>">
-<link rel="stylesheet" href="../includes/publications.css?v=2.4">
+<link rel="stylesheet" href="../includes/publications.css?v=<?= @filemtime(__DIR__ . '/../includes/publications.css') ?: '1' ?>">
 
 <div class="dept-page" id="mainContent" data-active-tab="about">
 

@@ -243,7 +243,7 @@ function gecmFetchDeptTabCached(string $cachePrefix, string $deptCode, ?PDO $pdo
     $cacheKey = $cachePrefix . '_' . $safeCode;
     $status = null;
 
-    $cached = gecmCacheRemember($cacheKey, 1800, function () use ($pdo, $safeCode, $queryFn) {
+    $cached = gecmCacheRemember($cacheKey, 120, function () use ($pdo, $safeCode, $queryFn) {
         if (!$pdo) {
             return null;
         }

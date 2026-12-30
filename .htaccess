@@ -45,6 +45,10 @@ RedirectMatch 403 ^(.*/)?(\.git|storage|database|docs)(/|$)
 # --------------------------------------------------------------
 <IfModule mod_expires.c>
     ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/xhtml+xml "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
     ExpiresByType image/jpg "access plus 1 year"
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
@@ -72,12 +76,19 @@ RedirectMatch 403 ^(.*/)?(\.git|storage|database|docs)(/|$)
     <IfModule mod_setenvif.c>
         SetEnvIfNoCase Host ^(beta|test|staging|dev)[.-] IS_TESTING_HOST
         Header always set X-Robots-Tag "noindex, nofollow" env=IS_TESTING_HOST
+        SetEnvIfNoCase Request_URI "(^|/)(admin|dept-admin|fac-admin|hostel)(/|$)" IS_PORTAL_REQUEST
     </IfModule>
     <FilesMatch "\.(css|js|jpg|jpeg|png|webp|gif|svg|woff|woff2)$">
         Header set Cache-Control "public, max-age=31536000"
     </FilesMatch>
     <FilesMatch "^(sitemap\.xml|robots\.txt)$">
         Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" env=IS_PORTAL_REQUEST
+        Header set Pragma "no-cache"
+        Header set Expires "0"
     </FilesMatch>
 </IfModule>
 

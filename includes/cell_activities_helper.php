@@ -334,11 +334,11 @@ function getActivityImages($activity, $root_path = '') {
 }
 
 /**
- * Fetch activities for a specific category (Cache-Aside 30m TTL + stale fallback)
+ * Fetch activities for a specific category (Cache-Aside 2m TTL + instant invalidation + stale fallback)
  */
 function getCellActivities($category, $pdo = null) {
     $cacheKey = 'cell_activities_' . $category;
-    $cached = gecmCacheRemember($cacheKey, 1800, function () use ($category, $pdo) {
+    $cached = gecmCacheRemember($cacheKey, 120, function () use ($category, $pdo) {
         if (!$pdo) {
             return null;
         }
@@ -372,7 +372,7 @@ function getCellActivities($category, $pdo = null) {
  */
 function getCombinedCellActivities($categories, $pdo = null) {
     $cacheKey = 'cell_activities_combined_' . implode('_', $categories);
-    $cached = gecmCacheRemember($cacheKey, 1800, function () use ($categories, $pdo) {
+    $cached = gecmCacheRemember($cacheKey, 120, function () use ($categories, $pdo) {
         if (!$pdo || empty($categories)) {
             return null;
         }
@@ -741,11 +741,11 @@ function getTechnopreneurTeamFallbackData() {
 }
 
 /**
- * Fetch Technopreneur Team members from Database or fallback (Cache-Aside 30m TTL)
+ * Fetch Technopreneur Team members from Database or fallback (Cache-Aside 2m TTL)
  */
 function getTechnopreneurTeam($groupType = null, $pdo = null) {
     $cacheKey = 'technopreneur_team_' . ($groupType ?: 'all');
-    $cached = gecmCacheRemember($cacheKey, 1800, function () use ($groupType, $pdo) {
+    $cached = gecmCacheRemember($cacheKey, 120, function () use ($groupType, $pdo) {
         if (!$pdo) {
             return null;
         }

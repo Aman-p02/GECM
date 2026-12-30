@@ -15,11 +15,11 @@ include_once __DIR__ . '/../includes/department-seo.php';
 
 <!-- Electronics & Communication Department Stylesheet -->
 <link rel="stylesheet" href="css/department.css?v=<?= filemtime(__DIR__ . '/css/department.css') ?>">
-<link rel="stylesheet" href="../includes/faculty.css">
+<link rel="stylesheet" href="../includes/faculty.css?v=<?= @filemtime(__DIR__ . '/../includes/faculty.css') ?: '1' ?>">
 <link rel="stylesheet" href="../includes/activities.css?v=<?= @filemtime(__DIR__ . '/../includes/activities.css') ?: '1' ?>">
-<link rel="stylesheet" href="../includes/publications.css?v=2.5">
-<link rel="stylesheet" href="../includes/advisory-board.css">
-<link rel="stylesheet" href="../includes/newsletters.css">
+<link rel="stylesheet" href="../includes/publications.css?v=<?= @filemtime(__DIR__ . '/../includes/publications.css') ?: '1' ?>">
+<link rel="stylesheet" href="../includes/advisory-board.css?v=<?= @filemtime(__DIR__ . '/../includes/advisory-board.css') ?: '1' ?>">
+<link rel="stylesheet" href="../includes/newsletters.css?v=<?= @filemtime(__DIR__ . '/../includes/newsletters.css') ?: '1' ?>">
 
 <div class="dept-page" id="mainContent" data-active-tab="about">
 
@@ -510,7 +510,7 @@ include_once __DIR__ . '/../includes/department-seo.php';
     </main>
 </div>
 
-<script src="js/department.js?v=1.0"></script>
+<script src="js/department.js?v=<?= @filemtime(__DIR__ . '/js/department.js') ?: '1' ?>"></script>
 
 <?php
 include_once __DIR__ . '/../../includes/footer.php';

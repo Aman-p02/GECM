@@ -76,7 +76,7 @@ $extra_js = file_exists(__DIR__ . '/../' . $deptJsPath) ? $deptJsPath : "departm
 // Include Header
 include_once __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="includes/faculty.css">
+<link rel="stylesheet" href="includes/faculty.css?v=<?= @filemtime(__DIR__ . '/includes/faculty.css') ?: '1' ?>">
 
 <div class="dept-page">
     <div class="dept-container" style="padding-top: 32px; padding-bottom: 60px;">

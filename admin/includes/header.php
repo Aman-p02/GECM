@@ -42,7 +42,7 @@ if (substr($adminBaseUrl, -1) !== '/') {
     <!-- Font Awesome 6 Icons -->
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
     <!-- Admin CSS -->
-    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin.css?v=<?= @filemtime(__DIR__ . '/../css/admin.css') ?: '1' ?>">
 </head>
 
 <body>

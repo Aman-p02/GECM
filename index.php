@@ -9,8 +9,8 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/cache_helper.php';
 $pdo = getDBConnection();
 
-// Fetch content via Cache-Aside (15m TTL + stale fallback on DB outage)
-$homeBundle = gecmCacheRemember('homepage_bundle', 900, function () use ($pdo) {
+// Fetch content via Cache-Aside (2m TTL + instant admin invalidation + stale fallback on DB outage)
+$homeBundle = gecmCacheRemember('homepage_bundle', 120, function () use ($pdo) {
     if (!$pdo) {
         return null;
     }

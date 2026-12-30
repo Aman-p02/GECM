@@ -48,7 +48,7 @@ $flash = getDeptFlash();
     <!-- Google Fonts -->
     <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="../admin/css/admin.css">
+    <link rel="stylesheet" href="../admin/css/admin.css?v=<?= @filemtime(__DIR__ . '/../../admin/css/admin.css') ?: '1' ?>">
     <style>
         /* Exact text left alignment without icons in sidebar */
         .admin-sidebar .menu-link {
