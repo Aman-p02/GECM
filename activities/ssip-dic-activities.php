@@ -19,13 +19,13 @@ $ssipFormsMap = gecmGetSsipDocuments($pdo);
 $dicFormsMap = gecmGetDicDocuments($pdo);
 $rootDir = realpath(__DIR__ . '/..') ?: (__DIR__ . '/..');
 
-// Initial active tab (ssip, ssip_about, dic, or dic_about)
-$selectedType = strtolower(trim($_GET['type'] ?? 'ssip'));
+// Initial active tab (ssip_about, ssip, dic_about, or dic)
+$selectedType = strtolower(trim($_GET['type'] ?? 'ssip_about'));
 if ($selectedType === 'about') {
     $selectedType = 'ssip_about';
 }
 if (!in_array($selectedType, ['ssip', 'ssip_about', 'dic', 'dic_about', 'all'])) {
-    $selectedType = 'ssip';
+    $selectedType = 'ssip_about';
 }
 
 $isSsipMode = in_array($selectedType, ['ssip', 'ssip_about'], true);
@@ -134,7 +134,7 @@ require_once __DIR__ . '/../includes/header.php';
                             aria-haspopup="true"
                             aria-expanded="false"
                             aria-controls="ssipDropdownMenu">
-                        <span id="ssipDropdownLabel"><?= ($selectedType === 'ssip_about') ? 'SSIP : About Cell' : 'SSIP : Activities' ?></span>
+                        <span id="ssipDropdownLabel"><?= ($selectedType === 'ssip') ? 'SSIP : Activities' : 'SSIP : About Cell' ?></span>
                         <i class="fas fa-chevron-down act-subnav-arrow" aria-hidden="true"></i>
                     </button>
                     <div class="act-subnav-menu" id="ssipDropdownMenu" role="menu" aria-label="SSIP Sections">
@@ -161,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
                             aria-haspopup="true"
                             aria-expanded="false"
                             aria-controls="dicDropdownMenu">
-                        <span id="dicDropdownLabel"><?= ($selectedType === 'dic_about') ? 'DIC : About DIC' : 'DIC : Activities' ?></span>
+                        <span id="dicDropdownLabel"><?= ($selectedType === 'dic') ? 'DIC : Activities' : 'DIC : About DIC' ?></span>
                         <i class="fas fa-chevron-down act-subnav-arrow" aria-hidden="true"></i>
                     </button>
                     <div class="act-subnav-menu" id="dicDropdownMenu" role="menu" aria-label="DIC Sections">
@@ -715,7 +715,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ssipDropdownBtn.classList.toggle('is-current', isSsip);
         }
         if (ssipDropdownLabel) {
-            ssipDropdownLabel.textContent = (currentType === 'ssip_about') ? 'SSIP : About Cell' : 'SSIP : Activities';
+            ssipDropdownLabel.textContent = (currentType === 'ssip') ? 'SSIP : Activities' : 'SSIP : About Cell';
         }
 
         if (dicDropdownItem) dicDropdownItem.classList.toggle('is-current', isDic);
@@ -724,7 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dicDropdownBtn.classList.toggle('is-current', isDic);
         }
         if (dicDropdownLabel) {
-            dicDropdownLabel.textContent = (currentType === 'dic_about') ? 'DIC : About DIC' : 'DIC : Activities';
+            dicDropdownLabel.textContent = (currentType === 'dic') ? 'DIC : Activities' : 'DIC : About DIC';
         }
 
         allSubnavMenuLinks.forEach(item => {

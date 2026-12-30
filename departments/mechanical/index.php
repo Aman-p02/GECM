@@ -40,7 +40,6 @@ include_once __DIR__ . '/../includes/department-seo.php';
                         <a href="https://syllabus.gtu.ac.in/" target="_blank" rel="noopener noreferrer"
                             class="dept-subnav-link" aria-label="GTU Official Syllabus Portal">
                             <span>Syllabus</span>
-                            <i class="fas fa-external-link-alt ext-arrow"></i>
                         </a>
                     </li>
                     <li class="dept-subnav-item">

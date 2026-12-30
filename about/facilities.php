@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                     <div class="fac-vp-badge">
                         <i class="fas fa-user-tie" aria-hidden="true"></i>
-                        <span><strong>Vice President:</strong> Prof. (Dr.) U. V. Shah (Head of Mechanical Dept.)</span>
+                        <span><strong>Prof. (Dr.) U. V. Shah</strong> (Vice President &bull; Head of Mechanical Dept.)</span>
                     </div>
                 </div>
 

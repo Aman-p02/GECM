@@ -155,8 +155,8 @@ $disclosureItems = [
                                 <span>US</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. (Dr.) U. V. Shah</h4>
+                                <span class="rti-officer-role">Coordinator</span>
                                 <p class="rti-officer-dept">Prof. &amp; Head &ndash; Mech Engg. Dept.</p>
                             </div>
                         </div>
@@ -167,8 +167,8 @@ $disclosureItems = [
                                 <span>PG</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. P. R. Gamit</h4>
+                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <p class="rti-officer-dept">Assistant Prof. &ndash; Computer Engg. Dept.</p>
                             </div>
                         </div>
@@ -179,8 +179,8 @@ $disclosureItems = [
                                 <span>HT</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Members</span>
                                 <h4 class="rti-officer-name">All HoDs &amp; Hostel Team</h4>
+                                <span class="rti-officer-role">Members</span>
                                 <p class="rti-officer-dept">Department Heads &amp; Hostel Wardens</p>
                             </div>
                         </div>
@@ -246,8 +246,8 @@ $disclosureItems = [
                                 <span>PS</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. P. K. Shah</h4>
+                                <span class="rti-officer-role">Coordinator</span>
                                 <p class="rti-officer-dept">Associate Prof. &ndash; Civil Engg. Dept.</p>
                             </div>
                         </div>
@@ -258,8 +258,8 @@ $disclosureItems = [
                                 <span>SR</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. S. K. Rana</h4>
+                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <p class="rti-officer-dept">Assistant Prof. &ndash; E.C. Engg. Dept.</p>
                             </div>
                         </div>
@@ -270,8 +270,8 @@ $disclosureItems = [
                                 <span>AH</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Members</span>
                                 <h4 class="rti-officer-name">All HoDs</h4>
+                                <span class="rti-officer-role">Members</span>
                                 <p class="rti-officer-dept">Heads of Academic Departments</p>
                             </div>
                         </div>
@@ -357,8 +357,8 @@ $disclosureItems = [
                                 <span>SR</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">EC Dept.</span>
                                 <h4 class="rti-officer-name">Prof. S. K. Rana</h4>
+                                <span class="rti-officer-role">EC Dept.</span>
                                 <p class="rti-officer-dept">Assistant Professor &bull; <a href="mailto:shilprana@gmail.com" class="wdc-email-link"><i class="far fa-envelope" aria-hidden="true"></i> shilprana@gmail.com</a></p>
                             </div>
                         </div>
@@ -369,8 +369,8 @@ $disclosureItems = [
                                 <span>TS</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Electrical Dept.</span>
                                 <h4 class="rti-officer-name">Prof. Trushna P. Shah</h4>
+                                <span class="rti-officer-role">Electrical Dept.</span>
                                 <p class="rti-officer-dept">Assistant Professor &bull; <a href="mailto:trushnaelect@gmail.com" class="wdc-email-link"><i class="far fa-envelope" aria-hidden="true"></i> trushnaelect@gmail.com</a></p>
                             </div>
                         </div>
@@ -381,8 +381,8 @@ $disclosureItems = [
                                 <span>RP</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Computer Dept.</span>
                                 <h4 class="rti-officer-name">Prof. Rinkal Prajapati</h4>
+                                <span class="rti-officer-role">Computer Dept.</span>
                                 <p class="rti-officer-dept">Assistant Professor &bull; <a href="mailto:rinkal10feb@gmail.com" class="wdc-email-link"><i class="far fa-envelope" aria-hidden="true"></i> rinkal10feb@gmail.com</a></p>
                             </div>
                         </div>
@@ -393,8 +393,8 @@ $disclosureItems = [
                                 <span>HT</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Civil Dept.</span>
                                 <h4 class="rti-officer-name">Prof. Hinal Thakar</h4>
+                                <span class="rti-officer-role">Civil Dept.</span>
                                 <p class="rti-officer-dept">Assistant Professor &bull; <a href="mailto:hinal_thakar@rediffmail.com" class="wdc-email-link"><i class="far fa-envelope" aria-hidden="true"></i> hinal_thakar@rediffmail.com</a></p>
                             </div>
                         </div>
@@ -469,8 +469,8 @@ $disclosureItems = [
                                 <span>DS</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. D. A. Sagar</h4>
+                                <span class="rti-officer-role">Coordinator</span>
                                 <p class="rti-officer-dept">Assistant Professor &ndash; Applied Mechanics Dept.</p>
                             </div>
                         </div>
@@ -481,8 +481,8 @@ $disclosureItems = [
                                 <span>RK</span>
                             </div>
                             <div class="rti-officer-info">
-                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <h4 class="rti-officer-name">Prof. R. P. Khatri</h4>
+                                <span class="rti-officer-role">Co-Coordinator</span>
                                 <p class="rti-officer-dept">Assistant Professor &ndash; General Dept.</p>
                             </div>
                         </div>

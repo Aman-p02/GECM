@@ -207,12 +207,18 @@ require_once __DIR__ . '/../includes/header.php';
 .btn-hostel-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    font-size: 0.90rem;
+    box-sizing: border-box;
+    min-height: 42px;
+    width: min(100%, 260px);
+    font-size: 0.86rem;
     font-weight: 600;
-    padding: 10px 20px;
+    line-height: 1.35;
+    text-align: center;
+    padding: 9px 18px;
     text-decoration: none !important;
-    border-radius: 6px;
+    border-radius: 8px;
     border: 1.5px solid #cbd5e1;
     background: #ffffff;
     color: #1e293b !important;
@@ -236,12 +242,18 @@ require_once __DIR__ . '/../includes/header.php';
 .btn-hostel-solid {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    font-size: 0.90rem;
+    box-sizing: border-box;
+    min-height: 42px;
+    width: min(100%, 260px);
+    font-size: 0.86rem;
     font-weight: 600;
-    padding: 10px 20px;
+    line-height: 1.35;
+    text-align: center;
+    padding: 9px 18px;
     text-decoration: none !important;
-    border-radius: 6px;
+    border-radius: 8px;
     border: 1.5px solid #C2410C;
     background: #C2410C;
     color: #ffffff !important;
@@ -263,8 +275,9 @@ require_once __DIR__ . '/../includes/header.php';
     border: 1.5px solid #C2410C;
     color: #ffffff;
     width: 100%;
-    padding: 14px;
-    font-size: 1.05rem;
+    min-height: 46px;
+    padding: 13px 24px;
+    font-size: 0.98rem;
     font-weight: 800;
     border-radius: 8px;
     cursor: pointer;
@@ -311,10 +324,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <strong style="font-size: 1.25rem; color: #C2410C; margin-left: 6px;">#<?= htmlspecialchars($generatedAppId) ?></strong>
                 </div>
                 <div style="margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                    <a href="hostel-admission.php" class="btn-hostel-outline" style="font-size: 0.85rem; padding: 8px 16px;">
+                    <a href="hostel-admission.php" class="btn-hostel-outline">
                         <i class="fas fa-plus-circle"></i> Submit Another Application
                     </a>
-                    <a href="../administration/hostel-mess" class="btn-hostel-solid" style="font-size: 0.85rem; padding: 8px 16px;">
+                    <a href="../administration/hostel-mess" class="btn-hostel-solid">
                         <i class="fas fa-hotel"></i> View Hostel &amp; Mess Info
                     </a>
                 </div>

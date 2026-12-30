@@ -226,22 +226,24 @@
 }
 
 .student-dropdown-link {
-    width: 100%;
+    width: calc(100% - 12px);
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 18px;
-    font-size: 0.89rem;
-    font-weight: 500;
-    color: #334155;
+    padding: 8px 14px;
+    margin: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: #000000;
     background: transparent;
     border: none;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
     font-family: 'Inter', sans-serif;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .student-dropdown-link:hover {
@@ -392,17 +394,19 @@
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    background: #f8fafc;
-    border: 1px solid #eef2f6;
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
     padding: 16px 20px;
-    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .modern-step-card:hover {
     background: #ffffff;
     border-color: #cbd5e1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.1);
 }
 
 .modern-step-badge {
@@ -495,10 +499,11 @@
     padding: 12px 18px;
     color: #334155;
     border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.16s ease;
 }
 
-.theme-table tbody tr:hover {
-    background: #ffffff;
+.theme-table tbody tr:hover td {
+    background: #f8fafc;
 }
 
 .theme-table tbody tr:last-child td {
@@ -538,6 +543,13 @@
     padding: 26px 28px;
     margin-bottom: 34px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.student-about-story:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.09);
 }
 
 .student-story-text {
@@ -560,7 +572,7 @@
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     color: #0f172a;
@@ -570,6 +582,7 @@
     text-align: left;
     text-decoration: none;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -605,8 +618,8 @@
     background: #ffffff;
     border-color: #cbd5e1;
     color: #0f172a;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.1);
     outline: none;
 }
 
@@ -630,6 +643,13 @@
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.student-team-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.08);
 }
 
 .student-team-header {
@@ -1044,20 +1064,22 @@
     align-items: center;
     gap: 12px;
     padding: 13px 16px;
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     font-size: 0.94rem;
     font-weight: 600;
     color: #0f172a;
     line-height: 1.45;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-doc-pill:hover {
     background: #ffffff;
     border-color: #cbd5e1;
-    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.1);
 }
 
 .student-doc-num {
@@ -1096,14 +1118,18 @@
     transform: translate3d(0, 0, 0);
 }
 
+.student-about-story.student-reveal.is-revealed,
 .student-service-card.student-reveal.is-revealed,
 .student-doc-card.student-reveal.is-revealed,
+.student-team-card.student-reveal.is-revealed,
 .desk-card.student-reveal.is-revealed {
     transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
+.student-about-story.student-reveal.is-revealed:hover,
 .student-service-card.student-reveal.is-revealed:hover,
-.student-doc-card.student-reveal.is-revealed:hover {
+.student-doc-card.student-reveal.is-revealed:hover,
+.student-team-card.student-reveal.is-revealed:hover {
     transform: translateY(-3px);
 }
 
@@ -1131,16 +1157,18 @@
     gap: 12px;
     flex: 1;
     padding: 11px 14px;
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-pay-row:hover {
     background: #ffffff;
     border-color: #cbd5e1;
-    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.1);
 }
 
 .student-pay-text {
@@ -1166,16 +1194,21 @@
 .student-portal-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 10px 18px;
+    box-sizing: border-box;
+    min-height: 42px;
+    width: min(100%, 340px);
+    padding: 9px 18px;
     border-radius: 8px;
     background: var(--student-accent, #C2410C);
     color: #ffffff !important;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
     text-decoration: none;
     transition: background-color 0.2s ease, transform 0.2s ease;
-    flex-shrink: 0;
 }
 
 .student-portal-btn:hover,
@@ -1183,6 +1216,7 @@
     background: #009dff;
     color: #ffffff !important;
     transform: translateY(-1px);
+    box-shadow: none;
     outline: none;
 }
 
@@ -1194,20 +1228,22 @@
 }
 
 .student-bus-step-card {
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 18px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-bus-step-card:hover {
     background: #ffffff;
     border-color: #cbd5e1;
-    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.1);
 }
 
 .student-bus-step-top {
@@ -1263,14 +1299,21 @@
 .student-inline-pdf {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 7px;
+    box-sizing: border-box;
     margin-left: 8px;
-    padding: 4px 11px;
-    border-radius: 6px;
+    min-height: 36px;
+    min-width: 190px;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: 7px;
     background: var(--student-accent, #C2410C);
     color: #ffffff !important;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
     text-decoration: none;
     vertical-align: middle;
     transition: background-color 0.18s ease, transform 0.18s ease;
@@ -1281,6 +1324,7 @@
     background: #009dff;
     color: #ffffff !important;
     transform: translateY(-1px);
+    box-shadow: none;
     outline: none;
 }
 
@@ -1291,21 +1335,23 @@
     gap: 8px;
 }
 
+.student-portal-actions .student-inline-pdf,
 .student-row-actions .student-inline-pdf {
     margin-left: 0;
-    padding: 7px 14px;
-    font-size: 0.82rem;
-    border-radius: 7px;
+    min-height: 42px;
+    width: min(100%, 340px);
+    padding: 9px 18px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    border-radius: 8px;
     border: 1px solid transparent;
     font-family: inherit;
     cursor: pointer;
 }
 
 .student-inline-pdf-pending,
+.student-portal-actions .student-inline-pdf-pending,
 .student-row-actions .student-inline-pdf-pending {
-    padding: 7px 14px;
-    font-size: 0.82rem;
-    border-radius: 7px;
     background: #fff7ed;
     color: #C2410C !important;
     border: 1px solid #fdba74;
@@ -1315,6 +1361,8 @@
 
 .student-inline-pdf-pending:hover,
 .student-inline-pdf-pending:focus-visible,
+.student-portal-actions .student-inline-pdf-pending:hover,
+.student-portal-actions .student-inline-pdf-pending:focus-visible,
 .student-row-actions .student-inline-pdf-pending:hover,
 .student-row-actions .student-inline-pdf-pending:focus-visible {
     background: #fff7ed;
@@ -1401,9 +1449,15 @@
         padding: 20px 18px;
     }
 
-    .student-portal-btn {
+    .student-portal-btn,
+    .student-portal-actions .student-inline-pdf,
+    .student-row-actions .student-inline-pdf {
         width: 100%;
         justify-content: center;
+    }
+
+    .student-inline-pdf {
+        min-width: 0;
     }
 
     .student-heading,

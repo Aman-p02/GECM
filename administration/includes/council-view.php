@@ -126,8 +126,8 @@ require_once __DIR__ . '/../../includes/header.php';
         <!-- Head of the Institute Executive Card -->
         <section class="coh-exec-card" aria-label="Head of the Institute">
             <div class="coh-exec-content">
-                <span class="coh-exec-kicker">Head of the Institute</span>
                 <h3 class="coh-exec-name"><?= htmlspecialchars($headOfInstitute) ?></h3>
+                <span class="coh-exec-kicker">Head of the Institute</span>
                 <span class="coh-exec-desig">Principal &bull; Government Engineering College, Modasa</span>
             </div>
             <div>
@@ -156,18 +156,18 @@ require_once __DIR__ . '/../../includes/header.php';
                     <thead>
                         <tr>
                             <th style="width: 38%;">Sections</th>
-                            <th style="width: 20%;">Designation</th>
                             <th style="width: 42%;">Section Head</th>
+                            <th style="width: 20%;">Designation</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($councilList as $row): ?>
                             <tr>
                                 <td class="coh-primary-cell"><?= htmlspecialchars($row['section_name']) ?></td>
+                                <td><?= htmlspecialchars($row['section_head']) ?></td>
                                 <td>
                                     <span class="coh-tag coh-tag-convener"><?= htmlspecialchars($row['designation']) ?></span>
                                 </td>
-                                <td><?= htmlspecialchars($row['section_head']) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
@@ -234,16 +234,16 @@ require_once __DIR__ . '/../../includes/header.php';
                     <thead>
                         <tr>
                             <th style="width: 40%;">Department</th>
-                            <th style="width: 25%;">Designation</th>
                             <th style="width: 35%;">Name</th>
+                            <th style="width: 25%;">Designation</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($hodList as $row): ?>
                             <tr>
                                 <td class="coh-primary-cell"><?= htmlspecialchars($row['department_name']) ?></td>
-                                <td><?= htmlspecialchars($row['designation']) ?></td>
                                 <td class="coh-faculty-name"><?= htmlspecialchars($row['faculty_name']) ?></td>
+                                <td><?= htmlspecialchars($row['designation']) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
@@ -264,8 +264,8 @@ require_once __DIR__ . '/../../includes/header.php';
                     <thead>
                         <tr>
                             <th style="width: 38%;">Cells / Committees</th>
-                            <th style="width: 22%;">Designation</th>
                             <th style="width: 40%;">Name of Officer</th>
+                            <th style="width: 22%;">Designation</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -282,10 +282,10 @@ require_once __DIR__ . '/../../includes/header.php';
                         ?>
                             <tr>
                                 <td class="coh-primary-cell"><?= htmlspecialchars($row['cell_name']) ?></td>
+                                <td><?= htmlspecialchars($row['officer_name']) ?></td>
                                 <td>
                                     <span class="coh-tag <?= $tagClass ?>"><?= htmlspecialchars($desig) ?></span>
                                 </td>
-                                <td><?= htmlspecialchars($row['officer_name']) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

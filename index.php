@@ -382,9 +382,19 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                 <?php foreach ($recentEvents as $ev): 
                     $evId = !empty($ev['id']) ? $ev['id'] : '';
                     $evLink = $evId ? 'activities/college-activities.php?event=' . urlencode($evId) : 'activities/college-activities.php';
+                    $evImg = trim((string)($ev['image_url'] ?? ''));
+                    if ($evImg !== '' && strpos($evImg, 'http') !== 0 && !file_exists(__DIR__ . '/' . ltrim($evImg, '/'))) {
+                        $evImg = '';
+                    }
                 ?>
                 <div class="event-slide">
-                    <img src="<?= htmlspecialchars($ev['image_url']) ?>" alt="<?= htmlspecialchars($ev['title']) ?>" loading="lazy" decoding="async" onerror="this.src='images/hero_campus_1.jpg'">
+                    <?php if ($evImg !== ''): ?>
+                        <div class="event-media">
+                            <img src="<?= htmlspecialchars($evImg) ?>" alt="<?= htmlspecialchars($ev['title']) ?>" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('event-media--empty'); this.remove();">
+                        </div>
+                    <?php else: ?>
+                        <div class="event-media event-media--empty" aria-hidden="true"></div>
+                    <?php endif; ?>
                     <div class="slide-content">
                         <h4><?= htmlspecialchars($ev['title']) ?></h4>
                         <p><?= htmlspecialchars($ev['description']) ?></p>

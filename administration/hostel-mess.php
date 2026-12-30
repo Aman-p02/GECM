@@ -247,7 +247,7 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
                         <i class="fas fa-info-circle" style="color: #94a3b8; font-size: 1.1rem;"></i>
                         <span>Hostel admissions for the current session are currently <strong>closed</strong>.</span>
                     </div>
-                    <a href="<?= $root_path ?>student-corner/hostel-admission" style="font-size: 0.85rem; font-weight: 600; color: #C2410C; text-decoration: none;">View Admission Details &rarr;</a>
+                    <a href="<?= $root_path ?>student-corner/hostel-admission" class="hostel-admission-link">View Admission Details &rarr;</a>
                 </div>
             <?php endif; ?>
 
@@ -401,8 +401,8 @@ $rulesPdf = !empty($hostelData['rules_pdf_url']) ? $hostelData['rules_pdf_url'] 
             <div class="hostel-leadership-cards">
                 <?php foreach ($leadershipList as $ld): ?>
                     <div class="hostel-leader-tile <?= !empty($ld['is_primary']) ? 'hostel-leader-primary' : '' ?>">
-                        <span class="hostel-leader-role-tag"><?= htmlspecialchars($ld['role_badge']) ?></span>
                         <h3 class="hostel-leader-name"><?= htmlspecialchars($ld['name']) ?></h3>
+                        <span class="hostel-leader-role-tag"><?= htmlspecialchars($ld['role_badge']) ?></span>
                         <div class="hostel-leader-desig"><?= htmlspecialchars($ld['designation']) ?></div>
                         <div class="hostel-leader-dept"><?= htmlspecialchars($ld['department']) ?></div>
                     </div>

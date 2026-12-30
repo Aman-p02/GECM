@@ -135,6 +135,7 @@
 .enr-select-icon {
     position: absolute;
     left: 12px;
+    z-index: 2;
     color: var(--enr-accent);
     font-size: 0.84rem;
     pointer-events: none;
@@ -318,31 +319,44 @@
 .enr-pdf-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    padding: 6px 13px;
-    border-radius: 6px;
+    box-sizing: border-box;
+    min-height: 38px;
+    width: min(100%, 210px);
+    padding: 7px 14px;
+    border-radius: 8px;
     background: var(--enr-accent);
     color: #ffffff;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
     transition: background-color 0.18s ease;
 }
 
 .enr-branch-card:not(.is-pending):hover .enr-pdf-btn {
     background: #009dff;
+    box-shadow: none;
 }
 
 .enr-pdf-pending {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 5px 11px;
-    border-radius: 6px;
+    box-sizing: border-box;
+    min-height: 38px;
+    width: min(100%, 210px);
+    padding: 7px 14px;
+    border-radius: 8px;
     background: var(--enr-accent-tint);
     border: 1px solid #fdba74;
     color: var(--enr-accent);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
 }
 
 /* Search Empty State */
@@ -416,7 +430,9 @@
     }
 
     .enr-year-select-wrap,
-    .enr-year-select {
+    .enr-year-select,
+    .enr-year-select-wrap .gecm-select-wrap,
+    .enr-year-select-wrap .gecm-select-trigger {
         width: 100%;
         height: 42px;
     }

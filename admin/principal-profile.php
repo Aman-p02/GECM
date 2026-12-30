@@ -869,7 +869,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label">Full Name &amp; Title <span style="color: #ef4444;">*</span></label>
-                        <input type="text" name="name" class="form-control" placeholder="e.g. Dr. JEETENDRAKUMAR VADHER" required value="<?= htmlspecialchars($profile['name'] ?? 'Dr. JEETENDRAKUMAR VADHER') ?>">
+                        <input type="text" name="name" class="form-control" placeholder="e.g. Dr. JEETENDRA VADHER" required value="<?= htmlspecialchars($profile['name'] ?? 'Dr. JEETENDRA VADHER') ?>">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 0;">

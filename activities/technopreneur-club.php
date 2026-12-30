@@ -175,8 +175,8 @@ require_once __DIR__ . '/../includes/header.php';
                             <i class="fas fa-user-tie"></i>
                         </div>
                         <div class="convener-info">
-                            <span class="convener-kicker">Club Convener</span>
                             <h3 class="convener-name"><?= htmlspecialchars($convener['name'] ?? 'Dr. H. R. Patel') ?></h3>
+                            <span class="convener-kicker">Club Convener</span>
                             <p class="convener-role">
                                 <span class="role-highlight"><?= htmlspecialchars($convener['designation_or_role'] ?? 'Assistant Professor') ?></span>
                                 <?php if (!empty($convener['department'])): ?>
@@ -686,16 +686,6 @@ require_once __DIR__ . '/../includes/header.php';
     min-width: 0;
 }
 
-.convener-kicker {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #C2410C;
-    margin-bottom: 3px;
-}
-
 .convener-name {
     font-family: var(--act-font-display, 'Plus Jakarta Sans', sans-serif);
     font-size: 1.25rem;
@@ -703,6 +693,16 @@ require_once __DIR__ . '/../includes/header.php';
     color: #0f172a;
     margin: 0 0 4px;
     line-height: 1.25;
+}
+
+.convener-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C2410C;
+    margin-bottom: 5px;
 }
 
 .convener-role {
@@ -1107,7 +1107,7 @@ require_once __DIR__ . '/../includes/header.php';
 .contact-channel-item.channel-linkedin:hover,
 .contact-channel-item.channel-linkedin:focus-visible {
     border-color: rgba(10, 102, 194, 0.45);
-    box-shadow: 0 8px 18px -6px rgba(10, 102, 194, 0.18);
+    box-shadow: none;
 }
 
 .contact-channel-item.channel-linkedin:hover .channel-icon,
@@ -1125,7 +1125,7 @@ require_once __DIR__ . '/../includes/header.php';
 .contact-channel-item.channel-facebook:hover,
 .contact-channel-item.channel-facebook:focus-visible {
     border-color: rgba(24, 119, 242, 0.45);
-    box-shadow: 0 8px 18px -6px rgba(24, 119, 242, 0.18);
+    box-shadow: none;
 }
 
 .contact-channel-item.channel-facebook:hover .channel-icon,

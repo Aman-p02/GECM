@@ -214,53 +214,6 @@ require_once __DIR__ . '/../includes/header.php';
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    // =========================================================================
-    // SCROLL REVEAL ENTRANCE ANIMATION SYSTEM
-    // =========================================================================
-    const revealSelectors = [
-        '.act-card',
-        '.act-toolbar-strip',
-        '.act-hero-inner'
-    ];
-
-    let revealObserver = null;
-    if ('IntersectionObserver' in window) {
-        revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            root: null,
-            rootMargin: '0px 0px 20px 0px',
-            threshold: 0.02
-        });
-    }
-
-    function setupRevealElements(container = document) {
-        if (!container) return;
-
-        const elements = container.querySelectorAll(revealSelectors.join(', '));
-        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-
-        elements.forEach(el => {
-            if (el.classList.contains('act-card') && el.style.display === 'none') return;
-            if (!el.classList.contains('act-reveal')) {
-                el.classList.add('act-reveal');
-            }
-            const rect = el.getBoundingClientRect();
-            if (rect.top < viewportHeight - 30 && rect.bottom > 0) {
-                setTimeout(() => el.classList.add('is-revealed'), 80);
-            } else if (revealObserver) {
-                revealObserver.observe(el);
-            } else {
-                el.classList.add('is-revealed');
-            }
-        });
-    }
-
     const yearDropdownWrap = document.getElementById("yearDropdownWrap");
     const yearDropdownTrigger = document.getElementById("yearDropdownTrigger");
     const yearSelectedLabel = document.getElementById("yearSelectedLabel");
@@ -338,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         resultsCount.innerHTML = `Showing&nbsp;<strong>${visibleCount}</strong>&nbsp;activit${visibleCount === 1 ? 'y' : 'ies'}`;
-        setupRevealElements(document);
+        if (window.setupActReveal) window.setupActReveal(document);
     }
 
     function resetAllFilters() {

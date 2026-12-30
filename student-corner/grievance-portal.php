@@ -182,7 +182,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                             <a href="grievance-portal.php?tab=track&ticket=<?= urlencode($generatedTicket) ?>" 
                                class="grv-track-btn" 
-                               style="font-size: 0.84rem; padding: 6px 14px; text-decoration: none;">
+                               style="width: auto; min-width: 190px; text-decoration: none;">
                                 Track Status <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>

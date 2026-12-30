@@ -885,7 +885,7 @@
     background: #ffffff;
     color: #0284c7;
     transform: translateY(-50%) scale(1.08);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    box-shadow: none;
 }
 
 .dept-lab-slide-nav:active {
@@ -1718,6 +1718,7 @@
     background: #009dff;
     color: #ffffff;
     transform: translateY(-1px);
+    box-shadow: none;
 }
 
 /* Document & Session Tables */

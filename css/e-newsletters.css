@@ -68,16 +68,31 @@
     align-items: center;
     padding: 16px 22px;
     gap: 16px;
-    transition: none;
+}
+
+.nl-row:not(.gecm-reveal) {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .nl-row:last-child {
     border-bottom: 1px solid #e2e8f0;
 }
 
-.nl-row:hover {
+.nl-row:not(.gecm-reveal):hover {
     background-color: #ffffff;
-    border-color: #e2e8f0;
+    border-color: #cbd5e1;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nl-row:not(.gecm-reveal) {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nl-row:not(.gecm-reveal):hover {
+        transform: none;
+    }
 }
 
 /* Left Content Area */

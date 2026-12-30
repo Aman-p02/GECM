@@ -228,6 +228,29 @@ document.addEventListener("DOMContentLoaded", () => {
         updateStickyNav();
     }
 
+    function closeMobileNavDrawer(mainNavList, hamburgerBtn) {
+        if (!mainNavList || !hamburgerBtn) return;
+        mainNavList.classList.remove("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        hamburgerBtn.classList.remove("is-active");
+    }
+
+    function bindMobileAccordionToggles(mainNavList) {
+        mainNavList.querySelectorAll(".hdr-nav-item.has-dropdown > .hdr-nav-link").forEach(toggle => {
+            toggle.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const parent = this.closest(".hdr-nav-item.has-dropdown");
+                if (!parent) return;
+                const isOpen = parent.classList.contains("is-sub-open");
+                mainNavList.querySelectorAll(".hdr-nav-item.has-dropdown.is-sub-open").forEach(item => {
+                    if (item !== parent) item.classList.remove("is-sub-open");
+                });
+                parent.classList.toggle("is-sub-open", !isOpen);
+            });
+        });
+    }
+
     // Global Mobile Department Navigation Integration (Replaces main navbar on mobile <= 768px with Dept Menu + Home)
     function initGlobalDepartmentNav() {
         const deptSubNav = document.getElementById("deptSubNav") || document.querySelector(".dept-subnav-bar");
@@ -340,10 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const tabId = this.getAttribute("data-tab");
                     const rowId = this.getAttribute("data-row-id");
 
-                    // Close mobile drawer
-                    mainNavList.classList.remove("is-open");
-                    hamburgerBtn.setAttribute("aria-expanded", "false");
-                    hamburgerBtn.classList.remove("is-active");
+                    closeMobileNavDrawer(mainNavList, hamburgerBtn);
 
                     if (tabId) {
                         if (typeof window.activateTab === "function") {
@@ -388,27 +408,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // Accordion toggle for mobile dropdowns
-            mainNavList.querySelectorAll(".hdr-nav-item.has-dropdown > .hdr-nav-link").forEach(toggle => {
-                toggle.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const parent = this.closest(".hdr-nav-item.has-dropdown");
-                    if (!parent) return;
-                    const isOpen = parent.classList.contains("is-sub-open");
-                    mainNavList.querySelectorAll(".hdr-nav-item.has-dropdown.is-sub-open").forEach(item => {
-                        if (item !== parent) item.classList.remove("is-sub-open");
-                    });
-                    parent.classList.toggle("is-sub-open", !isOpen);
-                });
-            });
+            bindMobileAccordionToggles(mainNavList);
 
             // Close drawer when external links or Home link clicked
             mainNavList.querySelectorAll(".dept-ext-nav-link, .dept-home-nav-link").forEach(link => {
                 link.addEventListener("click", function () {
-                    mainNavList.classList.remove("is-open");
-                    hamburgerBtn.setAttribute("aria-expanded", "false");
-                    hamburgerBtn.classList.remove("is-active");
+                    closeMobileNavDrawer(mainNavList, hamburgerBtn);
                 });
             });
         }
@@ -418,6 +423,163 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initGlobalDepartmentNav();
+
+    // Global Mobile Student Section Navigation Integration (Moves .student-subnav-bar into hamburger drawer <= 768px)
+    function initGlobalStudentNav() {
+        const studentSubNav = document.getElementById("studentSubNav") || document.querySelector(".student-subnav-bar");
+        if (!studentSubNav) return;
+
+        const mainNavList = document.getElementById("mainNavLinks");
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        if (!mainNavList || !hamburgerBtn) return;
+
+        let defaultNavHtml = null;
+
+        function buildStudentNav() {
+            const subnavItems = studentSubNav.querySelectorAll(".student-subnav-list > li");
+            const identityHref = document.querySelector(".hdr-identity")?.getAttribute("href");
+            const homeHref = identityHref || "../";
+            let html = `
+                <li class="hdr-nav-item">
+                    <a href="${homeHref}" class="hdr-nav-link student-home-nav-link">
+                        Home
+                    </a>
+                </li>
+            `;
+
+            subnavItems.forEach(item => {
+                const moreBtn = item.querySelector("#moreDropdownBtn, .student-more-btn");
+                const moreMenu = item.querySelector("#moreDropdownMenu, .student-more-dropdown");
+
+                if (moreBtn && moreMenu) {
+                    const dropdownItems = moreMenu.querySelectorAll(".student-dropdown-link");
+                    let subLinksHtml = "";
+
+                    dropdownItems.forEach(subItem => {
+                        const text = subItem.textContent.trim();
+                        if (subItem.tagName === "A") {
+                            const href = subItem.getAttribute("href") || "#";
+                            const target = subItem.getAttribute("target") || "_blank";
+                            subLinksHtml += `<li><a href="${href}" target="${target}" rel="noopener noreferrer" class="hdr-dd-link student-ext-nav-link">${text}</a></li>`;
+                        } else {
+                            const tabKey = subItem.getAttribute("data-tab") || "";
+                            const isActive = subItem.classList.contains("active");
+                            subLinksHtml += `<li><a href="javascript:void(0);" class="hdr-dd-link ${isActive ? 'is-active' : ''}" data-student-tab="${tabKey}" data-student-more="1">${text}</a></li>`;
+                        }
+                    });
+
+                    html += `
+                        <li class="hdr-nav-item has-dropdown">
+                            <a href="javascript:void(0);" class="hdr-nav-link">
+                                More <i class="fas fa-chevron-down hdr-arrow"></i>
+                            </a>
+                            <div class="hdr-dropdown">
+                                <ul class="hdr-dd-list">
+                                    ${subLinksHtml}
+                                </ul>
+                            </div>
+                        </li>
+                    `;
+                } else {
+                    const btn = item.querySelector(".student-subnav-link");
+                    if (!btn) return;
+                    const tabKey = btn.getAttribute("data-tab");
+                    const text = btn.textContent.trim();
+                    if (!tabKey) return;
+                    const isActive = btn.classList.contains("active") || btn.getAttribute("aria-selected") === "true";
+                    html += `
+                        <li class="hdr-nav-item">
+                            <a href="javascript:void(0);" class="hdr-nav-link ${isActive ? 'active is-active' : ''}" data-student-tab="${tabKey}">
+                                ${text}
+                            </a>
+                        </li>
+                    `;
+                }
+            });
+
+            return html;
+        }
+
+        function syncStudentMobileActive() {
+            if (mainNavList.getAttribute("data-mode") !== "student") return;
+            const activeSub = studentSubNav.querySelector(".student-dropdown-link.active[data-tab], .student-subnav-link.active[data-tab]");
+            const activeKey = activeSub ? activeSub.getAttribute("data-tab") : "";
+            mainNavList.querySelectorAll("[data-student-tab]").forEach(el => {
+                const match = activeKey !== "" && el.getAttribute("data-student-tab") === activeKey;
+                el.classList.toggle("is-active", match);
+                if (el.classList.contains("hdr-nav-link")) {
+                    el.classList.toggle("active", match);
+                }
+            });
+            const hasMoreActive = Boolean(mainNavList.querySelector(".hdr-dd-link.is-active[data-student-tab]"));
+            const moreParent = mainNavList.querySelector(".hdr-nav-item.has-dropdown");
+            if (moreParent) {
+                moreParent.classList.toggle("is-sub-open", hasMoreActive);
+                const parentLink = moreParent.querySelector(":scope > .hdr-nav-link");
+                if (parentLink) parentLink.classList.toggle("is-active", hasMoreActive);
+            }
+        }
+
+        function checkAndApplyStudentMobileNav() {
+            if (window.innerWidth <= 768) {
+                if (!defaultNavHtml) {
+                    defaultNavHtml = mainNavList.innerHTML;
+                }
+                if (mainNavList.getAttribute("data-mode") !== "student") {
+                    mainNavList.innerHTML = buildStudentNav();
+                    mainNavList.setAttribute("data-mode", "student");
+                    bindStudentMobileEvents();
+                }
+                syncStudentMobileActive();
+            } else {
+                if (defaultNavHtml && mainNavList.getAttribute("data-mode") === "student") {
+                    mainNavList.innerHTML = defaultNavHtml;
+                    mainNavList.setAttribute("data-mode", "default");
+                }
+            }
+        }
+
+        function bindStudentMobileEvents() {
+            mainNavList.querySelectorAll("[data-student-tab]").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const tabKey = this.getAttribute("data-student-tab");
+                    if (!tabKey) return;
+
+                    closeMobileNavDrawer(mainNavList, hamburgerBtn);
+
+                    const targetBtn = studentSubNav.querySelector(`.student-subnav-link[data-tab="${tabKey}"], .student-dropdown-link[data-tab="${tabKey}"]`);
+                    if (targetBtn) {
+                        targetBtn.click();
+                    }
+                    syncStudentMobileActive();
+
+                    setTimeout(() => {
+                        const scrollTarget = document.querySelector(".student-main-content") || document.getElementById("tab-" + tabKey);
+                        if (scrollTarget) {
+                            const targetY = scrollTarget.getBoundingClientRect().top + window.pageYOffset - 16;
+                            window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+                        }
+                    }, 80);
+                });
+            });
+
+            bindMobileAccordionToggles(mainNavList);
+
+            mainNavList.querySelectorAll(".student-ext-nav-link, .student-home-nav-link").forEach(link => {
+                link.addEventListener("click", function () {
+                    closeMobileNavDrawer(mainNavList, hamburgerBtn);
+                });
+            });
+        }
+
+        checkAndApplyStudentMobileNav();
+        hamburgerBtn.addEventListener("click", syncStudentMobileActive);
+        window.addEventListener("hashchange", syncStudentMobileActive);
+        window.addEventListener("resize", checkAndApplyStudentMobileNav, { passive: true });
+    }
+
+    initGlobalStudentNav();
 
     // Back to Top Button
     const backToTopBtn = document.getElementById("backToTopBtn");
@@ -440,64 +602,72 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Hover-open support for filter dropdowns on desktop mouse devices
-    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        document.querySelectorAll(".custom-select-wrap").forEach(wrap => {
-            const trigger = wrap.querySelector(".custom-select-trigger");
-            const menu = wrap.querySelector(".custom-select-menu");
-            if (!trigger || !menu) return;
+    const isMouseHoverDevice = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-            let closeTimer = null;
+    function attachDropdownHover(wrap, trigger, menu, groupSelector, onBeforeOpen, canOpen) {
+        if (!isMouseHoverDevice || !wrap || !trigger || !menu) return;
+        let closeTimer = null;
 
-            const openOnHover = () => {
-                clearTimeout(closeTimer);
-                document.querySelectorAll(".custom-select-wrap.is-open").forEach(other => {
-                    if (other !== wrap) {
-                        other.classList.remove("is-open");
-                        const otherTrigger = other.querySelector(".custom-select-trigger");
-                        if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
-                    }
-                });
-                if (!wrap.classList.contains("is-open")) {
-                    wrap.classList.add("is-open");
-                    wrap.dataset.hoverOpenedAt = String(Date.now());
-                    trigger.setAttribute("aria-expanded", "true");
+        const openOnHover = () => {
+            if (typeof canOpen === "function" && !canOpen()) return;
+            clearTimeout(closeTimer);
+            document.querySelectorAll(groupSelector + ".is-open").forEach(other => {
+                if (other !== wrap) {
+                    other.classList.remove("is-open");
+                    const otherTrigger = other.querySelector("button[aria-expanded]");
+                    if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
                 }
-            };
-
-            const scheduleClose = () => {
-                clearTimeout(closeTimer);
-                closeTimer = setTimeout(() => {
-                    delete wrap.dataset.hoverOpenedAt;
-                    wrap.classList.remove("is-open");
-                    trigger.setAttribute("aria-expanded", "false");
-                }, 130);
-            };
-
-            wrap.addEventListener("mouseenter", openOnHover);
-            wrap.addEventListener("mouseleave", scheduleClose);
-
-            trigger.addEventListener("click", (e) => {
-                const openedAt = parseInt(wrap.dataset.hoverOpenedAt || "0", 10);
-                if (openedAt && (Date.now() - openedAt) < 400 && wrap.classList.contains("is-open")) {
-                    delete wrap.dataset.hoverOpenedAt;
-                    e.stopImmediatePropagation();
-                }
-            }, true);
-
-            menu.addEventListener("click", () => {
-                clearTimeout(closeTimer);
-                delete wrap.dataset.hoverOpenedAt;
             });
+            if (!wrap.classList.contains("is-open")) {
+                wrap.classList.add("is-open");
+                wrap.dataset.hoverOpenedAt = String(Date.now());
+                trigger.setAttribute("aria-expanded", "true");
+                if (typeof onBeforeOpen === "function") onBeforeOpen();
+            }
+        };
+
+        const scheduleClose = () => {
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => {
+                delete wrap.dataset.hoverOpenedAt;
+                wrap.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }, 140);
+        };
+
+        wrap.addEventListener("mouseenter", openOnHover);
+        wrap.addEventListener("mouseleave", scheduleClose);
+
+        trigger.addEventListener("click", (e) => {
+            const openedAt = parseInt(wrap.dataset.hoverOpenedAt || "0", 10);
+            if (openedAt && (Date.now() - openedAt) < 400 && wrap.classList.contains("is-open")) {
+                delete wrap.dataset.hoverOpenedAt;
+                e.stopImmediatePropagation();
+            }
+        }, true);
+
+        menu.addEventListener("click", () => {
+            clearTimeout(closeTimer);
+            delete wrap.dataset.hoverOpenedAt;
         });
     }
+
+    // Hover-open support for Activities/Achievements filter dropdowns on desktop mouse devices
+    document.querySelectorAll(".custom-select-wrap").forEach(wrap => {
+        attachDropdownHover(
+            wrap,
+            wrap.querySelector(".custom-select-trigger"),
+            wrap.querySelector(".custom-select-menu"),
+            ".custom-select-wrap"
+        );
+    });
 
     // Global Slow-Appear Scroll Reveal System (Applies sitewide across all public pages)
     function initGlobalScrollReveal() {
         const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (prefersReduced || !("IntersectionObserver" in window)) return;
 
-        const hasDeptScript = Boolean(document.querySelector('script[src*="department.js"]'));
+        const localRevealSelector = ".act-reveal, .dept-reveal, .fac-reveal, .sch-reveal, .student-reveal";
         const skipClosestSelector = [
             "header.site-header",
             ".hdr-nav",
@@ -516,7 +686,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ".back-to-top-btn",
             ".govt-hero",
             ".news-ticker-container",
-            ".custom-select-menu"
+            ".custom-select-menu",
+            ".gecm-select-menu"
         ].join(", ");
 
         const revealSelectors = [
@@ -545,7 +716,9 @@ document.addEventListener("DOMContentLoaded", () => {
             ".coh-table-wrap",
             ".theme-table-wrap",
             '[class*="-table-wrap"]',
-            '[class*="-card"]',
+            '[class*="-card"]:not(.nl-card):not(.br-card)',
+            ".nl-row",
+            ".br-row",
             ".about-affil-item",
             ".vm-mission-item",
             ".rti-objective-item",
@@ -561,7 +734,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function cleanupReveal(el) {
             if (!el.classList.contains("gecm-reveal")) return;
-            el.classList.remove("gecm-reveal", "is-revealed");
+            el.classList.remove("gecm-reveal");
             el.dataset.gecmDone = "1";
         }
 
@@ -605,11 +778,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function shouldSkip(el) {
             if (!el || el.dataset.gecmDone === "1" || el.classList.contains("gecm-reveal")) return true;
-            if (el.classList.contains("act-reveal") || el.classList.contains("sch-reveal") || el.classList.contains("student-reveal")) return true;
-            if (el.closest(".act-reveal, .sch-reveal, .student-reveal")) return true;
-            if (hasDeptScript && el.classList.contains("dept-reveal")) return true;
+            if (el.matches(localRevealSelector) || el.closest(localRevealSelector)) return true;
             if (el.closest(skipClosestSelector)) return true;
-            if (el.closest(".dept-tab-pane:not(.active), .fac-tab-pane:not(.is-active)")) return true;
+            if (el.closest(".dept-tab-pane:not(.active), .fac-tab-pane:not(.is-active), .lib-subpane:not(.active)")) return true;
             const style = window.getComputedStyle(el);
             if (style.display === "none" || style.visibility === "hidden" || style.opacity === "0") return true;
             const rect = el.getBoundingClientRect();
@@ -656,5 +827,219 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function initGlobalThemedDropdowns() {
+        const selects = Array.from(document.querySelectorAll("select:not([data-gecm-native]):not([multiple])"));
+        if (!selects.length) return;
+
+        function closeAllThemed(exceptWrap) {
+            document.querySelectorAll(".gecm-select-wrap.is-open").forEach(w => {
+                if (w !== exceptWrap) {
+                    w.classList.remove("is-open");
+                    const t = w.querySelector(".gecm-select-trigger");
+                    if (t) t.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        selects.forEach(select => {
+            if (select.dataset.gecmEnhanced === "1") return;
+            if (select.closest(".modal, .swal2-container")) return;
+            select.dataset.gecmEnhanced = "1";
+
+            const parent = select.parentElement;
+            const isFullWidth = select.classList.contains("grv-select") ||
+                select.classList.contains("hostel-select") ||
+                select.style.width === "100%";
+
+            const wrap = document.createElement("div");
+            wrap.className = "gecm-select-wrap";
+            if (isFullWidth) wrap.classList.add("gecm-select-block");
+
+            if (parent) {
+                if (parent.querySelector(".enr-select-icon")) {
+                    wrap.classList.add("has-leading-icon");
+                }
+                const oldChev = parent.querySelector(".enr-select-chevron, .dept-board-arrow, .dept-pub-arrow");
+                if (oldChev) oldChev.style.display = "none";
+                parent.insertBefore(wrap, select);
+            }
+            wrap.appendChild(select);
+            select.classList.add("gecm-select-native");
+
+            const trigger = document.createElement("button");
+            trigger.type = "button";
+            trigger.className = "gecm-select-trigger";
+            trigger.setAttribute("aria-haspopup", "listbox");
+            trigger.setAttribute("aria-expanded", "false");
+            const ariaLabel = select.getAttribute("aria-label") || "";
+            if (ariaLabel) trigger.setAttribute("aria-label", ariaLabel);
+
+            const valueSpan = document.createElement("span");
+            valueSpan.className = "gecm-select-value";
+            const arrowIcon = document.createElement("i");
+            arrowIcon.className = "fas fa-chevron-down gecm-select-arrow";
+            arrowIcon.setAttribute("aria-hidden", "true");
+            trigger.appendChild(valueSpan);
+            trigger.appendChild(arrowIcon);
+
+            const menu = document.createElement("div");
+            menu.className = "gecm-select-menu";
+            menu.setAttribute("role", "listbox");
+            if (ariaLabel) menu.setAttribute("aria-label", ariaLabel);
+
+            wrap.appendChild(trigger);
+            wrap.appendChild(menu);
+
+            let optionButtons = [];
+
+            function syncSelection() {
+                const selectedOpt = select.options[select.selectedIndex] || select.options[0];
+                valueSpan.textContent = selectedOpt ? selectedOpt.textContent.trim() : "";
+                trigger.classList.toggle("is-placeholder", !selectedOpt || selectedOpt.value === "");
+                trigger.classList.remove("is-invalid");
+                optionButtons.forEach((btn, idx) => {
+                    const isSel = idx === select.selectedIndex;
+                    btn.classList.toggle("is-selected", isSel);
+                    btn.setAttribute("aria-selected", isSel ? "true" : "false");
+                });
+            }
+
+            function rebuildOptions() {
+                menu.innerHTML = "";
+                optionButtons = [];
+                Array.from(select.options).forEach((opt, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "gecm-select-option";
+                    btn.setAttribute("role", "option");
+                    btn.dataset.index = String(idx);
+                    btn.textContent = opt.textContent.trim();
+                    if (opt.disabled) btn.disabled = true;
+
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        if (opt.disabled) return;
+                        const changed = select.selectedIndex !== idx;
+                        select.selectedIndex = idx;
+                        syncSelection();
+                        wrap.classList.remove("is-open");
+                        trigger.setAttribute("aria-expanded", "false");
+                        trigger.focus();
+                        if (changed) {
+                            select.dispatchEvent(new Event("change", { bubbles: true }));
+                        }
+                    });
+
+                    menu.appendChild(btn);
+                    optionButtons.push(btn);
+                });
+                syncSelection();
+            }
+
+            function positionMenu() {
+                menu.classList.remove("align-right", "open-up");
+                const rect = menu.getBoundingClientRect();
+                const trigRect = trigger.getBoundingClientRect();
+                const vw = document.documentElement.clientWidth || window.innerWidth;
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                if (rect.right > vw - 12 && trigRect.right - rect.width >= 12) {
+                    menu.classList.add("align-right");
+                }
+                if (rect.bottom > vh - 12 && trigRect.top > 240) {
+                    menu.classList.add("open-up");
+                }
+            }
+
+            function openMenuExtras() {
+                positionMenu();
+                const activeBtn = optionButtons[select.selectedIndex];
+                if (activeBtn) {
+                    menu.scrollTop = Math.max(0, activeBtn.offsetTop - (menu.clientHeight / 2) + (activeBtn.offsetHeight / 2));
+                }
+            }
+
+            attachDropdownHover(
+                wrap,
+                trigger,
+                menu,
+                ".gecm-select-wrap",
+                openMenuExtras,
+                () => !select.disabled
+            );
+
+            trigger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (select.disabled) return;
+                const willOpen = !wrap.classList.contains("is-open");
+                closeAllThemed(willOpen ? wrap : null);
+                wrap.classList.toggle("is-open", willOpen);
+                trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                if (willOpen) {
+                    openMenuExtras();
+                }
+            });
+
+            trigger.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    wrap.classList.remove("is-open");
+                    trigger.setAttribute("aria-expanded", "false");
+                } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (!wrap.classList.contains("is-open")) {
+                        closeAllThemed(wrap);
+                        wrap.classList.add("is-open");
+                        trigger.setAttribute("aria-expanded", "true");
+                        positionMenu();
+                    }
+                    const dir = e.key === "ArrowDown" ? 1 : -1;
+                    let next = select.selectedIndex + dir;
+                    while (next >= 0 && next < optionButtons.length && optionButtons[next].disabled) {
+                        next += dir;
+                    }
+                    if (next >= 0 && next < optionButtons.length) {
+                        select.selectedIndex = next;
+                        syncSelection();
+                        select.dispatchEvent(new Event("change", { bubbles: true }));
+                    }
+                }
+            });
+
+            select.addEventListener("change", syncSelection);
+            select.addEventListener("invalid", () => {
+                trigger.classList.add("is-invalid");
+            });
+
+            if (select.form) {
+                select.form.addEventListener("reset", () => {
+                    setTimeout(syncSelection, 0);
+                });
+            }
+
+            if (select.id) {
+                document.querySelectorAll(`label[for="${select.id}"]`).forEach(lbl => {
+                    lbl.addEventListener("click", (ev) => {
+                        ev.preventDefault();
+                        trigger.focus();
+                        trigger.click();
+                    });
+                });
+            }
+
+            if ("MutationObserver" in window) {
+                const mo = new MutationObserver(rebuildOptions);
+                mo.observe(select, { childList: true });
+            }
+
+            rebuildOptions();
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".gecm-select-wrap")) {
+                closeAllThemed(null);
+            }
+        });
+    }
+
+    initGlobalThemedDropdowns();
     initGlobalScrollReveal();
 });

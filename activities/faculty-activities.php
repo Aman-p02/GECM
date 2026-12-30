@@ -283,15 +283,19 @@ document.addEventListener('DOMContentLoaded', function () {
     let revealObserver = null;
     if ('IntersectionObserver' in window) {
         revealObserver = new IntersectionObserver((entries, observer) => {
+            let batchIdx = 0;
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
+                    const target = entry.target;
+                    const delay = Math.min(batchIdx * 60, 300);
+                    batchIdx += 1;
+                    setTimeout(() => target.classList.add('is-revealed'), delay);
+                    observer.unobserve(target);
                 }
             });
         }, {
             root: null,
-            rootMargin: '0px 0px 20px 0px',
+            rootMargin: '0px 0px -24px 0px',
             threshold: 0.02
         });
     }
@@ -301,6 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const elements = container.querySelectorAll(revealSelectors.join(', '));
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        let initialIdx = 0;
 
         elements.forEach(el => {
             if (el.closest('.fac-tab-pane') && el.closest('.fac-tab-pane').style.display === 'none') return;
@@ -308,8 +313,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 el.classList.add('act-reveal');
             }
             const rect = el.getBoundingClientRect();
-            if (rect.top < viewportHeight - 30 && rect.bottom > 0) {
-                setTimeout(() => el.classList.add('is-revealed'), 80);
+            if (rect.top < viewportHeight - 16 && rect.bottom > 0) {
+                const delay = Math.min(40 + initialIdx * 55, 340);
+                initialIdx += 1;
+                requestAnimationFrame(() => setTimeout(() => el.classList.add('is-revealed'), delay));
             } else if (revealObserver) {
                 revealObserver.observe(el);
             } else {

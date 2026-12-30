@@ -988,7 +988,7 @@ $moreTabs = [
                             <span>Open GTU Student Portal</span>
                         </a>
                         <?php if ($gtuCircularPdf): ?>
-                            <a href="<?= htmlspecialchars($root_path . $gtuCircularPdf['rel_path']) ?>" target="_blank" rel="noopener noreferrer" class="student-inline-pdf" style="margin-left: 0; padding: 10px 18px; font-size: 0.88rem; border-radius: 8px;">
+                            <a href="<?= htmlspecialchars($root_path . $gtuCircularPdf['rel_path']) ?>" target="_blank" rel="noopener noreferrer" class="student-inline-pdf">
                                 <i class="fas fa-file-pdf" aria-hidden="true"></i>
                                 <span>GTU Circular for Online Services</span>
                             </a>
@@ -1084,17 +1084,19 @@ $moreTabs = [
                         <div class="student-pay-list">
                             <div class="student-pay-row">
                                 <span class="student-doc-num">01</span>
-                                <span class="student-pay-text">
+                                <div class="student-pay-text">
                                     Download the application form from the link below.
-                                    <?php if ($bonafideFormPdf): ?>
-                                        <a href="<?= htmlspecialchars($root_path . $bonafideFormPdf['rel_path']) ?>" target="_blank" rel="noopener noreferrer" class="student-inline-pdf">
-                                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                                            <span>Download Application Form</span>
-                                        </a>
-                                    <?php else: ?>
-                                        <span class="student-inline-tag">Application Form PDF</span>
-                                    <?php endif; ?>
-                                </span>
+                                    <div class="student-row-actions">
+                                        <?php if ($bonafideFormPdf): ?>
+                                            <a href="<?= htmlspecialchars($root_path . $bonafideFormPdf['rel_path']) ?>" target="_blank" rel="noopener noreferrer" class="student-inline-pdf">
+                                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                                <span>Download Application Form</span>
+                                            </a>
+                                        <?php else: ?>
+                                            <span class="student-inline-tag">Application Form PDF</span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
                                 <span class="student-pay-mini-icon"><i class="fas fa-file-download" aria-hidden="true"></i></span>
                             </div>
                             <div class="student-pay-row">

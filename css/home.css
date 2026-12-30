@@ -692,20 +692,59 @@ html.hero-anim-js .hero-content.is-text-revealed .hero-buttons {
     outline-offset: -2px;
 }
 
-.event-slide img,
-.shot-img-wrapper img {
+.event-media {
+    position: relative;
     width: 100%;
     height: 175px;
+    background: #f1f5f9;
+    overflow: hidden;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.event-media.event-media--empty {
+    background-color: #f8fafc;
+    background-image:
+        radial-gradient(rgba(194, 65, 12, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #fffaf5 0%, #f8fafc 100%);
+    background-size: 16px 16px, 100% 100%;
+}
+
+.event-media.event-media--empty::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 64px;
+    height: 64px;
+    background: url("../logos/logo.png") center / contain no-repeat;
+    opacity: 0.14;
+    filter: grayscale(100%) contrast(1.05);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.event-slide:hover .event-media.event-media--empty::after {
+    opacity: 0.22;
+    transform: scale(1.04);
+}
+
+.event-media img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.3s ease;
 }
 
 .shot-img-wrapper img {
+    width: 100%;
     height: 215px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
 }
 
-.event-slide:hover img,
+.event-slide:hover .event-media img,
 .shot-slide:hover .shot-img-wrapper img {
     transform: scale(1.02);
 }
@@ -763,6 +802,7 @@ html.hero-anim-js .hero-content.is-text-revealed .hero-buttons {
 .view-full-btn:hover {
     background-color: #009dff;
     transform: translateX(2px);
+    box-shadow: none;
 }
 
 /* Carousel slide indicators */
@@ -1366,7 +1406,7 @@ a.dept-card {
     color: #ffffff;
     border-color: #009dff;
     transform: translateY(-50%) scale(1.06);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+    box-shadow: none;
 }
 
 .scroll-btn:focus-visible {
@@ -1452,6 +1492,7 @@ a.dept-card {
         height: 290px;
     }
 
+    .event-media,
     .event-slide img {
         height: 180px;
     }
@@ -2267,6 +2308,7 @@ body.home-modal-open {
 }
 
 @media (max-width: 480px) {
+    .event-media,
     .event-slide img {
         height: 165px;
     }

@@ -83,26 +83,6 @@ $latestYear = array_key_first($groupedYears) ?? '2026-27';
                     </p>
                 </div>
             </div>
-
-            <!-- Key metrics counter strip -->
-            <div class="dept-stats-strip">
-                <div class="dept-stat-item act-reveal">
-                    <span class="dept-stat-num"><?= htmlspecialchars($latestYear) ?></span>
-                    <span class="dept-stat-label">CURRENT ACADEMIC SESSION</span>
-                </div>
-                <div class="dept-stat-item act-reveal">
-                    <span class="dept-stat-num"><?= $totalYearsCount ?></span>
-                    <span class="dept-stat-label">ARCHIVED SESSIONS</span>
-                </div>
-                <div class="dept-stat-item act-reveal">
-                    <span class="dept-stat-num">ODD &amp; EVEN</span>
-                    <span class="dept-stat-label">SEMESTER TERM SCHEDULES</span>
-                </div>
-                <div class="dept-stat-item act-reveal">
-                    <span class="dept-stat-num">GTU</span>
-                    <span class="dept-stat-label">REGULATORY AFFILIATION</span>
-                </div>
-            </div>
         </div>
 
         <!-- Desktop Clean Data Table -->

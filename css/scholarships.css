@@ -491,18 +491,25 @@
 .sch-portal-action {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    padding: 7px 14px;
-    border-radius: 6px;
+    box-sizing: border-box;
+    min-height: 42px;
+    width: min(100%, 220px);
+    padding: 9px 18px;
+    border-radius: 8px;
     background: var(--sch-accent);
     color: #ffffff;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
     transition: background-color 0.18s ease;
 }
 
 .sch-portal-card:hover .sch-portal-action {
     background: #009dff;
+    box-shadow: none;
 }
 
 /* ==========================================================================

@@ -304,8 +304,9 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
                 </li>
 
                 <li class="hdr-nav-item">
-                    <a href="<?php echo ($active_page === 'home') ? '#alumni' : ($root_path ? $root_path . '#alumni' : './#alumni'); ?>"
-                       class="hdr-nav-link">
+                    <a href="javascript:void(0);"
+                       class="hdr-nav-link"
+                       aria-disabled="true">
                         <span class="hdr-nav-text">Placement</span>
                     </a>
                 </li>

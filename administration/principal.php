@@ -382,7 +382,7 @@ if ($pdo) {
 }
 
 // Fallback values if profile is not set yet
-$name = $profile['name'] ?? 'Dr. JEETENDRAKUMAR VADHER';
+$name = $profile['name'] ?? 'Dr. JEETENDRA VADHER';
 $designation = $profile['designation'] ?? 'Principal';
 $qualification = $profile['qualification'] ?? 'M. Tech. (IIT-Madras), Ph.D. (HNGU-Patan)';
 $experience = $profile['experience'] ?? '28 Years';
@@ -402,7 +402,7 @@ if (!empty($profile['photo_url']) && file_exists(__DIR__ . '/../' . ltrim($profi
 $interests = array_filter(array_map('trim', explode(',', $raw_interests)));
 
 $page_title = "Principal Profile | GEC Modasa";
-$page_description = "Official academic profile, research publications, books, and experience of Dr. Jeetendrakumar Vadher, Principal of Government Engineering College, Modasa (GECM).";
+$page_description = "Official academic profile, research publications, books, and experience of Dr. Jeetendra Vadher, Principal of Government Engineering College, Modasa (GECM).";
 $active_page = 'principal';
 $root_path = '../';
 $extra_css = 'css/principal.css';
@@ -537,6 +537,34 @@ require_once __DIR__ . '/../includes/header.php';
                     <span>Qualifications</span>
                     <span class="pr-tab-count"><?= count($qualifications) ?></span>
                 </button>
+                <button type="button" class="pr-tab-btn" data-tab="tab-patents" role="tab" aria-selected="false" aria-controls="tab-patents">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <span>Patents</span>
+                    <?php if (!empty($tabItems['patents'])): ?>
+                        <span class="pr-tab-count"><?= count($tabItems['patents']) ?></span>
+                    <?php endif; ?>
+                </button>
+                <button type="button" class="pr-tab-btn" data-tab="tab-membership" role="tab" aria-selected="false" aria-controls="tab-membership">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <span>Membership</span>
+                    <?php if (!empty($tabItems['membership'])): ?>
+                        <span class="pr-tab-count"><?= count($tabItems['membership']) ?></span>
+                    <?php endif; ?>
+                </button>
+                <button type="button" class="pr-tab-btn" data-tab="tab-achievements" role="tab" aria-selected="false" aria-controls="tab-achievements">
+                    <i class="fas fa-trophy" aria-hidden="true"></i>
+                    <span>Achievements</span>
+                    <?php if (!empty($tabItems['achievements'])): ?>
+                        <span class="pr-tab-count"><?= count($tabItems['achievements']) ?></span>
+                    <?php endif; ?>
+                </button>
+                <button type="button" class="pr-tab-btn" data-tab="tab-experience" role="tab" aria-selected="false" aria-controls="tab-experience">
+                    <i class="fas fa-history" aria-hidden="true"></i>
+                    <span>Experience</span>
+                    <?php if (!empty($tabItems['experience'])): ?>
+                        <span class="pr-tab-count"><?= count($tabItems['experience']) ?></span>
+                    <?php endif; ?>
+                </button>
                 <?php 
                 $totalPubsCount = 0;
                 if (!empty($tabItems['pub_summary'])) {
@@ -584,20 +612,6 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="pr-tab-count"><?= count($tabItems['workshops']) ?></span>
                     <?php endif; ?>
                 </button>
-                <button type="button" class="pr-tab-btn" data-tab="tab-experience" role="tab" aria-selected="false" aria-controls="tab-experience">
-                    <i class="fas fa-history" aria-hidden="true"></i>
-                    <span>Experience</span>
-                    <?php if (!empty($tabItems['experience'])): ?>
-                        <span class="pr-tab-count"><?= count($tabItems['experience']) ?></span>
-                    <?php endif; ?>
-                </button>
-                <button type="button" class="pr-tab-btn" data-tab="tab-achievements" role="tab" aria-selected="false" aria-controls="tab-achievements">
-                    <i class="fas fa-trophy" aria-hidden="true"></i>
-                    <span>Achievements</span>
-                    <?php if (!empty($tabItems['achievements'])): ?>
-                        <span class="pr-tab-count"><?= count($tabItems['achievements']) ?></span>
-                    <?php endif; ?>
-                </button>
                 <button type="button" class="pr-tab-btn" data-tab="tab-dissertation" role="tab" aria-selected="false" aria-controls="tab-dissertation">
                     <i class="fas fa-tag" aria-hidden="true"></i>
                     <span>Dissertation/Ph.D. Thesis Guidance</span>
@@ -605,22 +619,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="pr-tab-count"><?= count($tabItems['dissertation']) ?></span>
                     <?php endif; ?>
                 </button>
-                <button type="button" class="pr-tab-btn" data-tab="tab-membership" role="tab" aria-selected="false" aria-controls="tab-membership">
-                    <i class="fas fa-user" aria-hidden="true"></i>
-                    <span>Membership</span>
-                    <?php if (!empty($tabItems['membership'])): ?>
-                        <span class="pr-tab-count"><?= count($tabItems['membership']) ?></span>
-                    <?php endif; ?>
-                </button>
-                <button type="button" class="pr-tab-btn" data-tab="tab-patents" role="tab" aria-selected="false" aria-controls="tab-patents">
-                    <i class="fas fa-user" aria-hidden="true"></i>
-                    <span>Patents</span>
-                    <?php if (!empty($tabItems['patents'])): ?>
-                        <span class="pr-tab-count"><?= count($tabItems['patents']) ?></span>
-                    <?php endif; ?>
-                </button>
             </div>
-            <!-- Mobile Left & Right Scroll Arrows (Only on mobile screens) -->
+            <!-- Left & Right Scroll Arrows -->
             <button type="button" class="pr-tabs-scroll-hint pr-hint-left" id="prTabsScrollLeft" aria-label="Scroll tabs left" title="Scroll left">
                 <i class="fas fa-chevron-left" aria-hidden="true"></i>
             </button>
@@ -1536,7 +1536,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Mobile Tabs Scroll Hint Navigation
+    // Tabs Scroll Navigation
     const tabsBar = document.getElementById('prTabsBar');
     const scrollLeftBtn = document.getElementById('prTabsScrollLeft');
     const scrollRightBtn = document.getElementById('prTabsScrollRight');
@@ -1544,12 +1544,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (tabsBar && (scrollLeftBtn || scrollRightBtn)) {
         if (scrollRightBtn) {
             scrollRightBtn.addEventListener('click', function () {
-                tabsBar.scrollBy({ left: 180, behavior: 'smooth' });
+                const step = Math.max(200, Math.round(tabsBar.clientWidth * 0.45));
+                tabsBar.scrollBy({ left: step, behavior: 'smooth' });
             });
         }
         if (scrollLeftBtn) {
             scrollLeftBtn.addEventListener('click', function () {
-                tabsBar.scrollBy({ left: -180, behavior: 'smooth' });
+                const step = Math.max(200, Math.round(tabsBar.clientWidth * 0.45));
+                tabsBar.scrollBy({ left: -step, behavior: 'smooth' });
             });
         }
 
@@ -1568,7 +1570,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (scrollLeftBtn) {
-                if (tabsBar.scrollLeft > 14) {
+                if (tabsBar.scrollLeft > 4) {
                     scrollLeftBtn.style.opacity = '1';
                     scrollLeftBtn.style.pointerEvents = 'auto';
                 } else {
@@ -1578,7 +1580,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (scrollRightBtn) {
-                if (tabsBar.scrollLeft < maxScroll - 14) {
+                if (tabsBar.scrollLeft < maxScroll - 4) {
                     scrollRightBtn.style.opacity = '1';
                     scrollRightBtn.style.pointerEvents = 'auto';
                 } else {
@@ -1590,7 +1592,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         tabsBar.addEventListener('scroll', updateTabsScrollHints);
         window.addEventListener('resize', updateTabsScrollHints);
-        setTimeout(updateTabsScrollHints, 100);
+        window.addEventListener('load', updateTabsScrollHints);
+        requestAnimationFrame(updateTabsScrollHints);
+        setTimeout(updateTabsScrollHints, 120);
     }
 });
 </script>

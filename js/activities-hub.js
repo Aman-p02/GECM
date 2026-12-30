@@ -253,21 +253,56 @@
         '.act-reveal',
         '.act-card',
         '.act-toolbar-strip',
-        '.act-hero-inner'
+        '.act-hero-inner',
+        '.ssip-about-card',
+        '.fac-table-card'
     ];
 
-    let revealObserver = null;
-    if ('IntersectionObserver' in window) {
-        revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function cleanupActReveal(el) {
+        if (!el || !el.classList.contains('act-reveal')) return;
+        el.classList.remove('act-reveal');
+        el.dataset.actDone = '1';
+    }
+
+    function markActRevealed(el, delay) {
+        setTimeout(() => {
+            if (!el.classList.contains('act-reveal')) return;
+            el.classList.add('is-revealed');
+            let cleaned = false;
+            const onEnd = (ev) => {
+                if (ev.target === el && ev.propertyName === 'opacity') {
+                    cleaned = true;
+                    el.removeEventListener('transitionend', onEnd);
+                    cleanupActReveal(el);
                 }
+            };
+            el.addEventListener('transitionend', onEnd);
+            setTimeout(() => {
+                if (!cleaned) {
+                    el.removeEventListener('transitionend', onEnd);
+                    cleanupActReveal(el);
+                }
+            }, 1150);
+        }, delay);
+    }
+
+    let revealObserver = null;
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        revealObserver = new IntersectionObserver((entries, observer) => {
+            let batchIdx = 0;
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const target = entry.target;
+                const delay = Math.min(batchIdx * 60, 300);
+                batchIdx += 1;
+                markActRevealed(target, delay);
+                observer.unobserve(target);
             });
         }, {
             root: null,
-            rootMargin: '0px 0px 30px 0px',
+            rootMargin: '0px 0px -24px 0px',
             threshold: 0.02
         });
     }
@@ -276,19 +311,31 @@
         if (!container) return;
         const elements = container.querySelectorAll(revealSelectors.join(', '));
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        let initialIdx = 0;
 
         elements.forEach(el => {
+            if (el.dataset.actDone === '1') return;
             if (el.classList.contains('act-card') && el.style.display === 'none') return;
+            if (el.closest('.club-tab-panel:not(.is-active), .fac-tab-pane:not(.is-active)')) return;
+            if (el.style.display === 'none') return;
+            if (prefersReducedMotion || !revealObserver) {
+                el.classList.remove('act-reveal');
+                el.classList.add('is-revealed');
+                el.dataset.actDone = '1';
+                return;
+            }
             if (!el.classList.contains('act-reveal')) {
                 el.classList.add('act-reveal');
             }
+            if (el.classList.contains('is-revealed')) return;
             const rect = el.getBoundingClientRect();
-            if (rect.top < viewportHeight - 20 && rect.bottom > 0) {
-                setTimeout(() => el.classList.add('is-revealed'), 60);
-            } else if (revealObserver) {
-                revealObserver.observe(el);
+            if (rect.width === 0 && rect.height === 0) return;
+            if (rect.top < viewportHeight - 16 && rect.bottom > 0) {
+                const delay = Math.min(40 + initialIdx * 55, 340);
+                initialIdx += 1;
+                requestAnimationFrame(() => markActRevealed(el, delay));
             } else {
-                el.classList.add('is-revealed');
+                revealObserver.observe(el);
             }
         });
     };

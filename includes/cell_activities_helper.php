@@ -283,48 +283,7 @@ function getCellActivitiesFallbackData() {
                 'external_url' => '#'
             ]
         ],
-        'technopreneur_club' => [
-            [
-                'id' => 1301,
-                'category' => 'technopreneur_club',
-                'title' => 'Annual Technopreneur Startup Pitch & Innovation Expo',
-                'activity_date' => '2026-08-20',
-                'image_url' => 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'The flagship Technopreneur Club expo brought together 35 student enterprise teams showcasing working hardware/software prototypes to angel investors, startup incubators, and Ahmedabad industrial leaders.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 1302,
-                'category' => 'technopreneur_club',
-                'title' => 'Industry Founders Mentorship & Venture Scaling Bootcamp',
-                'activity_date' => '2025-09-15',
-                'image_url' => 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => 'An engaging weekend sprint featuring alumni startup founders delivering hands-on masterclasses on unit economics, legal incorporation, term sheets, and customer acquisition strategies.',
-                'external_url' => '#'
-            ],
-            [
-                'id' => 1303,
-                'category' => 'technopreneur_club',
-                'title' => 'Hack-a-Sol: 24-Hour Regional Hardware & IoT Hackathon',
-                'activity_date' => '2025-02-14',
-                'image_url' => 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                'gallery_images' => [
-                    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'
-                ],
-                'description' => '24-hour non-stop rapid hacking competition with microcontrollers, 3D printers, and cloud telemetry, producing 18 working prototypes for smart agriculture, traffic flow, and smart energy monitoring.',
-                'external_url' => '#'
-            ]
-        ]
+        'technopreneur_club' => []
     ];
 }
 

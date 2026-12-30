@@ -110,15 +110,16 @@
     display: inline-block;
 }
 
-.md-subnav-toggle>span::after {
+.md-subnav-toggle::after {
     content: '';
     position: absolute;
-    bottom: -15px;
-    left: 0;
+    bottom: 0;
+    left: 50%;
     width: 0;
     height: 2.5px;
     background: #C2410C;
-    border-radius: 2px 2px 0 0;
+    border-radius: 1.5px 1.5px 0 0;
+    transform: translateX(-50%);
     transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
 }
@@ -130,11 +131,12 @@
     color: #C2410C !important;
 }
 
-.md-subnav-toggle:hover>span::after,
-.md-subnav-item.is-open .md-subnav-toggle>span::after,
-.md-subnav-item:hover .md-subnav-toggle>span::after,
-.md-subnav-toggle.is-current>span::after {
-    width: 100% !important;
+.md-subnav-toggle:hover::after,
+.md-subnav-toggle:active::after,
+.md-subnav-item.is-open .md-subnav-toggle::after,
+.md-subnav-item:hover .md-subnav-toggle::after,
+.md-subnav-toggle.is-current::after {
+    width: calc(100% - 16px) !important;
 }
 
 .subnav-chevron {
@@ -349,6 +351,15 @@
     border-radius: 8px;
 }
 
+.rti-objective-item:not(.gecm-reveal) {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rti-objective-item:not(.gecm-reveal):hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
 .rti-obj-num {
     flex-shrink: 0;
     width: 24px;
@@ -404,6 +415,26 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
+.rti-officer-card:not(.gecm-reveal) {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.rti-officer-card:not(.gecm-reveal):hover {
+    border-color: #cbd5e1;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rti-officer-card:not(.gecm-reveal) {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rti-officer-card:not(.gecm-reveal):hover {
+        transform: none;
+    }
+}
+
 .rti-officer-avatar {
     width: 46px;
     height: 46px;
@@ -426,6 +457,15 @@
     flex: 1;
 }
 
+.rti-officer-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    margin: 0 0 3px 0;
+}
+
 .rti-officer-role {
     display: inline-block;
     font-size: 0.72rem;
@@ -433,15 +473,6 @@
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: #C2410C;
-    margin-bottom: 2px;
-}
-
-.rti-officer-name {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.3;
     margin: 0 0 3px 0;
 }
 
@@ -465,6 +496,26 @@
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 20px 22px;
+}
+
+.wdc-vm-card:not(.gecm-reveal) {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.wdc-vm-card:not(.gecm-reveal):hover {
+    border-color: #cbd5e1;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wdc-vm-card:not(.gecm-reveal) {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wdc-vm-card:not(.gecm-reveal):hover {
+        transform: none;
+    }
 }
 
 .wdc-vm-badge {

@@ -216,7 +216,8 @@
 /* Submit Button - Yellow / Institutional Orange */
 .grv-submit-btn {
     width: 100%;
-    padding: 14px 24px;
+    min-height: 46px;
+    padding: 13px 24px;
     background-color: #C2410C;
     color: #ffffff;
     font-size: 0.98rem;
@@ -262,18 +263,24 @@
 }
 
 .grv-track-btn {
-    padding: 11px 22px;
+    box-sizing: border-box;
+    min-height: 42px;
+    width: min(100%, 250px);
+    padding: 9px 18px;
     background-color: #C2410C;
     color: #ffffff;
-    font-size: 0.90rem;
-    font-weight: 700;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
     white-space: nowrap;
     box-shadow: none;
 }
