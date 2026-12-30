@@ -210,23 +210,20 @@ INSERT INTO `site_settings` (`setting_key`, `setting_value`) VALUES
 
 
 -- --------------------------------------------------------------
--- 9. ADMIN USERS TABLE (CMS Management Panel)
--- Default Login: admin / admin123 (bcrypt hashed)
+-- 9. ADMIN USERS TABLE (CMS & Hostel Management Portals)
+-- Provision credentials securely via CLI:
+--   php database/manage_admin_users.php --username=admin --role=super_admin
 -- --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `admins` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `username` VARCHAR(50) NOT NULL UNIQUE,
     `email` VARCHAR(100) NOT NULL UNIQUE,
     `password_hash` VARCHAR(255) NOT NULL,
-    `role` ENUM('super_admin', 'editor', 'notice_publisher') DEFAULT 'super_admin',
+    `role` VARCHAR(50) NOT NULL DEFAULT 'super_admin',
     `is_active` TINYINT(1) NOT NULL DEFAULT 1,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Default Admin user: username: admin / password: admin123
-INSERT IGNORE INTO `admins` (`username`, `email`, `password_hash`, `role`, `is_active`) VALUES
-('admin', 'admin@gecmodasa.ac.in', '$2y$10$XJEQB4BoIwqVzgXa5f.NVeN3MuCiwTHGl8jmofq2tS/FTIsztgJl2', 'super_admin', 1);
 
 
 -- --------------------------------------------------------------

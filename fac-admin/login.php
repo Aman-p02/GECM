@@ -2,7 +2,8 @@
 /**
  * Faculty Login Portal - Matches Main Admin Login Theme
  */
-session_start();
+require_once __DIR__ . '/../includes/auth_security.php';
+gecmStartSecureSession();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
 
@@ -14,12 +15,17 @@ if (isset($_SESSION['faculty_user_id'])) {
 
 $error = '';
 $flash = getFacultyFlash();
+$rateLimitScope = 'fac_admin_login';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim($_POST['identifier'] ?? '');
     $password = $_POST['password'] ?? '';
+    $rateStatus = gecmCheckLoginRateLimit($rateLimitScope);
 
-    if (empty($identifier) || empty($password)) {
+    if (!$rateStatus['allowed']) {
+        $waitMins = max(1, (int)ceil($rateStatus['retry_after'] / 60));
+        $error = 'Too many failed login attempts. Please wait ' . $waitMins . ' minute(s) and try again.';
+    } elseif (empty($identifier) || empty($password)) {
         $error = 'Please enter both Username/Email and Password.';
     } else {
         $pdo = getDBConnection();
@@ -33,14 +39,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $faculty = $stmt->fetch(PDO::FETCH_ASSOC);
 
                 if (!$faculty) {
+                    gecmRecordLoginFailure($rateLimitScope);
                     $error = 'No faculty found with this Username or Email.';
                 } elseif (empty($faculty['is_registered']) || empty($faculty['password_hash'])) {
                     $error = 'Your profile is not registered yet. Please click on Register below first.';
                 } elseif (empty($faculty['is_active'])) {
                     $error = 'Your faculty account is currently marked inactive. Please contact the administrator.';
                 } elseif (!password_verify($password, $faculty['password_hash'])) {
+                    gecmRecordLoginFailure($rateLimitScope);
                     $error = 'Invalid password. Please check and try again.';
                 } else {
+                    gecmClearLoginFailures($rateLimitScope);
+                    gecmRegenerateSession();
+
                     // Successful login
                     $_SESSION['faculty_user_id'] = $faculty['id'];
                     $_SESSION['faculty_name'] = $faculty['name'];
@@ -54,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
             } catch (Exception $e) {
-                $error = 'Login error: ' . $e->getMessage();
+                error_log('Faculty login error: ' . $e->getMessage());
+                $error = 'Unable to sign in right now. Please try again.';
             }
         }
     }

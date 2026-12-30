@@ -1,7 +1,9 @@
 <?php
 /**
- * Migration script for Hostel Management Module in GECM Database
+ * Migration script for Hostel Management Module in GECM Database (CLI only)
  */
+require_once __DIR__ . '/../includes/auth_security.php';
+gecmRequireCliExecution();
 require_once __DIR__ . '/../includes/db.php';
 
 $pdo = getDBConnection();
@@ -371,22 +373,18 @@ try {
         }
     }
 
-    // 6. Ensure 'hostel' user exists in 'admins' table with role 'hostel_admin'
-    // First, verify columns of admins table
+    // 6. Ensure 'admins.role' column supports 'hostel_admin' without seeding or overwriting weak passwords
     $stmt = $pdo->query("SHOW COLUMNS FROM admins LIKE 'role'");
-    if ($stmt->rowCount() == 0) {
-        $pdo->exec("ALTER TABLE admins ADD COLUMN role VARCHAR(50) DEFAULT 'super_admin'");
+    $roleCol = $stmt ? $stmt->fetch(PDO::FETCH_ASSOC) : null;
+    if (!$roleCol) {
+        $pdo->exec("ALTER TABLE admins ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'super_admin'");
+    } elseif (stripos((string)($roleCol['Type'] ?? ''), 'enum') !== false && stripos((string)($roleCol['Type'] ?? ''), 'hostel_admin') === false) {
+        $pdo->exec("ALTER TABLE admins MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'super_admin'");
     }
 
-    $passHash = password_hash('123', PASSWORD_BCRYPT);
-    $checkHostel = $pdo->prepare("SELECT id FROM admins WHERE username = 'hostel'");
-    $checkHostel->execute();
-    if ($checkHostel->rowCount() == 0) {
-        $ins = $pdo->prepare("INSERT INTO admins (username, email, password_hash, role, is_active, created_at) VALUES ('hostel', 'hostel@gecmodasa.ac.in', ?, 'hostel_admin', 1, NOW())");
-        $ins->execute([$passHash]);
-    } else {
-        $upd = $pdo->prepare("UPDATE admins SET password_hash = ?, role = 'hostel_admin', is_active = 1 WHERE username = 'hostel'");
-        $upd->execute([$passHash]);
+    $checkHostel = $pdo->query("SELECT id FROM admins WHERE username = 'hostel' LIMIT 1")->fetch();
+    if (!$checkHostel) {
+        echo "NOTICE: No 'hostel' admin user found. Run 'php database/manage_admin_users.php' to create one securely.\n";
     }
 
     echo "MIGRATION_SUCCESSFUL\n";
