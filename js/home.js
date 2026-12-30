@@ -3,113 +3,280 @@
  */
 document.addEventListener("DOMContentLoaded", () => {
     // ==============================================================
-    // 1. Alumni Carousel Auto-Scroll
+    // 1. Seamless Infinite Carousel Auto-Scroll Helper + Alumni
     // ==============================================================
-    const alumniCarousel = document.getElementById("alumniCarousel");
-    const alumniWrapper = document.getElementById("alumniWrapper") || (alumniCarousel ? alumniCarousel.parentElement : null);
-    const alumniLeftBtn = document.getElementById("alumniLeftBtn") || document.querySelector(".alumni-wrapper .left-btn");
-    const alumniRightBtn = document.getElementById("alumniRightBtn") || document.querySelector(".alumni-wrapper .right-btn");
+    function setupInfiniteAutoCarousel({
+        trackEl,
+        wrapperEl,
+        leftBtnEl,
+        rightBtnEl,
+        cardSelector,
+        speedPxPerSec = 42,
+        onScrollUpdate = null
+    }) {
+        if (!trackEl) return;
 
-    if (alumniCarousel) {
-        const cards = Array.from(alumniCarousel.children);
         const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const originalCards = Array.from(trackEl.querySelectorAll(cardSelector));
+        if (originalCards.length === 0) return;
 
-        function getAlumniScrollStep() {
-            const firstCard = alumniCarousel.querySelector(".alumni-card");
+        let isCloned = false;
+        let firstClone = null;
+        let loopSpan = 0;
+        let virtualPos = trackEl.scrollLeft;
+        let isPaused = false;
+        let isHovered = false;
+        let isFocused = false;
+        let resumeTimer = null;
+        let lastTimestamp = null;
+        let lastTouchTime = 0;
+        let rafStarted = false;
+
+        function getScrollStep() {
+            const firstCard = trackEl.querySelector(cardSelector);
             if (!firstCard) return 312;
-            const styles = window.getComputedStyle(alumniCarousel);
+            const styles = window.getComputedStyle(trackEl);
             const gap = parseFloat(styles.columnGap || styles.gap || "24") || 24;
             return Math.round(firstCard.getBoundingClientRect().width + gap);
         }
 
-        function checkAlumniOverflow() {
-            const hasOverflow = alumniCarousel.scrollWidth > alumniCarousel.clientWidth + 5;
+        function updateLoopSpan() {
+            if (!isCloned || !firstClone || !originalCards[0]) {
+                loopSpan = 0;
+                return;
+            }
+            const span = firstClone.getBoundingClientRect().left - originalCards[0].getBoundingClientRect().left;
+            if (span > 0) {
+                loopSpan = span;
+            }
+        }
+
+        function syncOverflowState() {
+            const singleWidth = (isCloned && loopSpan > 0) ? loopSpan : trackEl.scrollWidth;
+            const hasOverflow = singleWidth > trackEl.clientWidth + 5;
             if (!hasOverflow) {
-                alumniCarousel.classList.add("no-overflow");
-                if (alumniWrapper) alumniWrapper.classList.remove("has-overflow");
-                if (alumniLeftBtn) alumniLeftBtn.style.display = "none";
-                if (alumniRightBtn) alumniRightBtn.style.display = "none";
+                trackEl.classList.add("no-overflow");
+                trackEl.classList.remove("is-autoscrolling");
+                if (wrapperEl) wrapperEl.classList.remove("has-overflow");
+                if (leftBtnEl) leftBtnEl.style.display = "none";
+                if (rightBtnEl) rightBtnEl.style.display = "none";
             } else {
-                alumniCarousel.classList.remove("no-overflow");
-                if (alumniWrapper) alumniWrapper.classList.add("has-overflow");
-                if (alumniLeftBtn) alumniLeftBtn.style.display = "";
-                if (alumniRightBtn) alumniRightBtn.style.display = "";
+                trackEl.classList.remove("no-overflow");
+                if (wrapperEl) wrapperEl.classList.add("has-overflow");
+                if (leftBtnEl) leftBtnEl.style.display = "";
+                if (rightBtnEl) rightBtnEl.style.display = "";
+                if (!prefersReducedMotion) {
+                    if (!isCloned) {
+                        const frag = document.createDocumentFragment();
+                        originalCards.forEach((card, idx) => {
+                            const clone = card.cloneNode(true);
+                            clone.setAttribute("aria-hidden", "true");
+                            clone.setAttribute("data-carousel-clone", "true");
+                            if (clone.hasAttribute("id")) clone.removeAttribute("id");
+                            if (clone.matches("a, button, [tabindex]")) {
+                                clone.setAttribute("tabindex", "-1");
+                            }
+                            clone.querySelectorAll("a, button, [tabindex]").forEach((el) => {
+                                el.setAttribute("tabindex", "-1");
+                            });
+                            if (idx === 0) firstClone = clone;
+                            frag.appendChild(clone);
+                        });
+                        trackEl.appendChild(frag);
+                        isCloned = true;
+                        if (typeof onScrollUpdate === "function") onScrollUpdate();
+                    }
+                    updateLoopSpan();
+                    if (!isPaused) {
+                        trackEl.classList.add("is-autoscrolling");
+                    }
+                    if (!rafStarted) {
+                        rafStarted = true;
+                        requestAnimationFrame(tick);
+                    }
+                }
             }
             return hasOverflow;
         }
 
-        checkAlumniOverflow();
-        window.addEventListener("resize", checkAlumniOverflow);
-        window.addEventListener("load", checkAlumniOverflow);
+        function pauseAutoScroll(keepClassOff = false) {
+            if (resumeTimer) {
+                clearTimeout(resumeTimer);
+                resumeTimer = null;
+            }
+            isPaused = true;
+            lastTimestamp = null;
+            if (keepClassOff) {
+                trackEl.classList.remove("is-autoscrolling");
+            }
+        }
 
-        let isAlumniPaused = false;
-        let scrollDirection = 1; // 1: right, -1: left
-        let alumniSpeed = 0.7;
-
-        function autoScrollAlumni() {
-            if (!isAlumniPaused && !prefersReducedMotion && checkAlumniOverflow()) {
-                alumniCarousel.scrollLeft += alumniSpeed * scrollDirection;
-                const maxScroll = alumniCarousel.scrollWidth - alumniCarousel.clientWidth;
-                if (alumniCarousel.scrollLeft >= maxScroll - 2) {
-                    scrollDirection = -1;
-                } else if (alumniCarousel.scrollLeft <= 2) {
-                    scrollDirection = 1;
+        function resumeNow() {
+            if (prefersReducedMotion || isHovered || isFocused) return;
+            updateLoopSpan();
+            let currentLeft = trackEl.scrollLeft;
+            if (isCloned && loopSpan > 0) {
+                if (currentLeft >= loopSpan) {
+                    currentLeft = currentLeft % loopSpan;
+                    trackEl.classList.add("is-autoscrolling");
+                    trackEl.scrollLeft = currentLeft;
+                } else if (currentLeft < 0) {
+                    currentLeft = 0;
                 }
             }
-            if (!prefersReducedMotion) {
-                requestAnimationFrame(autoScrollAlumni);
+            virtualPos = currentLeft;
+            trackEl.classList.add("is-autoscrolling");
+            isPaused = false;
+            lastTimestamp = null;
+        }
+
+        function scheduleResume(delayMs) {
+            if (resumeTimer) {
+                clearTimeout(resumeTimer);
             }
+            resumeTimer = setTimeout(() => {
+                resumeTimer = null;
+                resumeNow();
+            }, delayMs);
         }
 
-        // Auto-scroll when overflow exists and reduced motion is not preferred
-        if (cards.length > 3 && !prefersReducedMotion) {
-            requestAnimationFrame(autoScrollAlumni);
+        function tick(timestamp) {
+            if (prefersReducedMotion) return;
+            if (!isPaused && !document.hidden && isCloned && loopSpan > 0 && trackEl.scrollWidth > trackEl.clientWidth + 5) {
+                if (lastTimestamp !== null) {
+                    const dt = Math.min(0.05, Math.max(0, (timestamp - lastTimestamp) / 1000));
+                    virtualPos += speedPxPerSec * dt;
+                    if (virtualPos >= loopSpan) {
+                        virtualPos -= loopSpan;
+                    }
+                    if (!trackEl.classList.contains("is-autoscrolling")) {
+                        trackEl.classList.add("is-autoscrolling");
+                    }
+                    trackEl.scrollLeft = virtualPos;
+                }
+                lastTimestamp = timestamp;
+            } else {
+                lastTimestamp = null;
+            }
+            requestAnimationFrame(tick);
         }
 
-        // Pause on hover, keyboard focus, and touch
-        alumniCarousel.addEventListener("mouseenter", () => {
-            isAlumniPaused = true;
+        syncOverflowState();
+        window.addEventListener("resize", () => {
+            syncOverflowState();
+            updateLoopSpan();
+            if (!isPaused) {
+                virtualPos = trackEl.scrollLeft;
+            }
+        });
+        window.addEventListener("load", () => {
+            syncOverflowState();
+            updateLoopSpan();
         });
 
-        alumniCarousel.addEventListener("mouseleave", () => {
-            isAlumniPaused = false;
+        // Mouse hover pause (ignore synthetic touch mouseenter)
+        trackEl.addEventListener("pointerenter", (e) => {
+            if (e.pointerType && e.pointerType !== "mouse") return;
+            if (Date.now() - lastTouchTime < 800) return;
+            isHovered = true;
+            pauseAutoScroll(false);
         });
 
-        alumniCarousel.addEventListener("focusin", () => {
-            isAlumniPaused = true;
+        trackEl.addEventListener("pointerleave", (e) => {
+            if (e.pointerType && e.pointerType !== "mouse") return;
+            isHovered = false;
+            scheduleResume(250);
         });
 
-        alumniCarousel.addEventListener("focusout", () => {
-            isAlumniPaused = false;
+        // Keyboard focus pause
+        trackEl.addEventListener("focusin", () => {
+            isFocused = true;
+            pauseAutoScroll(false);
         });
 
-        alumniCarousel.addEventListener("touchstart", () => {
-            isAlumniPaused = true;
+        trackEl.addEventListener("focusout", () => {
+            isFocused = false;
+            scheduleResume(350);
+        });
+
+        // Touch swipe pause + resume
+        trackEl.addEventListener("touchstart", () => {
+            lastTouchTime = Date.now();
+            isHovered = false;
+            pauseAutoScroll(true);
         }, { passive: true });
 
-        alumniCarousel.addEventListener("touchend", () => {
-            setTimeout(() => {
-                isAlumniPaused = false;
-            }, 2200);
+        trackEl.addEventListener("touchend", () => {
+            lastTouchTime = Date.now();
+            scheduleResume(2000);
         }, { passive: true });
 
-        // Carousel controls
-        if (alumniLeftBtn && alumniRightBtn) {
-            alumniLeftBtn.addEventListener("click", () => {
-                isAlumniPaused = true;
-                const scrollAmount = getAlumniScrollStep();
-                alumniCarousel.scrollBy({ left: -scrollAmount, behavior: prefersReducedMotion ? "auto" : "smooth" });
-                setTimeout(() => { isAlumniPaused = false; }, 2500);
-            });
+        trackEl.addEventListener("touchcancel", () => {
+            lastTouchTime = Date.now();
+            scheduleResume(2000);
+        }, { passive: true });
 
-            alumniRightBtn.addEventListener("click", () => {
-                isAlumniPaused = true;
-                const scrollAmount = getAlumniScrollStep();
-                alumniCarousel.scrollBy({ left: scrollAmount, behavior: prefersReducedMotion ? "auto" : "smooth" });
-                setTimeout(() => { isAlumniPaused = false; }, 2500);
-            });
+        // Horizontal trackpad/mouse-wheel pause
+        trackEl.addEventListener("wheel", (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                pauseAutoScroll(false);
+                scheduleResume(1800);
+            }
+        }, { passive: true });
+
+        // Pause cleanly when browser tab is backgrounded
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                lastTimestamp = null;
+            } else if (!isPaused && !isHovered && !isFocused) {
+                virtualPos = trackEl.scrollLeft;
+                lastTimestamp = null;
+            }
+        });
+
+        // Arrow buttons with seamless infinite wrap
+        function stepCarousel(direction) {
+            pauseAutoScroll(false);
+            updateLoopSpan();
+            const step = getScrollStep();
+            trackEl.classList.add("is-autoscrolling");
+            if (isCloned && loopSpan > 0) {
+                if (direction < 0 && trackEl.scrollLeft < step) {
+                    trackEl.scrollLeft += loopSpan;
+                } else if (direction > 0 && trackEl.scrollLeft >= loopSpan) {
+                    trackEl.scrollLeft -= loopSpan;
+                }
+            }
+            trackEl.scrollBy({ left: direction * step, behavior: prefersReducedMotion ? "auto" : "smooth" });
+            scheduleResume(2200);
         }
+
+        [leftBtnEl, rightBtnEl].forEach((btn, idx) => {
+            if (!btn) return;
+            const dir = idx === 0 ? -1 : 1;
+            btn.addEventListener("click", () => stepCarousel(dir));
+            btn.addEventListener("pointerenter", (e) => {
+                if (e.pointerType && e.pointerType !== "mouse") return;
+                isHovered = true;
+                pauseAutoScroll(false);
+            });
+            btn.addEventListener("pointerleave", (e) => {
+                if (e.pointerType && e.pointerType !== "mouse") return;
+                isHovered = false;
+                scheduleResume(400);
+            });
+        });
     }
+
+    const alumniCarousel = document.getElementById("alumniCarousel");
+    setupInfiniteAutoCarousel({
+        trackEl: alumniCarousel,
+        wrapperEl: document.getElementById("alumniWrapper") || (alumniCarousel ? alumniCarousel.parentElement : null),
+        leftBtnEl: document.getElementById("alumniLeftBtn") || document.querySelector(".alumni-wrapper .left-btn"),
+        rightBtnEl: document.getElementById("alumniRightBtn") || document.querySelector(".alumni-wrapper .right-btn"),
+        cardSelector: ".alumni-card",
+        speedPxPerSec: 42
+    });
 
     // ==============================================================
     // 2. Interactive Touch/Swipe & Auto Slider Helper
@@ -354,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupSwipeableSlider("shotsSlider", "shotsSliderDots", ".shot-slide", 5500);
 
     // ==============================================================
-    // 4. Department Carousel Controls
+    // 4. Department Carousel Auto-Scroll & Controls
     // ==============================================================
     const deptGrid = document.getElementById("deptGrid");
     const deptWrapper = document.getElementById("deptWrapper") || (deptGrid ? deptGrid.parentElement : null);
@@ -362,48 +529,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const deptRightBtn = document.getElementById("deptRightBtn");
 
     if (deptGrid) {
-        const deptReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        function getDeptScrollStep() {
-            const card = deptGrid.querySelector(".dept-card");
-            if (!card) return 312;
-            const styles = window.getComputedStyle(deptGrid);
-            const gap = parseFloat(styles.columnGap || styles.gap || "24") || 24;
-            return Math.round(card.getBoundingClientRect().width + gap);
-        }
-
-        function checkDeptOverflow() {
-            const hasOverflow = deptGrid.scrollWidth > deptGrid.clientWidth + 5;
-            if (!hasOverflow) {
-                deptGrid.classList.add("no-overflow");
-                if (deptWrapper) deptWrapper.classList.remove("has-overflow");
-                if (deptLeftBtn) deptLeftBtn.style.display = "none";
-                if (deptRightBtn) deptRightBtn.style.display = "none";
-            } else {
-                deptGrid.classList.remove("no-overflow");
-                if (deptWrapper) deptWrapper.classList.add("has-overflow");
-                if (deptLeftBtn) deptLeftBtn.style.display = "";
-                if (deptRightBtn) deptRightBtn.style.display = "";
-            }
-            return hasOverflow;
-        }
-
-        checkDeptOverflow();
-        window.addEventListener("resize", checkDeptOverflow);
-        window.addEventListener("load", checkDeptOverflow);
-
-        if (deptLeftBtn && deptRightBtn) {
-            deptLeftBtn.addEventListener("click", () => {
-                const scrollDistance = getDeptScrollStep();
-                deptGrid.scrollBy({ left: -scrollDistance, behavior: deptReducedMotion ? "auto" : "smooth" });
-            });
-
-            deptRightBtn.addEventListener("click", () => {
-                const scrollDistance = getDeptScrollStep();
-                deptGrid.scrollBy({ left: scrollDistance, behavior: deptReducedMotion ? "auto" : "smooth" });
-            });
-        }
-
         // Mobile active card peek & scale transition
         const updateActiveDeptCard = () => {
             if (window.innerWidth > 768) {
@@ -434,6 +559,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         };
+
+        setupInfiniteAutoCarousel({
+            trackEl: deptGrid,
+            wrapperEl: deptWrapper,
+            leftBtnEl: deptLeftBtn,
+            rightBtnEl: deptRightBtn,
+            cardSelector: ".dept-card",
+            speedPxPerSec: 38,
+            onScrollUpdate: updateActiveDeptCard
+        });
 
         deptGrid.addEventListener("scroll", updateActiveDeptCard, { passive: true });
         updateActiveDeptCard();

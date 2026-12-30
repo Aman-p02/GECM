@@ -900,6 +900,11 @@ html.hero-anim-js .hero-content.is-text-revealed .hero-buttons {
     width: 100%;
 }
 
+.dept-grid.is-autoscrolling {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
 .dept-grid::-webkit-scrollbar {
     display: none;
 }
@@ -1240,6 +1245,11 @@ a.dept-card {
     -webkit-overflow-scrolling: touch;
 }
 
+.alumni-carousel.is-autoscrolling {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
 .alumni-carousel:focus-visible {
     outline: 2px solid #009dff;
     outline-offset: 4px;
@@ -1354,6 +1364,7 @@ a.dept-card {
 .alumni-company-box {
     margin-top: auto;
     width: 100%;
+    min-height: 54px;
     padding-top: 14px;
     border-top: 1px solid #f1f5f9;
     display: flex;
@@ -1375,10 +1386,10 @@ a.dept-card {
 
 .alumni-company {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: #1e293b;
-    line-height: 1.35;
+    line-height: 1.38;
     text-align: center;
 }
 

@@ -602,19 +602,15 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                              onerror="this.onerror=null;this.src='images/avatar_placeholder.svg';">
                     </div>
                     <h3 class="alumni-name"><?= htmlspecialchars($alumnus['name'] ?? '') ?></h3>
-                    <?php if ($branch !== '' || ($gradYear !== '' && (int)$gradYear > 0)): ?>
+                    <?php
+                    $displayBranch = ($branch !== '') ? $branch : 'GEC Modasa';
+                    $displayBadge  = ($gradYear !== '' && (int)$gradYear > 0) ? ('Batch ' . $gradYear) : 'Notable Alumnus';
+                    ?>
                     <p class="alumni-batch">
-                        <?php if ($branch !== ''): ?>
-                        <span class="alumni-branch"><?= htmlspecialchars($branch) ?></span>
-                        <?php endif; ?>
-                        <?php if ($branch !== '' && $gradYear !== '' && (int)$gradYear > 0): ?>
+                        <span class="alumni-branch"><?= htmlspecialchars($displayBranch) ?></span>
                         <span class="alumni-meta-dot" aria-hidden="true"></span>
-                        <?php endif; ?>
-                        <?php if ($gradYear !== '' && (int)$gradYear > 0): ?>
-                        <span class="alumni-year">Batch <?= htmlspecialchars($gradYear) ?></span>
-                        <?php endif; ?>
+                        <span class="alumni-year"><?= htmlspecialchars($displayBadge) ?></span>
                     </p>
-                    <?php endif; ?>
                     <?php if ($company !== ''): ?>
                     <div class="alumni-company-box">
                         <i class="fas fa-briefcase alumni-company-icon" aria-hidden="true"></i>
