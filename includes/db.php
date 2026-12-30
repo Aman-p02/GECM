@@ -1,7 +1,14 @@
 <?php
 /**
  * Database connection handler.
+ * On production/staging servers, create `includes/db.local.php` (git-ignored)
+ * from `includes/db.local.example.php` to override localhost defaults.
  */
+
+$localConfigPath = __DIR__ . '/db.local.php';
+if (is_file($localConfigPath)) {
+    require_once $localConfigPath;
+}
 
 if (!defined('DB_HOST')) define('DB_HOST', '127.0.0.1');
 if (!defined('DB_NAME')) define('DB_NAME', 'gecm_db');

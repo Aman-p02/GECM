@@ -1,2 +1,7 @@
 # Runtime application cache files (auto-generated)
 storage/cache/*.json
+
+# Local & server database credentials / environment secrets
+.env
+.env.*
+includes/db.local.php

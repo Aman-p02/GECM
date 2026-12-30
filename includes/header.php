@@ -18,8 +18,21 @@ if (!isset($page_description)) {
 if (!isset($page_keywords)) {
     $page_keywords = "GEC Modasa, Government Engineering College Modasa, GECM, GTU Engineering College, Engineering Admissions Gujarat, Computer Engineering Modasa, IT Engineering Modasa";
 }
+// Request scheme & host detection (supports reverse proxy HTTPS)
+$isHttpsReq = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443)
+    || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+$reqScheme = $isHttpsReq ? 'https' : 'http';
+$reqHostRaw = (string)($_SERVER['HTTP_HOST'] ?? 'gecmodasa.ac.in');
+$reqHostOnly = strtolower(explode(':', $reqHostRaw)[0]);
+$isTestingSubdomain = (bool)preg_match('/^(beta|test|staging|dev)[.-]/i', $reqHostOnly);
+
+if ($isTestingSubdomain && !headers_sent()) {
+    header('X-Robots-Tag: noindex, nofollow');
+}
+
 // Canonical URL
-$canonical_url = $canonical_url ?? ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://" . ($_SERVER['HTTP_HOST'] ?? 'gecmodasa.ac.in') . ($_SERVER['REQUEST_URI'] ?? ''));
+$canonical_url = $canonical_url ?? ($reqScheme . "://" . $reqHostRaw . ($_SERVER['REQUEST_URI'] ?? ''));
 // Active navigation page
 if (!isset($active_page)) {
     $active_page = "home";
@@ -42,7 +55,7 @@ require_once __DIR__ . '/visitor_tracker.php';
     <meta name="description" content="<?php echo htmlspecialchars($page_description); ?>">
     <meta name="keywords" content="<?php echo htmlspecialchars($page_keywords); ?>">
     <meta name="author" content="Government Engineering College, Modasa">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="<?= $isTestingSubdomain ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
     <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= $root_path ?>sitemap.xml">
 
@@ -52,8 +65,8 @@ require_once __DIR__ . '/visitor_tracker.php';
     <link rel="apple-touch-icon" href="<?= $root_path ?>logos/logo.png">
 
 <?php
-$ogScheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
-$ogHost = $_SERVER['HTTP_HOST'] ?? 'gecmodasa.ac.in';
+$ogScheme = $reqScheme;
+$ogHost = $reqHostRaw;
 $ogBasePrefix = function_exists('gecmGetAppBasePrefix') ? gecmGetAppBasePrefix() : '';
 $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/logo.png';
 ?>
