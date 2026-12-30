@@ -123,43 +123,64 @@ if ($latestShots === null) {
     ];
 }
 
-// Fallback alumni
+// Fallback alumni (official GEC Modasa Notable Alumni)
 if ($alumniList === null) {
     $alumniList = [
         [
-            'photo_url' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-            'name' => 'Rahul Sharma',
-            'branch' => 'Computer Engg.',
-            'graduation_year' => '2015',
-            'company' => 'Google, USA'
-        ],
-        [
-            'photo_url' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-            'name' => 'Priya Patel',
-            'branch' => 'Information Technology',
-            'graduation_year' => '2018',
-            'company' => 'Microsoft, India'
-        ],
-        [
-            'photo_url' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-            'name' => 'Amit Verma',
+            'photo_url' => 'uploads/alumni/balmukund_patel.jpg',
+            'name' => 'Shri Balmukund N. Patel',
             'branch' => 'Mechanical Engg.',
-            'graduation_year' => '2014',
-            'company' => 'Tata Motors, Pune'
+            'graduation_year' => '1998',
+            'company' => 'Indian Administrative Service (IAS)'
         ],
         [
-            'photo_url' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-            'name' => 'Sneha Joshi',
+            'photo_url' => 'uploads/alumni/rp_patel.jpg',
+            'name' => 'Shri R. P. Patel',
             'branch' => 'Civil Engg.',
-            'graduation_year' => '2019',
-            'company' => 'L&T Construction'
+            'graduation_year' => '1998',
+            'company' => 'Indian Administrative Service (IAS)'
         ],
         [
-            'photo_url' => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-            'name' => 'Kiran Mehta',
+            'photo_url' => 'uploads/alumni/nikunj_patel.jpg',
+            'name' => 'Mr. Nikunj Patel',
+            'branch' => '',
+            'graduation_year' => '',
+            'company' => 'Founder & CEO, APS - Australian Premium Solar'
+        ],
+        [
+            'photo_url' => 'uploads/alumni/Prakash_Patel.jpg',
+            'name' => 'Mr. Prakash Tulsibhai Patel',
             'branch' => 'Electrical Engg.',
-            'graduation_year' => '2016',
-            'company' => 'Siemens Energy'
+            'graduation_year' => '1997',
+            'company' => 'Executive Engineer (Elect), Ahmedabad Electrical Division, Road & Building Dept.'
+        ],
+        [
+            'photo_url' => 'uploads/alumni/Chintan_Joshi.jpg',
+            'name' => 'Mr. Chintan Joshi',
+            'branch' => '',
+            'graduation_year' => '',
+            'company' => 'Technical Program Manager at Google | Ex-Flipkart, Thales & Eightfold.ai'
+        ],
+        [
+            'photo_url' => 'uploads/alumni/Ashish_Soni.jpg',
+            'name' => 'Mr. Ashish Soni',
+            'branch' => '',
+            'graduation_year' => '',
+            'company' => 'Scientist/Engineer, Space Applications Centre, ISRO, Ahmedabad'
+        ],
+        [
+            'photo_url' => 'uploads/alumni/Sanjay_Upadhyay.jpeg',
+            'name' => 'Dr. Sanjay H. Upadhyay',
+            'branch' => '',
+            'graduation_year' => '',
+            'company' => 'Professor, IIT Roorkee'
+        ],
+        [
+            'photo_url' => 'uploads/alumni/Jaimin_Rami.jpg',
+            'name' => 'Mr. Jaimin Rami',
+            'branch' => 'Mechanical Engg.',
+            'graduation_year' => '',
+            'company' => 'Scientist & Head of Vibration Testing Facility, SAC, ISRO'
         ]
     ];
 }

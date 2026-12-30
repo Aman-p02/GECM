@@ -1298,6 +1298,7 @@ a.dept-card {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 20%;
     display: block;
     background: #f1f5f9;
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1378,6 +1379,7 @@ a.dept-card {
     font-weight: 600;
     color: #1e293b;
     line-height: 1.35;
+    text-align: center;
 }
 
 /* Carousel navigation buttons */

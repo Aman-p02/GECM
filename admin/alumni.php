@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'add') {
         $name = trim($_POST['name'] ?? '');
         $branch = trim($_POST['branch'] ?? '');
-        $graduation_year = (int)($_POST['graduation_year'] ?? date('Y'));
+        $graduation_year = (int)($_POST['graduation_year'] ?? 0);
         $company = trim($_POST['company'] ?? '');
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int)$_POST['id'];
         $name = trim($_POST['name'] ?? '');
         $branch = trim($_POST['branch'] ?? '');
-        $graduation_year = (int)($_POST['graduation_year'] ?? date('Y'));
+        $graduation_year = (int)($_POST['graduation_year'] ?? 0);
         $company = trim($_POST['company'] ?? '');
         $display_order = (int)($_POST['display_order'] ?? 0);
         $is_active = isset($_POST['is_active']) ? 1 : 0;
@@ -203,8 +203,8 @@ require_once __DIR__ . '/includes/header.php';
                     <td style="font-weight: 600; color: #1a263d;">
                         <?= htmlspecialchars($row['name']) ?>
                     </td>
-                    <td><?= htmlspecialchars($row['branch']) ?></td>
-                    <td><span class="badge badge-secondary"><?= $row['graduation_year'] ?></span></td>
+                    <td><?= trim((string)$row['branch']) !== '' ? htmlspecialchars($row['branch']) : '<span style="color:#94a3b8;">-</span>' ?></td>
+                    <td><span class="badge badge-secondary"><?= ((int)$row['graduation_year'] > 0) ? (int)$row['graduation_year'] : 'N/A' ?></span></td>
                     <td style="color: var(--admin-primary); font-weight: 500;">
                         <i class="fas fa-building" style="color: #666; margin-right: 5px;"></i>
                         <?= htmlspecialchars($row['company']) ?>
@@ -257,13 +257,13 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label" for="branch">Engineering Branch <span class="required">*</span></label>
-                        <input type="text" name="branch" id="branch" class="form-control" placeholder="e.g. Computer Engg." required>
+                        <label class="form-label" for="branch">Engineering Branch</label>
+                        <input type="text" name="branch" id="branch" class="form-control" placeholder="e.g. Mechanical Engg. (optional)">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="graduation_year">Graduation Year <span class="required">*</span></label>
-                        <input type="number" name="graduation_year" id="graduation_year" class="form-control" value="2020" min="1980" max="2030" required>
+                        <label class="form-label" for="graduation_year">Graduation Year</label>
+                        <input type="number" name="graduation_year" id="graduation_year" class="form-control" value="" placeholder="e.g. 1998 (optional)" min="0" max="2035">
                     </div>
                 </div>
 
@@ -323,13 +323,13 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label" for="edit_branch">Engineering Branch <span class="required">*</span></label>
-                        <input type="text" name="branch" id="edit_branch" class="form-control" value="<?= htmlspecialchars($editItem['branch']) ?>" required>
+                        <label class="form-label" for="edit_branch">Engineering Branch</label>
+                        <input type="text" name="branch" id="edit_branch" class="form-control" value="<?= htmlspecialchars($editItem['branch']) ?>" placeholder="Optional">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="edit_graduation_year">Graduation Year <span class="required">*</span></label>
-                        <input type="number" name="graduation_year" id="edit_graduation_year" class="form-control" value="<?= $editItem['graduation_year'] ?>" required>
+                        <label class="form-label" for="edit_graduation_year">Graduation Year</label>
+                        <input type="number" name="graduation_year" id="edit_graduation_year" class="form-control" value="<?= ((int)$editItem['graduation_year'] > 0) ? (int)$editItem['graduation_year'] : '' ?>" placeholder="Optional" min="0" max="2035">
                     </div>
                 </div>
 
