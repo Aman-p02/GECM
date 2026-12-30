@@ -139,40 +139,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Navigation link active & click state (Main nav + sub-options)
     const allNavLinks = document.querySelectorAll(".hdr-nav-link, .hdr-dd-link");
-    const currentPath = window.location.pathname.replace(/\/$/, "");
+    const normalizeNavPath = (path) => {
+        const cleaned = String(path || "")
+            .replace(/\/index(?:\.(?:php|html))?$/i, "")
+            .replace(/\.php$/i, "")
+            .replace(/\/+$/, "");
+        return cleaned === "/GECM-main" ? "" : cleaned;
+    };
+    const currentPath = normalizeNavPath(window.location.pathname);
     const currentHash = window.location.hash;
 
-    // Check for exact match on page load
+    const activateNavLink = (link) => {
+        link.classList.add("is-active");
+        const parentNavItem = link.closest(".hdr-nav-item.has-dropdown");
+        if (parentNavItem) {
+            const parentNavLink = parentNavItem.querySelector(":scope > .hdr-nav-link");
+            if (parentNavLink) parentNavLink.classList.add("is-active", "active");
+        }
+    };
+
+    // Check for exact same-origin match on page load
     allNavLinks.forEach(link => {
         const href = link.getAttribute("href");
         if (!href || href === "#" || href.startsWith("javascript:")) return;
 
         try {
             const linkUrl = new URL(link.href, window.location.origin);
-            const linkPath = linkUrl.pathname.replace(/\/$/, "");
+            if (linkUrl.origin !== window.location.origin) return;
 
-            // 1. If browser URL has a hash (#about), match only that specific hash
-            if (currentHash && linkUrl.hash) {
-                if (linkUrl.hash === currentHash && (linkPath === currentPath || !linkUrl.pathname)) {
-                    link.classList.add("is-active");
-                    const parentNavItem = link.closest(".hdr-nav-item.has-dropdown");
-                    if (parentNavItem) {
-                        const parentNavLink = parentNavItem.querySelector(":scope > .hdr-nav-link");
-                        if (parentNavLink) parentNavLink.classList.add("is-active", "active");
-                    }
+            const linkPath = normalizeNavPath(linkUrl.pathname);
+
+            // 1. If link specifies a hash (#departments), match only on the same path and exact hash
+            if (linkUrl.hash) {
+                if (currentHash && linkUrl.hash === currentHash && linkPath === currentPath) {
+                    activateNavLink(link);
                 }
             }
-            // 2. If it's a dedicated subpage (e.g. /college-activities.php, /departmental-activities.php, /departments/computer/)
-            else if (!linkUrl.hash && linkPath) {
-                const isHomePath = (linkPath === "" || linkPath === "/GECM-main" || linkPath.endsWith("/index.php") || linkPath.endsWith("/index.html"));
-                if (!isHomePath && (linkPath === currentPath || currentPath.endsWith(linkPath) || linkPath.endsWith(currentPath))) {
-                    link.classList.add("is-active");
-                    const parentNavItem = link.closest(".hdr-nav-item.has-dropdown");
-                    if (parentNavItem) {
-                        const parentNavLink = parentNavItem.querySelector(":scope > .hdr-nav-link");
-                        if (parentNavLink) parentNavLink.classList.add("is-active", "active");
-                    }
-                }
+            // 2. Match dedicated same-origin pages by exact normalized path (prevents "".endsWith("") bug on root "/")
+            else if (linkPath === currentPath) {
+                activateNavLink(link);
             }
         } catch (err) {}
     });
