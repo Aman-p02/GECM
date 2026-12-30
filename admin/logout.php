@@ -6,5 +6,5 @@ $_SESSION = [];
 gecmDestroySessionCookie();
 session_destroy();
 
-header('Location: login.php?msg=You+have+been+logged+out+successfully');
+header('Location: login?msg=You+have+been+logged+out+successfully');
 exit;

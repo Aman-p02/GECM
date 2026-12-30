@@ -98,8 +98,8 @@ RedirectMatch 403 ^(.*/)?(\.git|storage|database|docs)(/|$)
     # 2. 301 Redirect: /index.php to / (root or subfolder, excludes admin areas and POST)
     RewriteCond %{REQUEST_METHOD} !POST
     RewriteCond %{THE_REQUEST} !/(admin|dept-admin|fac-admin)/ [NC]
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^?]*?)/+index\.php([^\s]*) [NC]
-    RewriteRule ^ %1/%2 [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^?\s]*?)/+index\.php(?:\?[^\s]*)?\s [NC]
+    RewriteRule ^ %1/ [R=301,L,NE]
 
     # 2b. Redirect cached browser requests for /admin/about/* back to clean /admin/*
     RewriteCond %{REQUEST_METHOD} !POST
@@ -151,10 +151,10 @@ RedirectMatch 403 ^(.*/)?(\.git|storage|database|docs)(/|$)
     # 3h. 301 Redirect: Online Fees Payment to SBI Collect Portal
     RewriteRule ^(?:student-corner/)?(?:online-fees?-payment|fees?-payment)(?:\.php)?$ https://sbcollect.sbi.bank.in/sbicollect/icollecthome.htm [R=301,L,NE]
 
-    # 4. 301 Redirect: Direct .php requests to clean URL (excludes POST requests)
+    # 4. 301 Redirect: Direct .php requests to clean URL (excludes POST requests; Apache preserves query string safely)
     RewriteCond %{REQUEST_METHOD} !POST
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^.]+)\.php([^\s]*)\s [NC]
-    RewriteRule ^ %1%2 [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s+([^.?\s]+)\.php(?:\?[^\s]*)?\s [NC]
+    RewriteRule ^ %1 [R=301,L,NE]
 
     # 4. Stop rewrite processing for existing files and directories (css, js, images, etc.)
     RewriteCond %{REQUEST_FILENAME} -f [OR]
