@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let isHovered = false;
         let isFocused = false;
         let resumeTimer = null;
+        let reducedStepTimer = null;
         let lastTimestamp = null;
         let lastTouchTime = 0;
         let rafStarted = false;
@@ -51,6 +52,37 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        function ensureClones() {
+            if (isCloned) return;
+            const frag = document.createDocumentFragment();
+            originalCards.forEach((card, idx) => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute("aria-hidden", "true");
+                clone.setAttribute("data-carousel-clone", "true");
+                if (clone.hasAttribute("id")) clone.removeAttribute("id");
+                if (clone.matches("a, button, [tabindex]")) {
+                    clone.setAttribute("tabindex", "-1");
+                }
+                clone.querySelectorAll("a, button, [tabindex]").forEach((el) => {
+                    el.setAttribute("tabindex", "-1");
+                });
+                if (idx === 0) firstClone = clone;
+                frag.appendChild(clone);
+            });
+            trackEl.appendChild(frag);
+            isCloned = true;
+            if (typeof onScrollUpdate === "function") onScrollUpdate();
+        }
+
+        function startReducedMotionStepper() {
+            if (reducedStepTimer) return;
+            reducedStepTimer = setInterval(() => {
+                if (isPaused || document.hidden || isHovered || isFocused || !isCloned || loopSpan <= 0) return;
+                if (trackEl.scrollWidth <= trackEl.clientWidth + 5) return;
+                scrollOneStep(1, false);
+            }, 3000);
+        }
+
         function syncOverflowState() {
             const singleWidth = (isCloned && loopSpan > 0) ? loopSpan : trackEl.scrollWidth;
             const hasOverflow = singleWidth > trackEl.clientWidth + 5;
@@ -65,35 +97,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (wrapperEl) wrapperEl.classList.add("has-overflow");
                 if (leftBtnEl) leftBtnEl.style.display = "";
                 if (rightBtnEl) rightBtnEl.style.display = "";
-                if (!prefersReducedMotion) {
-                    if (!isCloned) {
-                        const frag = document.createDocumentFragment();
-                        originalCards.forEach((card, idx) => {
-                            const clone = card.cloneNode(true);
-                            clone.setAttribute("aria-hidden", "true");
-                            clone.setAttribute("data-carousel-clone", "true");
-                            if (clone.hasAttribute("id")) clone.removeAttribute("id");
-                            if (clone.matches("a, button, [tabindex]")) {
-                                clone.setAttribute("tabindex", "-1");
-                            }
-                            clone.querySelectorAll("a, button, [tabindex]").forEach((el) => {
-                                el.setAttribute("tabindex", "-1");
-                            });
-                            if (idx === 0) firstClone = clone;
-                            frag.appendChild(clone);
-                        });
-                        trackEl.appendChild(frag);
-                        isCloned = true;
-                        if (typeof onScrollUpdate === "function") onScrollUpdate();
-                    }
-                    updateLoopSpan();
-                    if (!isPaused) {
-                        trackEl.classList.add("is-autoscrolling");
-                    }
-                    if (!rafStarted) {
-                        rafStarted = true;
-                        requestAnimationFrame(tick);
-                    }
+                ensureClones();
+                updateLoopSpan();
+                if (!isPaused) {
+                    trackEl.classList.add("is-autoscrolling");
+                }
+                if (prefersReducedMotion) {
+                    startReducedMotionStepper();
+                } else if (!rafStarted) {
+                    rafStarted = true;
+                    requestAnimationFrame(tick);
                 }
             }
             return hasOverflow;
@@ -112,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function resumeNow() {
-            if (prefersReducedMotion || isHovered || isFocused) return;
+            if (isHovered || isFocused) return;
             updateLoopSpan();
             let currentLeft = trackEl.scrollLeft;
             if (isCloned && loopSpan > 0) {
@@ -234,9 +247,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Arrow buttons with seamless infinite wrap
-        function stepCarousel(direction) {
-            pauseAutoScroll(false);
+        // Arrow buttons & reduced-motion stepper with seamless infinite wrap
+        function scrollOneStep(direction, shouldPauseResume) {
+            if (shouldPauseResume) {
+                pauseAutoScroll(false);
+            }
             updateLoopSpan();
             const step = getScrollStep();
             trackEl.classList.add("is-autoscrolling");
@@ -248,13 +263,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
             trackEl.scrollBy({ left: direction * step, behavior: prefersReducedMotion ? "auto" : "smooth" });
-            scheduleResume(2200);
+            if (shouldPauseResume) {
+                scheduleResume(2200);
+            }
         }
 
         [leftBtnEl, rightBtnEl].forEach((btn, idx) => {
             if (!btn) return;
             const dir = idx === 0 ? -1 : 1;
-            btn.addEventListener("click", () => stepCarousel(dir));
+            btn.addEventListener("click", () => scrollOneStep(dir, true));
             btn.addEventListener("pointerenter", (e) => {
                 if (e.pointerType && e.pointerType !== "mouse") return;
                 isHovered = true;
