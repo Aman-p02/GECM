@@ -3,7 +3,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col about-col">
-                    <a href="<?= ($root_path ?? '') ?>" class="footer-logo-container">
+                    <a href="<?= !empty($root_path) ? $root_path : './' ?>" class="footer-logo-container">
                         <div class="footer-logo-bg">
                             <img src="<?= $root_path ?? '' ?>logos/logo.png" alt="GEC Modasa Logo" class="footer-logo" width="48" height="48" loading="lazy" decoding="async">
                         </div>
