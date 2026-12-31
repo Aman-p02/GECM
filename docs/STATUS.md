@@ -207,3 +207,19 @@
    - Unlinked navbar `Placement` item (`includes/header.php`) from `#alumni` (`href="javascript:void(0);"`) while keeping the Homepage `Our Proud Alumni` (`#alumni`) showcase untouched until dedicated Placement content is added later.
    - Updated Vanit's `Key Contributions` summary in `developers/index.php` to specifically add `Student Corner & Student Section` cleanly alongside the original modules.
    - Unified all website dropdowns to match the navbar dropdown theme (`#ffffff` menu panel, `#fff7ed` + `#C2410C` option hover/selected states with checkmarks): implemented `initGlobalThemedDropdowns()` (`js/global.js` + `.gecm-select-*` in `css/global.css`) with desktop hover-open (`attachDropdownHover`) across Enrollment Details, Department filters, Grievance Portal, and Hostel Admission without breaking forms or dynamic options, and aligned `.custom-select-*` (`css/activities-hub.css`) and `.student-dropdown-link` (`css/student-section.css`) to the exact navbar dropdown theme.
+
+
+---
+
+## Update: 31-Dec-2026 - Scrolling Snap UX, Lag Elimination & Lighthouse Polish
+
+### Completed:
+1. **Notice Board, Carousels & Sitewide Smoothness (`css/home.css`, `js/home.js`, `css/global.css`, `js/global.js`)**:
+   - Prevented desktop/laptop Notice Board stalls by removing `prefers-reduced-motion` marquee suppression on `.notice-marquee`, adding touch/offscreen pause handling, and replacing heavy `-webkit-mask-image` overlays with lightweight `::before`/`::after` edge fades.
+   - Unified `#deptGrid` and `#alumniCarousel` under `setupSnapAutoCarousel` (`autoStepMs = 3000`, `transitionMs = 420` `easeOutCubic` card-by-card snap stepping on desktop plus native `scroll-snap-type: x mandatory` mobile center scaling) and removed continuous 60fps `getBoundingClientRect()` scroll reflows.
+   - Removed Hero `.btn-secondary` `backdrop-filter: blur(8px)`, scoped `.hero-slide` `will-change` to active slides, and tightened `.gecm-reveal` from `0.95s` to `0.35s`.
+2. **Lighthouse Performance, Accessibility, Best Practices & SEO Fixes (`index.php`, `includes/header.php`, `includes/footer.php`, `css/home.css`, `css/global.css`, `js/home.js`, `js/global.js`, `.htaccess`)**:
+   - Switched first Hero slide to eager `<img class="hero-slide-img" fetchpriority="high">` with `preload fetchpriority="high"` and immediate visible Hero `<h1>`, and deferred `assets/vendor/fontawesome/css/all.min.css` (`media="print" onload="this.media='all'"`) to eliminate render-blocking CSS.
+   - Replaced deprecated `<marquee>` with CSS `translate3d` `.ticker-track` loop, replaced eager footer Google Maps `<iframe>` with click-to-load `.map-facade` (eliminating initial third-party requests and cookies), and added `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and HTTPS-guarded HSTS headers in `.htaccess`.
+   - Wrapped homepage sections in `<main id="main-content">`, fixed skipped `h2 -> h4` headings to sequential `h1 -> h2 -> h3 -> h4`, converted `.slider-dots .dot` to `<button type="button">` with 24px touch-target bounds, replaced `href="javascript:void(0);"` nav triggers with `<button type="button">` and unlinked `href="#"` placeholders with non-link text/badges, updated urgent red contrast `#ff0000` -> `#b91c1c`, and added explicit dimensions on logos/department icons.
+   - Verified `node --check`, `php -l`, zero-error headless Chrome CDP desktop (`1366x768`) & mobile (`390x844`) renders, `MAIN_COUNT=1`, `MARQUEE=0`, `IFRAME=0`, `JS_LINKS=0`, `HASH_LINKS=0`, and `HEADING_SKIPS=[]`.

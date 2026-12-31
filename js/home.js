@@ -3,42 +3,42 @@
  */
 document.addEventListener("DOMContentLoaded", () => {
     // ==============================================================
-    // 1. Seamless Infinite Carousel Auto-Scroll Helper + Alumni
+    // 1. Unified Brisk Card-by-Card Snap Auto-Carousel (Dept & Alumni)
     // ==============================================================
-    function setupInfiniteAutoCarousel({
+    function setupSnapAutoCarousel({
         trackEl,
         wrapperEl,
         leftBtnEl,
         rightBtnEl,
         cardSelector,
-        speedPxPerSec = 42,
-        onScrollUpdate = null
+        autoStepMs = 3000,
+        transitionMs = 420
     }) {
         if (!trackEl) return;
 
-        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const originalCards = Array.from(trackEl.querySelectorAll(cardSelector));
         if (originalCards.length === 0) return;
 
         let isCloned = false;
         let firstClone = null;
         let loopSpan = 0;
-        let virtualPos = trackEl.scrollLeft;
-        let isPaused = false;
+        let autoTimer = null;
+        let resumeTimer = null;
+        let animFrameId = null;
+        let mobileUpdateTimer = null;
+        let isInViewport = true;
         let isHovered = false;
         let isFocused = false;
-        let resumeTimer = null;
-        let reducedStepTimer = null;
-        let lastTimestamp = null;
+        let isTouching = false;
         let lastTouchTime = 0;
-        let rafStarted = false;
+        let hadMobileActive = false;
 
         function getScrollStep() {
             const firstCard = trackEl.querySelector(cardSelector);
             if (!firstCard) return 312;
             const styles = window.getComputedStyle(trackEl);
             const gap = parseFloat(styles.columnGap || styles.gap || "24") || 24;
-            return Math.round(firstCard.getBoundingClientRect().width + gap);
+            return firstCard.getBoundingClientRect().width + gap;
         }
 
         function updateLoopSpan() {
@@ -50,6 +50,49 @@ document.addEventListener("DOMContentLoaded", () => {
             if (span > 0) {
                 loopSpan = span;
             }
+        }
+
+        function updateMobileActiveCard() {
+            const isMobile = window.innerWidth <= 768;
+            const cards = trackEl.querySelectorAll(cardSelector);
+            if (!isMobile) {
+                if (hadMobileActive) {
+                    cards.forEach((c) => c.classList.remove("is-active"));
+                    hadMobileActive = false;
+                }
+                return;
+            }
+
+            const rect = trackEl.getBoundingClientRect();
+            const center = rect.left + rect.width / 2;
+            let closest = null;
+            let minDist = Infinity;
+
+            cards.forEach((card) => {
+                const cRect = card.getBoundingClientRect();
+                const dist = Math.abs(center - (cRect.left + cRect.width / 2));
+                if (dist < minDist) {
+                    minDist = dist;
+                    closest = card;
+                }
+            });
+
+            cards.forEach((card) => {
+                card.classList.toggle("is-active", card === closest);
+            });
+            hadMobileActive = true;
+        }
+
+        function scheduleMobileActiveUpdate(delayMs = 80) {
+            if (window.innerWidth > 768) {
+                if (hadMobileActive) updateMobileActiveCard();
+                return;
+            }
+            if (mobileUpdateTimer) clearTimeout(mobileUpdateTimer);
+            mobileUpdateTimer = setTimeout(() => {
+                mobileUpdateTimer = null;
+                updateMobileActiveCard();
+            }, delayMs);
         }
 
         function ensureClones() {
@@ -66,29 +109,65 @@ document.addEventListener("DOMContentLoaded", () => {
                 clone.querySelectorAll("a, button, [tabindex]").forEach((el) => {
                     el.setAttribute("tabindex", "-1");
                 });
+                clone.classList.remove("is-active");
                 if (idx === 0) firstClone = clone;
                 frag.appendChild(clone);
             });
             trackEl.appendChild(frag);
             isCloned = true;
-            if (typeof onScrollUpdate === "function") onScrollUpdate();
         }
 
-        function startReducedMotionStepper() {
-            if (reducedStepTimer) return;
-            reducedStepTimer = setInterval(() => {
-                if (isPaused || document.hidden || isHovered || isFocused || !isCloned || loopSpan <= 0) return;
-                if (trackEl.scrollWidth <= trackEl.clientWidth + 5) return;
-                scrollOneStep(1, false);
-            }, 3000);
+        function cancelActiveTween() {
+            if (animFrameId !== null) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+            trackEl.classList.remove("is-animating-step");
+        }
+
+        function animateScrollTo(targetLeft, durationMs) {
+            cancelActiveTween();
+            const startLeft = trackEl.scrollLeft;
+            const delta = targetLeft - startLeft;
+            if (Math.abs(delta) < 1) {
+                trackEl.scrollLeft = targetLeft;
+                updateMobileActiveCard();
+                return;
+            }
+
+            trackEl.classList.add("is-animating-step");
+            const startTime = performance.now();
+
+            function stepFrame(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                trackEl.scrollLeft = startLeft + delta * eased;
+
+                if (progress < 1) {
+                    animFrameId = requestAnimationFrame(stepFrame);
+                } else {
+                    animFrameId = null;
+                    trackEl.scrollLeft = targetLeft;
+                    trackEl.classList.remove("is-animating-step");
+                    updateMobileActiveCard();
+                }
+            }
+
+            animFrameId = requestAnimationFrame(stepFrame);
+        }
+
+        function hasOverflow() {
+            const singleWidth = (isCloned && loopSpan > 0) ? loopSpan : trackEl.scrollWidth;
+            return singleWidth > trackEl.clientWidth + 5;
         }
 
         function syncOverflowState() {
-            const singleWidth = (isCloned && loopSpan > 0) ? loopSpan : trackEl.scrollWidth;
-            const hasOverflow = singleWidth > trackEl.clientWidth + 5;
-            if (!hasOverflow) {
+            const overflows = hasOverflow();
+            if (!overflows) {
+                stopAutoTimer();
+                cancelActiveTween();
                 trackEl.classList.add("no-overflow");
-                trackEl.classList.remove("is-autoscrolling");
                 if (wrapperEl) wrapperEl.classList.remove("has-overflow");
                 if (leftBtnEl) leftBtnEl.style.display = "none";
                 if (rightBtnEl) rightBtnEl.style.display = "none";
@@ -99,200 +178,194 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (rightBtnEl) rightBtnEl.style.display = "";
                 ensureClones();
                 updateLoopSpan();
-                if (!isPaused) {
-                    trackEl.classList.add("is-autoscrolling");
-                }
-                if (prefersReducedMotion) {
-                    startReducedMotionStepper();
-                } else if (!rafStarted) {
-                    rafStarted = true;
-                    requestAnimationFrame(tick);
-                }
             }
-            return hasOverflow;
+            updateMobileActiveCard();
+            return overflows;
         }
 
-        function pauseAutoScroll(keepClassOff = false) {
-            if (resumeTimer) {
-                clearTimeout(resumeTimer);
-                resumeTimer = null;
-            }
-            isPaused = true;
-            lastTimestamp = null;
-            if (keepClassOff) {
-                trackEl.classList.remove("is-autoscrolling");
-            }
-        }
-
-        function resumeNow() {
-            if (isHovered || isFocused) return;
+        function stepOneCard(direction, customDurationMs = transitionMs) {
+            if (!syncOverflowState()) return;
             updateLoopSpan();
-            let currentLeft = trackEl.scrollLeft;
+            const step = getScrollStep();
+            if (step <= 0) return;
+
+            cancelActiveTween();
+            trackEl.classList.add("is-animating-step");
+
             if (isCloned && loopSpan > 0) {
-                if (currentLeft >= loopSpan) {
-                    currentLeft = currentLeft % loopSpan;
-                    trackEl.classList.add("is-autoscrolling");
-                    trackEl.scrollLeft = currentLeft;
-                } else if (currentLeft < 0) {
-                    currentLeft = 0;
+                if (direction > 0 && trackEl.scrollLeft >= loopSpan - 4) {
+                    trackEl.scrollLeft = trackEl.scrollLeft % loopSpan;
+                } else if (direction < 0 && trackEl.scrollLeft < step * 0.5) {
+                    trackEl.scrollLeft += loopSpan;
                 }
             }
-            virtualPos = currentLeft;
-            trackEl.classList.add("is-autoscrolling");
-            isPaused = false;
-            lastTimestamp = null;
+
+            const currentIndex = Math.round(trackEl.scrollLeft / step);
+            let targetLeft = (currentIndex + direction) * step;
+            const maxScroll = Math.max(0, trackEl.scrollWidth - trackEl.clientWidth);
+            targetLeft = Math.max(0, Math.min(targetLeft, maxScroll));
+
+            animateScrollTo(targetLeft, customDurationMs);
         }
 
-        function scheduleResume(delayMs) {
+        function stopAutoTimer() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function canAutoRun() {
+            return isInViewport && !document.hidden && !isHovered && !isFocused && !isTouching && hasOverflow();
+        }
+
+        function startAutoTimer() {
+            stopAutoTimer();
+            if (!canAutoRun()) return;
+            autoTimer = setInterval(() => {
+                if (!canAutoRun()) return;
+                stepOneCard(1, transitionMs);
+            }, autoStepMs);
+        }
+
+        function pauseForInteraction(delayMs = 0) {
+            stopAutoTimer();
             if (resumeTimer) {
                 clearTimeout(resumeTimer);
-            }
-            resumeTimer = setTimeout(() => {
                 resumeTimer = null;
-                resumeNow();
-            }, delayMs);
-        }
-
-        function tick(timestamp) {
-            if (prefersReducedMotion) return;
-            if (!isPaused && !document.hidden && isCloned && loopSpan > 0 && trackEl.scrollWidth > trackEl.clientWidth + 5) {
-                if (lastTimestamp !== null) {
-                    const dt = Math.min(0.05, Math.max(0, (timestamp - lastTimestamp) / 1000));
-                    virtualPos += speedPxPerSec * dt;
-                    if (virtualPos >= loopSpan) {
-                        virtualPos -= loopSpan;
-                    }
-                    if (!trackEl.classList.contains("is-autoscrolling")) {
-                        trackEl.classList.add("is-autoscrolling");
-                    }
-                    trackEl.scrollLeft = virtualPos;
-                }
-                lastTimestamp = timestamp;
-            } else {
-                lastTimestamp = null;
             }
-            requestAnimationFrame(tick);
+            if (delayMs > 0) {
+                resumeTimer = setTimeout(() => {
+                    resumeTimer = null;
+                    startAutoTimer();
+                }, delayMs);
+            }
         }
 
         syncOverflowState();
+        startAutoTimer();
+
         window.addEventListener("resize", () => {
             syncOverflowState();
-            updateLoopSpan();
-            if (!isPaused) {
-                virtualPos = trackEl.scrollLeft;
-            }
-        });
+            startAutoTimer();
+        }, { passive: true });
+
         window.addEventListener("load", () => {
             syncOverflowState();
-            updateLoopSpan();
+            startAutoTimer();
         });
 
-        // Mouse hover pause (ignore synthetic touch mouseenter)
+        if ("IntersectionObserver" in window) {
+            const visObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    isInViewport = entry.isIntersecting;
+                    if (isInViewport) {
+                        startAutoTimer();
+                    } else {
+                        stopAutoTimer();
+                        cancelActiveTween();
+                    }
+                });
+            }, { threshold: 0.12 });
+            visObserver.observe(wrapperEl || trackEl);
+        }
+
+        trackEl.addEventListener("scroll", () => {
+            if (animFrameId === null) {
+                scheduleMobileActiveUpdate(75);
+            }
+        }, { passive: true });
+
+        // Mouse hover pause (ignore touch synthetic pointer events)
         trackEl.addEventListener("pointerenter", (e) => {
             if (e.pointerType && e.pointerType !== "mouse") return;
             if (Date.now() - lastTouchTime < 800) return;
             isHovered = true;
-            pauseAutoScroll(false);
+            pauseForInteraction(0);
         });
 
         trackEl.addEventListener("pointerleave", (e) => {
             if (e.pointerType && e.pointerType !== "mouse") return;
             isHovered = false;
-            scheduleResume(250);
+            pauseForInteraction(350);
         });
 
         // Keyboard focus pause
         trackEl.addEventListener("focusin", () => {
             isFocused = true;
-            pauseAutoScroll(false);
+            pauseForInteraction(0);
         });
 
         trackEl.addEventListener("focusout", () => {
             isFocused = false;
-            scheduleResume(350);
+            pauseForInteraction(450);
         });
 
-        // Touch swipe pause + resume
+        // Touch swipe pause (yields cleanly to native CSS x mandatory swipe snap)
         trackEl.addEventListener("touchstart", () => {
             lastTouchTime = Date.now();
+            isTouching = true;
             isHovered = false;
-            pauseAutoScroll(true);
+            cancelActiveTween();
+            pauseForInteraction(0);
         }, { passive: true });
 
-        trackEl.addEventListener("touchend", () => {
+        function endTouch() {
             lastTouchTime = Date.now();
-            scheduleResume(2000);
-        }, { passive: true });
+            isTouching = false;
+            scheduleMobileActiveUpdate(140);
+            pauseForInteraction(2600);
+        }
 
-        trackEl.addEventListener("touchcancel", () => {
-            lastTouchTime = Date.now();
-            scheduleResume(2000);
-        }, { passive: true });
+        trackEl.addEventListener("touchend", endTouch, { passive: true });
+        trackEl.addEventListener("touchcancel", endTouch, { passive: true });
 
-        // Horizontal trackpad/mouse-wheel pause
+        // Horizontal wheel pause
         trackEl.addEventListener("wheel", (e) => {
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                pauseAutoScroll(false);
-                scheduleResume(1800);
+                cancelActiveTween();
+                pauseForInteraction(2200);
             }
         }, { passive: true });
 
-        // Pause cleanly when browser tab is backgrounded
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) {
-                lastTimestamp = null;
-            } else if (!isPaused && !isHovered && !isFocused) {
-                virtualPos = trackEl.scrollLeft;
-                lastTimestamp = null;
+                stopAutoTimer();
+                cancelActiveTween();
+            } else {
+                startAutoTimer();
             }
         });
-
-        // Arrow buttons & reduced-motion stepper with seamless infinite wrap
-        function scrollOneStep(direction, shouldPauseResume) {
-            if (shouldPauseResume) {
-                pauseAutoScroll(false);
-            }
-            updateLoopSpan();
-            const step = getScrollStep();
-            trackEl.classList.add("is-autoscrolling");
-            if (isCloned && loopSpan > 0) {
-                if (direction < 0 && trackEl.scrollLeft < step) {
-                    trackEl.scrollLeft += loopSpan;
-                } else if (direction > 0 && trackEl.scrollLeft >= loopSpan) {
-                    trackEl.scrollLeft -= loopSpan;
-                }
-            }
-            trackEl.scrollBy({ left: direction * step, behavior: prefersReducedMotion ? "auto" : "smooth" });
-            if (shouldPauseResume) {
-                scheduleResume(2200);
-            }
-        }
 
         [leftBtnEl, rightBtnEl].forEach((btn, idx) => {
             if (!btn) return;
             const dir = idx === 0 ? -1 : 1;
-            btn.addEventListener("click", () => scrollOneStep(dir, true));
+            btn.addEventListener("click", () => {
+                stepOneCard(dir, 360);
+                pauseForInteraction(2600);
+            });
             btn.addEventListener("pointerenter", (e) => {
                 if (e.pointerType && e.pointerType !== "mouse") return;
                 isHovered = true;
-                pauseAutoScroll(false);
+                pauseForInteraction(0);
             });
             btn.addEventListener("pointerleave", (e) => {
                 if (e.pointerType && e.pointerType !== "mouse") return;
                 isHovered = false;
-                scheduleResume(400);
+                pauseForInteraction(450);
             });
         });
     }
 
     const alumniCarousel = document.getElementById("alumniCarousel");
-    setupInfiniteAutoCarousel({
+    setupSnapAutoCarousel({
         trackEl: alumniCarousel,
         wrapperEl: document.getElementById("alumniWrapper") || (alumniCarousel ? alumniCarousel.parentElement : null),
         leftBtnEl: document.getElementById("alumniLeftBtn") || document.querySelector(".alumni-wrapper .left-btn"),
         rightBtnEl: document.getElementById("alumniRightBtn") || document.querySelector(".alumni-wrapper .right-btn"),
         cardSelector: ".alumni-card",
-        speedPxPerSec: 42
+        autoStepMs: 3000,
+        transitionMs: 420
     });
 
     // ==============================================================
@@ -323,10 +396,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (dotsContainer) {
             dotsContainer.innerHTML = "";
             slides.forEach((_, index) => {
-                const dot = document.createElement("span");
+                const dot = document.createElement("button");
+                dot.type = "button";
                 dot.classList.add("dot");
                 if (index === 0) dot.classList.add("active");
-                dot.setAttribute("role", "button");
                 dot.setAttribute("aria-label", `Slide ${index + 1}`);
                 dot.addEventListener("click", () => {
                     goToSlide(index);
@@ -541,56 +614,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. Department Carousel Auto-Scroll & Controls
     // ==============================================================
     const deptGrid = document.getElementById("deptGrid");
-    const deptWrapper = document.getElementById("deptWrapper") || (deptGrid ? deptGrid.parentElement : null);
-    const deptLeftBtn = document.getElementById("deptLeftBtn");
-    const deptRightBtn = document.getElementById("deptRightBtn");
-
-    if (deptGrid) {
-        // Mobile active card peek & scale transition
-        const updateActiveDeptCard = () => {
-            if (window.innerWidth > 768) {
-                deptGrid.querySelectorAll(".dept-card").forEach(c => c.classList.remove("is-active"));
-                return;
-            }
-            const gridRect = deptGrid.getBoundingClientRect();
-            const gridCenter = gridRect.left + gridRect.width / 2;
-            const cards = deptGrid.querySelectorAll(".dept-card");
-            let closestCard = null;
-            let minDistance = Infinity;
-
-            cards.forEach(card => {
-                const cardRect = card.getBoundingClientRect();
-                const cardCenter = cardRect.left + cardRect.width / 2;
-                const distance = Math.abs(gridCenter - cardCenter);
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    closestCard = card;
-                }
-            });
-
-            cards.forEach(card => {
-                if (card === closestCard) {
-                    card.classList.add("is-active");
-                } else {
-                    card.classList.remove("is-active");
-                }
-            });
-        };
-
-        setupInfiniteAutoCarousel({
-            trackEl: deptGrid,
-            wrapperEl: deptWrapper,
-            leftBtnEl: deptLeftBtn,
-            rightBtnEl: deptRightBtn,
-            cardSelector: ".dept-card",
-            speedPxPerSec: 38,
-            onScrollUpdate: updateActiveDeptCard
-        });
-
-        deptGrid.addEventListener("scroll", updateActiveDeptCard, { passive: true });
-        updateActiveDeptCard();
-        window.addEventListener("resize", updateActiveDeptCard, { passive: true });
-    }
+    setupSnapAutoCarousel({
+        trackEl: deptGrid,
+        wrapperEl: document.getElementById("deptWrapper") || (deptGrid ? deptGrid.parentElement : null),
+        leftBtnEl: document.getElementById("deptLeftBtn"),
+        rightBtnEl: document.getElementById("deptRightBtn"),
+        cardSelector: ".dept-card",
+        autoStepMs: 3000,
+        transitionMs: 420
+    });
 
     // ==============================================================
     // 5. Hero Background Carousel
@@ -922,13 +954,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (noticeContainer && noticeMarquee && noticeLists.length > 0) {
         const firstList = noticeLists[0];
         if (firstList.children.length > 4) {
-            // Clone only if second list doesn't already exist (for seamless 50% loop)
             if (noticeLists.length < 2) {
                 const cloneList = firstList.cloneNode(true);
                 cloneList.setAttribute("aria-hidden", "true");
+                cloneList.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
                 noticeMarquee.appendChild(cloneList);
             }
+            noticeMarquee.classList.remove("is-paused", "is-offscreen");
             noticeMarquee.classList.add("is-scrolling");
+
+            let noticeResumeTimer = null;
+            noticeContainer.addEventListener("touchstart", () => {
+                if (noticeResumeTimer) clearTimeout(noticeResumeTimer);
+                noticeMarquee.classList.add("is-paused");
+            }, { passive: true });
+
+            const resumeNoticeTouch = () => {
+                if (noticeResumeTimer) clearTimeout(noticeResumeTimer);
+                noticeResumeTimer = setTimeout(() => {
+                    noticeMarquee.classList.remove("is-paused");
+                }, 1500);
+            };
+            noticeContainer.addEventListener("touchend", resumeNoticeTouch, { passive: true });
+            noticeContainer.addEventListener("touchcancel", resumeNoticeTouch, { passive: true });
+
+            if ("IntersectionObserver" in window) {
+                const noticeObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        noticeMarquee.classList.toggle("is-offscreen", !entry.isIntersecting);
+                    });
+                }, { threshold: 0.05 });
+                noticeObserver.observe(noticeContainer);
+            }
         } else {
             noticeMarquee.classList.remove("is-scrolling");
         }

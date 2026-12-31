@@ -761,7 +761,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         el.removeEventListener("transitionend", onEnd);
                         cleanupReveal(el);
                     }
-                }, 1150);
+                }, 460);
             }, delay);
         }
 
@@ -770,15 +770,15 @@ document.addEventListener("DOMContentLoaded", () => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
                 const target = entry.target;
-                const delay = Math.min(batchIdx * 60, 300);
+                const delay = Math.min(batchIdx * 28, 140);
                 batchIdx += 1;
                 markRevealed(target, delay);
                 obs.unobserve(target);
             });
         }, {
             root: null,
-            rootMargin: "0px 0px -24px 0px",
-            threshold: 0.02
+            rootMargin: "0px 0px -12px 0px",
+            threshold: 0.01
         });
 
         function shouldSkip(el) {
@@ -804,8 +804,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rect = el.getBoundingClientRect();
                 el.classList.add("gecm-reveal");
 
-                if (rect.top < vh - 16 && rect.bottom > 0) {
-                    const delay = Math.min(40 + initialIdx * 55, 340);
+                if (rect.top < vh - 12 && rect.bottom > 0) {
+                    const delay = Math.min(20 + initialIdx * 28, 160);
                     initialIdx += 1;
                     requestAnimationFrame(() => markRevealed(el, delay));
                 } else {
@@ -1048,3 +1048,30 @@ document.addEventListener("DOMContentLoaded", () => {
     initGlobalThemedDropdowns();
     initGlobalScrollReveal();
 });
+
+
+// Click-to-load footer campus map iframe (avoids eager 3rd-party cookies & overhead)
+(function initFooterMapFacade() {
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".map-load-btn");
+        if (!btn) return;
+        const container = btn.closest(".map-facade");
+        if (!container) return;
+        const src = container.getAttribute("data-map-src");
+        if (!src) return;
+        const title = container.getAttribute("data-map-title") || "Interactive Campus Map";
+        const iframe = document.createElement("iframe");
+        iframe.src = src;
+        iframe.width = "100%";
+        iframe.height = "132";
+        iframe.style.border = "0";
+        iframe.style.display = "block";
+        iframe.allowFullscreen = true;
+        iframe.loading = "eager";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.title = title;
+        container.classList.remove("map-facade");
+        container.innerHTML = "";
+        container.appendChild(iframe);
+    });
+})();

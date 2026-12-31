@@ -5,7 +5,7 @@
                 <div class="footer-col about-col">
                     <a href="<?= ($root_path ?? '') ?>" class="footer-logo-container">
                         <div class="footer-logo-bg">
-                            <img src="<?= $root_path ?? '' ?>logos/logo.png" alt="GEC Modasa Logo" class="footer-logo">
+                            <img src="<?= $root_path ?? '' ?>logos/logo.png" alt="GEC Modasa Logo" class="footer-logo" width="48" height="48" loading="lazy" decoding="async">
                         </div>
                         <div class="footer-brand-text">
                             <span class="footer-logo-text">GEC Modasa</span>
@@ -16,21 +16,21 @@
                         Government Engineering College, Modasa aims to impart quality technical education and foster holistic development of students to meet global engineering challenges.
                     </p>
                     <div class="footer-socials" aria-label="Official Social Links">
-                        <a href="#" aria-label="Facebook" title="Facebook">
-                            <img src="<?= $root_path ?? '' ?>logos/social/facebook.svg" alt="" width="36" height="36" loading="lazy">
-                        </a>
-                        <a href="#" aria-label="Twitter" title="Twitter">
-                            <img src="<?= $root_path ?? '' ?>logos/social/twitter.svg" alt="" width="36" height="36" loading="lazy">
-                        </a>
-                        <a href="#" aria-label="Instagram" title="Instagram">
-                            <img src="<?= $root_path ?? '' ?>logos/social/instagram.svg" alt="" width="36" height="36" loading="lazy">
-                        </a>
-                        <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                            <img src="<?= $root_path ?? '' ?>logos/social/linkedin.svg" alt="" width="36" height="36" loading="lazy">
-                        </a>
-                        <a href="#" aria-label="YouTube" title="YouTube">
-                            <img src="<?= $root_path ?? '' ?>logos/social/youtube.svg" alt="" width="36" height="36" loading="lazy">
-                        </a>
+                        <span class="footer-social-badge" title="Facebook (Official page link coming soon)">
+                            <img src="<?= $root_path ?? '' ?>logos/social/facebook.svg" alt="Facebook" width="36" height="36" loading="lazy" decoding="async">
+                        </span>
+                        <span class="footer-social-badge" title="Twitter / X (Official page link coming soon)">
+                            <img src="<?= $root_path ?? '' ?>logos/social/twitter.svg" alt="Twitter" width="36" height="36" loading="lazy" decoding="async">
+                        </span>
+                        <span class="footer-social-badge" title="Instagram (Official page link coming soon)">
+                            <img src="<?= $root_path ?? '' ?>logos/social/instagram.svg" alt="Instagram" width="36" height="36" loading="lazy" decoding="async">
+                        </span>
+                        <span class="footer-social-badge" title="LinkedIn (Official page link coming soon)">
+                            <img src="<?= $root_path ?? '' ?>logos/social/linkedin.svg" alt="LinkedIn" width="36" height="36" loading="lazy" decoding="async">
+                        </span>
+                        <span class="footer-social-badge" title="YouTube (Official page link coming soon)">
+                            <img src="<?= $root_path ?? '' ?>logos/social/youtube.svg" alt="YouTube" width="36" height="36" loading="lazy" decoding="async">
+                        </span>
                     </div>
                 </div>
 
@@ -73,12 +73,16 @@
                         </li>
                     </ul>
                     <div class="footer-map-card">
-                        <div class="map-container">
-                            <iframe
-                                src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                                width="100%" height="132" style="border:0; display:block;" allowfullscreen=""
-                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                                title="Government Engineering College Modasa Map"></iframe>
+                        <div class="map-container map-facade"
+                             data-map-src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                             data-map-title="Government Engineering College Modasa Map">
+                            <div class="map-facade-body">
+                                <span class="map-facade-pin"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> GEC Modasa Campus</span>
+                                <span class="map-facade-coords">Shamlaji Road, Aravalli 383315</span>
+                                <button type="button" class="map-load-btn">
+                                    <i class="fas fa-location-arrow" aria-hidden="true"></i> Load Interactive Map
+                                </button>
+                            </div>
                         </div>
                         <a href="https://maps.google.com/?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315"
                            target="_blank" rel="noopener noreferrer" class="footer-map-link">

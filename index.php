@@ -264,7 +264,7 @@ $defaultHeroSubtitle = $heroSlides[0]['subtitle'] ?? 'Affiliated to Gujarat Tech
 $defaultHeroTourUrl  = $heroSlides[0]['virtual_tour_url'] ?? '#';
 $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
 ?>
-<script>document.documentElement.classList.add('hero-anim-js');</script>
+<main id="main-content">
 <section id="about" class="hero govt-hero" aria-label="Campus Showcase">
     <!-- Hero Slides -->
     <div class="hero-slider" id="heroSlider">
@@ -282,12 +282,20 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
             $slideSub      = !empty(trim((string)($slide['subtitle'] ?? ''))) ? $slide['subtitle'] : $defaultHeroSubtitle;
             $slideTour     = !empty(trim((string)($slide['virtual_tour_url'] ?? ''))) ? $slide['virtual_tour_url'] : $defaultHeroTourUrl;
         ?>
-            <div class="hero-slide <?= ($i === 0) ? 'active' : '' ?>" style="background-image: url('<?= htmlspecialchars($imgUrl) ?>');"
+            <div class="hero-slide <?= ($i === 0) ? 'active' : '' ?>"
                 data-label="<?= htmlspecialchars($slide['label'] ?? '') ?>"
                 data-welcome="<?= htmlspecialchars($slideParts['welcome']) ?>"
                 data-title="<?= htmlspecialchars($slideParts['headline']) ?>"
                 data-subtitle="<?= htmlspecialchars($slideSub) ?>"
-                data-tour-url="<?= htmlspecialchars($slideTour) ?>"></div>
+                data-tour-url="<?= htmlspecialchars($slideTour) ?>">
+                <img src="<?= htmlspecialchars($imgUrl) ?>"
+                     alt=""
+                     aria-hidden="true"
+                     class="hero-slide-img"
+                     width="1600"
+                     height="900"
+                     <?= ($i === 0) ? 'fetchpriority="high" loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"' ?>>
+            </div>
         <?php endforeach; ?>
     </div>
 
@@ -306,17 +314,17 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     </div>
 
     <!-- Slider Controls -->
-    <button class="hero-nav hero-prev" id="heroPrevBtn" aria-label="Previous Slide">
-        <i class="fas fa-chevron-left"></i>
+    <button type="button" class="hero-nav hero-prev" id="heroPrevBtn" aria-label="Previous Slide">
+        <i class="fas fa-chevron-left" aria-hidden="true"></i>
     </button>
-    <button class="hero-nav hero-next" id="heroNextBtn" aria-label="Next Slide">
-        <i class="fas fa-chevron-right"></i>
+    <button type="button" class="hero-nav hero-next" id="heroNextBtn" aria-label="Next Slide">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
     </button>
 
     <!-- Slider Indicators -->
     <div class="hero-indicators" id="heroIndicators">
         <?php foreach ($heroSlides as $i => $slide): ?>
-            <button class="hero-dot <?= ($i === 0) ? 'active' : '' ?>" data-index="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>"></button>
+            <button type="button" class="hero-dot <?= ($i === 0) ? 'active' : '' ?>" data-index="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>"></button>
         <?php endforeach; ?>
     </div>
 </section>
@@ -325,15 +333,26 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
 <div class="news-ticker-container">
     <div class="ticker-title">Updates</div>
     <div class="ticker-content">
-        <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
-            <?php if (!empty($newsTickers)): ?>
-            <?php foreach ($newsTickers as $tick): ?>
-                <span><?= htmlspecialchars($tick['message']) ?></span>
-            <?php endforeach; ?>
-            <?php else: ?>
-                <span>Welcome to Government Engineering College, Modasa (GEC Modasa).</span>
-            <?php endif; ?>
-        </marquee>
+        <div class="ticker-track" role="region" aria-label="Latest Updates">
+            <div class="ticker-strip">
+                <?php if (!empty($newsTickers)): ?>
+                <?php foreach ($newsTickers as $tick): ?>
+                    <span><?= htmlspecialchars($tick['message']) ?></span>
+                <?php endforeach; ?>
+                <?php else: ?>
+                    <span>Welcome to Government Engineering College, Modasa (GEC Modasa).</span>
+                <?php endif; ?>
+            </div>
+            <div class="ticker-strip" aria-hidden="true">
+                <?php if (!empty($newsTickers)): ?>
+                <?php foreach ($newsTickers as $tick): ?>
+                    <span><?= htmlspecialchars($tick['message']) ?></span>
+                <?php endforeach; ?>
+                <?php else: ?>
+                    <span>Welcome to Government Engineering College, Modasa (GEC Modasa).</span>
+                <?php endif; ?>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -348,7 +367,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
         <div class="two-col-layout">
     <div class="notice-board">
         <div class="section-header">
-            <h4>Notice Board</h4>
+            <h3>Notice Board</h3>
             <button type="button" class="view-all" id="openNoticesModalBtn" aria-haspopup="dialog" aria-controls="noticesModal">View All</button>
         </div>
         <div class="notice-scroll-container">
@@ -362,12 +381,16 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                         $day = date('d', $dateTs);
                         $month = date('M', $dateTs);
                         $badge = $row['badge'] ?? 'None';
-                        $link = (!empty($row['link_url']) && $row['link_url'] !== '#') ? htmlspecialchars($row['link_url']) : '#';
-                        $target = ($link !== '#') ? ' target="_blank"' : '';
+                        $rawLink = trim((string)($row['link_url'] ?? ''));
+                        $hasLink = ($rawLink !== '' && $rawLink !== '#');
                         echo '<li>';
                         echo '<div class="date"><span class="day">' . $day . '</span><span class="month">' . $month . '</span></div>';
                         echo '<div class="notice-text">';
-                        echo '<a href="' . $link . '"' . $target . '>' . htmlspecialchars($row['title']) . '</a>';
+                        if ($hasLink) {
+                            echo '<a href="' . htmlspecialchars($rawLink) . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($row['title']) . '</a>';
+                        } else {
+                            echo '<span class="notice-plain-title">' . htmlspecialchars($row['title']) . '</span>';
+                        }
                         if ($badge === 'New') {
                             echo '<span class="badge new">New</span>';
                         } elseif ($badge === 'Urgent') {
@@ -394,7 +417,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     <!-- Recent Events -->
     <div class="recent-events-card">
         <div class="section-header">
-            <h4>Recent Events</h4>
+            <h3>Recent Events</h3>
             <a href="activities/college-activities" class="view-all">All Events</a>
         </div>
         <div class="events-slider-container">
@@ -419,7 +442,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                     <div class="slide-content">
                         <h4><?= htmlspecialchars($ev['title']) ?></h4>
                         <p><?= htmlspecialchars($ev['description']) ?></p>
-                        <a href="<?= htmlspecialchars($evLink) ?>" class="view-full-btn">View Full <i class="fas fa-arrow-right"></i></a>
+                        <a href="<?= htmlspecialchars($evLink) ?>" class="view-full-btn" aria-label="View event details for <?= htmlspecialchars($ev['title']) ?>">View Event Details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <?php endforeach; ?>
@@ -434,7 +457,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     <!-- Gallery -->
     <div class="latest-shots-card">
         <div class="section-header">
-            <h4>Latest Shots</h4>
+            <h3>Latest Shots</h3>
             <button type="button" class="view-all" id="openGalleryModalBtn" aria-haspopup="dialog" aria-controls="galleryModal">View Gallery</button>
         </div>
         <div class="shots-slider-container">
@@ -547,7 +570,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
                     </svg>
                     <div class="dept-icon">
                         <?php if (!empty($deptLogos[$dept['name']]) && file_exists(__DIR__ . '/' . $deptLogos[$dept['name']])): ?>
-                            <img src="<?= htmlspecialchars($deptLogos[$dept['name']]) ?>" alt="<?= htmlspecialchars($dept['name']) ?> Icon" class="dept-img-icon">
+                            <img src="<?= htmlspecialchars($deptLogos[$dept['name']]) ?>" alt="<?= htmlspecialchars($dept['name']) ?> Icon" class="dept-img-icon" width="54" height="54" loading="lazy" decoding="async">
                         <?php else: ?>
                             <i class="<?= htmlspecialchars($dept['icon_class'] ?? 'fas fa-graduation-cap') ?>"></i>
                         <?php endif; ?>
@@ -627,6 +650,7 @@ $initialHeroText     = $splitHeroTitle($defaultHeroTitle);
     </div>
 </section>
 <?php endif; ?>
+</main>
 
 <!-- All Notices Popup Modal -->
 <div class="home-modal-backdrop" id="noticesModal" role="dialog" aria-modal="true" aria-labelledby="noticesModalTitle" hidden>

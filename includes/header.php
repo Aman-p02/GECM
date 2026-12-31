@@ -122,9 +122,10 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
 <?php endif; ?>
     <!-- Local Typography & Icons -->
     <link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="<?= $root_path ?>assets/vendor/fontawesome/css/all.min.css"></noscript>
 <?php if (!empty($preload_hero_image)): ?>
-    <link rel="preload" as="image" href="<?= $root_path . htmlspecialchars($preload_hero_image); ?>">
+    <link rel="preload" as="image" href="<?= $root_path . htmlspecialchars($preload_hero_image); ?>" fetchpriority="high">
 <?php endif; ?>
 </head>
 
@@ -152,6 +153,9 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
                 <div class="hdr-right">
                     <img src="<?= $root_path ?>logos/affiliated.png"
                          alt="Affiliated to GTU | Approved by AICTE | Administered by GOG"
+                         width="231"
+                         height="90"
+                         decoding="async"
                          class="hdr-affil desktop-only">
                     <button class="hdr-hamburger"
                             id="hamburgerBtn"
@@ -204,9 +208,9 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
 
                 <!-- Administration Dropdown -->
                 <li class="hdr-nav-item has-dropdown">
-                    <a href="javascript:void(0);" class="hdr-nav-link <?= in_array($active_page, ['principal', 'council-of-heads', 'hostel-mess', 'committees']) ? 'active is-active' : '' ?>">
-                        <span class="hdr-nav-text">Administration</span> <i class="fas fa-chevron-down hdr-arrow"></i>
-                    </a>
+                    <button type="button" class="hdr-nav-link <?= in_array($active_page, ['principal', 'council-of-heads', 'hostel-mess', 'committees']) ? 'active is-active' : '' ?>" aria-haspopup="true" aria-expanded="false">
+                        <span class="hdr-nav-text">Administration</span> <i class="fas fa-chevron-down hdr-arrow" aria-hidden="true"></i>
+                    </button>
                     <div class="hdr-dropdown">
                         <ul class="hdr-dd-list">
                             <li><a href="<?= $root_path ?>administration/principal" class="hdr-dd-link <?= ($active_page === 'principal') ? 'is-active active' : '' ?>">Principal</a></li>
@@ -219,9 +223,9 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
 
                 <!-- Academic Dropdown -->
                 <li class="hdr-nav-item has-dropdown">
-                    <a href="javascript:void(0);" class="hdr-nav-link <?= in_array($active_page, ['academics', 'courses', 'admission', 'academic-calendar', 'central-library']) ? 'active is-active' : '' ?>">
-                        <span class="hdr-nav-text">Academic</span> <i class="fas fa-chevron-down hdr-arrow"></i>
-                    </a>
+                    <button type="button" class="hdr-nav-link <?= in_array($active_page, ['academics', 'courses', 'admission', 'academic-calendar', 'central-library']) ? 'active is-active' : '' ?>" aria-haspopup="true" aria-expanded="false">
+                        <span class="hdr-nav-text">Academic</span> <i class="fas fa-chevron-down hdr-arrow" aria-hidden="true"></i>
+                    </button>
                     <div class="hdr-dropdown">
                         <ul class="hdr-dd-list">
                             <li><a href="<?= $root_path ?>academics/courses" class="hdr-dd-link <?= ($active_page === 'courses' || $active_page === 'academics') ? 'is-active active' : '' ?>">Courses</a></li>
@@ -297,10 +301,12 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
 
                 <!-- Student Corner Dropdown -->
                 <li class="hdr-nav-item has-dropdown">
-                    <a href="javascript:void(0);"
-                       class="hdr-nav-link <?= in_array($active_page, ['student-section', 'student_section', 'student-rules', 'student-chapters', 'enrollment-details', 'scholarships', 'grievance-portal', 'hostel-admission']) ? 'active is-active' : '' ?>">
-                        <span class="hdr-nav-text">Student Corner</span> <i class="fas fa-chevron-down hdr-arrow"></i>
-                    </a>
+                    <button type="button"
+                            class="hdr-nav-link <?= in_array($active_page, ['student-section', 'student_section', 'student-rules', 'student-chapters', 'enrollment-details', 'scholarships', 'grievance-portal', 'hostel-admission']) ? 'active is-active' : '' ?>"
+                            aria-haspopup="true"
+                            aria-expanded="false">
+                        <span class="hdr-nav-text">Student Corner</span> <i class="fas fa-chevron-down hdr-arrow" aria-hidden="true"></i>
+                    </button>
                     <div class="hdr-dropdown">
                         <ul class="hdr-dd-list">
                             <li><a href="<?= $root_path ?>student-corner/student-section" class="hdr-dd-link <?= ($active_page === 'student-section') ? 'is-active active' : '' ?>">Student Section</a></li>
@@ -317,11 +323,12 @@ $ogLogoUrl = $ogScheme . '://' . $ogHost . rtrim($ogBasePrefix, '/') . '/logos/l
                 </li>
 
                 <li class="hdr-nav-item">
-                    <a href="javascript:void(0);"
-                       class="hdr-nav-link"
-                       aria-disabled="true">
+                    <button type="button"
+                            class="hdr-nav-link"
+                            aria-disabled="true"
+                            disabled>
                         <span class="hdr-nav-text">Placement</span>
-                    </a>
+                    </button>
                 </li>
 
                 <li class="hdr-nav-item">
