@@ -11,10 +11,10 @@ $validDepts = [
     'ME'    => ['name' => 'Mechanical Engineering', 'folder' => 'mechanical'],
     'CIVIL' => ['name' => 'Civil Engineering', 'folder' => 'civil'],
     'EE'    => ['name' => 'Electrical Engineering', 'folder' => 'electrical'],
-    'EC'    => ['name' => 'Electronics & Communication', 'folder' => 'electronics-communication'],
+    'EC'    => ['name' => 'Electronics & Communication', 'folder' => 'electronics-and-communication'],
     'AE'    => ['name' => 'Automobile Engineering', 'folder' => 'automobile'],
     'AM'    => ['name' => 'Applied Mechanics', 'folder' => 'applied-mechanics'],
-    'SH'    => ['name' => 'Science & Humanities', 'folder' => 'science-humanities']
+    'SH'    => ['name' => 'Science & Humanities', 'folder' => 'science-and-humanities']
 ];
 
 $faculty = null;
