@@ -804,65 +804,6 @@ h4 {
     background: #141414;
 }
 
-.map-facade {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at top right, rgba(251, 146, 60, 0.14), transparent 55%),
-                linear-gradient(135deg, #111827 0%, #0b0f17 100%);
-}
-
-.map-facade-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    text-align: center;
-    padding: 12px 14px;
-}
-
-.map-facade-pin {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: #f8fafc;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.map-facade-pin i {
-    color: #fb923c;
-}
-
-.map-facade-coords {
-    font-size: 0.76rem;
-    color: #cbd5e1;
-}
-
-.map-load-btn {
-    margin-top: 4px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid rgba(251, 146, 60, 0.45);
-    background: #1e293b;
-    color: #f8fafc;
-    font-family: inherit;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.map-load-btn:hover,
-.map-load-btn:focus-visible {
-    background: #c2410c;
-    border-color: #fb923c;
-    outline: none;
-}
-
 .footer-map-link {
     display: flex;
     align-items: center;

@@ -73,16 +73,12 @@
                         </li>
                     </ul>
                     <div class="footer-map-card">
-                        <div class="map-container map-facade"
-                             data-map-src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                             data-map-title="Government Engineering College Modasa Map">
-                            <div class="map-facade-body">
-                                <span class="map-facade-pin"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> GEC Modasa Campus</span>
-                                <span class="map-facade-coords">Shamlaji Road, Aravalli 383315</span>
-                                <button type="button" class="map-load-btn">
-                                    <i class="fas fa-location-arrow" aria-hidden="true"></i> Load Interactive Map
-                                </button>
-                            </div>
+                        <div class="map-container">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                                width="100%" height="132" style="border:0; display:block;" allowfullscreen=""
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="Government Engineering College Modasa Map"></iframe>
                         </div>
                         <a href="https://maps.google.com/?q=Government+Engineering+College+Modasa,+Shamlaji+Road,+Modasa,+Gujarat+383315"
                            target="_blank" rel="noopener noreferrer" class="footer-map-link">

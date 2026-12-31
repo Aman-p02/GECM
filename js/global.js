@@ -1048,30 +1048,3 @@ document.addEventListener("DOMContentLoaded", () => {
     initGlobalThemedDropdowns();
     initGlobalScrollReveal();
 });
-
-
-// Click-to-load footer campus map iframe (avoids eager 3rd-party cookies & overhead)
-(function initFooterMapFacade() {
-    document.addEventListener("click", function (e) {
-        const btn = e.target.closest(".map-load-btn");
-        if (!btn) return;
-        const container = btn.closest(".map-facade");
-        if (!container) return;
-        const src = container.getAttribute("data-map-src");
-        if (!src) return;
-        const title = container.getAttribute("data-map-title") || "Interactive Campus Map";
-        const iframe = document.createElement("iframe");
-        iframe.src = src;
-        iframe.width = "100%";
-        iframe.height = "132";
-        iframe.style.border = "0";
-        iframe.style.display = "block";
-        iframe.allowFullscreen = true;
-        iframe.loading = "eager";
-        iframe.referrerPolicy = "no-referrer-when-downgrade";
-        iframe.title = title;
-        container.classList.remove("map-facade");
-        container.innerHTML = "";
-        container.appendChild(iframe);
-    });
-})();
